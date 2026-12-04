@@ -1,13 +1,18 @@
 (() => {
   'use strict';
 
-  const modules = window.PORTAL.modules;
+  const subjects = {
+    fisica: { label: 'Física', icon: 'F', description: 'Movimiento, fuerzas y más', modules: window.PORTAL.modules },
+    quimica: { label: 'Química', icon: 'Q', description: 'Átomos, electrones y más', modules: window.PORTAL.chemistry }
+  };
+  const allModules = Object.values(subjects).flatMap(subject => subject.modules);
   const app = document.getElementById('app');
   const nav = document.getElementById('nav');
   const crumb = document.getElementById('breadcrumbs');
   const sidebar = document.getElementById('sidebar');
   const menuBtn = document.getElementById('menu');
 
+  let subject = 'fisica';
   let route = 'home';
   let tab = 'teoria';
   let quizIndex = 0;
@@ -65,7 +70,28 @@
   }
 
   /* ---------- Navegación ---------- */
+  function currentModules() { return subjects[subject].modules; }
+
+  function decodeRoute(hash) {
+    const id = hash.replace(/^#/, '');
+    if (Object.hasOwn(subjects, id)) return { subject: id, route: 'home' };
+    for (const [key, science] of Object.entries(subjects)) {
+      if (science.modules.some(m => m.id === id)) return { subject: key, route: id };
+    }
+    return { subject: 'fisica', route: 'home' };
+  }
+
+  function subjectTabs() {
+    return `<nav class="subject-tabs" aria-label="Áreas de ciencias">${Object.entries(subjects).map(([id, science]) =>
+      `<a class="subject-tab ${id === subject ? 'active' : ''}" href="#${id}" data-route="${id}" ${id === subject ? 'aria-current="true"' : ''}>
+        <span class="subject-icon" aria-hidden="true">${science.icon}</span>
+        <span><strong>${science.label}</strong><small>${science.description}</small></span>
+      </a>`
+    ).join('')}</nav>`;
+  }
+
   function renderNav() {
+    const modules = currentModules();
     nav.innerHTML =
       `<button class="nav-btn ${route === 'home' ? 'active' : ''}" data-route="home" ${route === 'home' ? 'aria-current="page"' : ''}><span class="nav-icon">▦</span> Panel principal</button>` +
       modules.map(m =>
@@ -78,33 +104,42 @@
     menuBtn.setAttribute('aria-expanded', 'false');
   }
 
-  function go(id) {
-    route = modules.some(m => m.id === id) ? id : 'home';
+  function setRoute(next) {
+    if (subject !== next.subject) search = '';
+    subject = next.subject;
+    route = next.route;
     tab = 'teoria';
     quizIndex = 0;
     selected = null;
     checked = false;
-    location.hash = route === 'home' ? 'inicio' : route;
+  }
+
+  function go(id) {
+    setRoute(id === 'home' ? { subject, route: 'home' } : decodeRoute(id));
+    const hash = '#' + (route === 'home' ? subject : route);
+    if (location.hash !== hash) location.hash = hash;
     render();
     closeMenu();
+    app.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   }
 
   function render() {
   renderNav();
 
-  const m = modules.find(x => x.id === route);
-
+  const m = currentModules().find(x => x.id === route);
+  const label = subjects[subject].label;
   crumb.innerHTML = m
-    ? `<a href="#inicio" data-route="home">Inicio</a> / ${esc(m.name)}`
-    : `<span aria-current="page">Inicio</span> / Panel de aprendizaje`;
+    ? `<a href="#${subject}" data-route="home">${label}</a> / ${esc(m.name)}`
+    : `<span aria-current="page">${label}</span> / Panel de aprendizaje`;
 
-  app.innerHTML = m ? renderModule(m) : renderHome();
+  app.innerHTML = (m ? subjectTabs() + renderModule(m) : renderHome());
 
   bind();
 }
   /* ---------- Inicio ---------- */
   function renderHome() {
+    const modules = currentModules();
     const done = modules.reduce((s, m) => s + (state[m.id]?.length || 0), 0);
     const total = modules.reduce((s, m) => s + m.quiz.length, 0);
     const filtered = modules.filter(matches);
@@ -112,14 +147,15 @@
       <section class="hero">
         <div>
           <span class="eyebrow">TU ESPACIO DE APRENDIZAJE</span>
-          <h1>La física se entiende mejor cuando la explorás.</h1>
+          <h1>Explorá las ciencias a tu ritmo.</h1>
           <p>Conceptos claros, ejemplos paso a paso, prácticas y herramientas interactivas para aprender a tu propio ritmo.</p>
-          <button class="btn btn-white" data-route="${modules[0].id}">Comenzar a aprender →</button>
+          <button class="btn btn-white" data-route="${modules[0].id}">Comenzar con ${subjects[subject].label} →</button>
         </div>
         <div class="hero-art">⚛</div>
       </section>
-      
-<section class="stats">
+
+      ${subjectTabs()}
+<section class="stats" aria-label="Progreso en ${subjects[subject].label}">
   <div class="stat">
     <b>${String(modules.length).padStart(2, '0')}</b>
     <small>Módulos de estudio</small>
@@ -131,20 +167,19 @@
   </div>
 
   <div class="stat">
-    <b>${Math.round(done / total * 100)} %</b>
+    <b>${total ? Math.round(done / total * 100) : 0} %</b>
     <small>Avance de práctica</small>
   </div>
 </section>
 
 <div style="text-align:right;margin:12px 0 24px">
   <button class="btn btn-outline" id="reset-progress">
-    Reiniciar mi progreso
+    Reiniciar todo mi progreso
   </button>
 </div>
 
-      </section>
       <div class="section-head">
-        <div><h2>Explorá los módulos</h2><p class="muted">Elegí un tema para comenzar o continuar.</p></div>
+        <div><h2>Módulos de ${subjects[subject].label}</h2><p class="muted">Elegí un tema para comenzar o continuar.</p></div>
         <input id="search" class="search" type="search" placeholder="Buscar tema..." value="${esc(search)}" aria-label="Buscar tema">
       </div>
       <div id="module-list" class="cards">${cards(filtered)}</div>`;
@@ -170,7 +205,8 @@
   function renderModule(m) {
     const tabs = [
       ['teoria', 'Conceptos'], ['ejemplo', 'Ejemplo resuelto'], ['practica', 'Práctica'],
-      ['herramienta', 'Laboratorio'], ['recursos', 'Materiales']
+      ['herramienta', 'Laboratorio'],
+      ...(m.presentation || m.practice ? [['recursos', 'Materiales']] : [])
     ];
     return `
       <div class="module-head">${icon(m)}
@@ -225,7 +261,7 @@
       <div class="panel">
         <h2>Archivos originales en LaTeX</h2>
         <p class="muted">Descargá los materiales completos para editar, compilar o utilizar en clase. Los diagramas TikZ se conservan en sus archivos fuente.</p>
-        ${files.map(([name, file, desc]) => {
+        ${files.filter(([, file]) => file).map(([name, file, desc]) => {
           const pdf = encodeURIComponent(file.replace(/\.tex$/i, '.pdf'));
           return `
           <div class="resource">
@@ -263,7 +299,7 @@
             : `<button class="btn btn-primary" id="check" ${selected === null ? 'disabled' : ''}>Comprobar respuesta</button>`}
         </div>
       </div>
-      <p class="note">Las preguntas son una práctica interactiva complementaria. Para todos los ejercicios originales, descargá la práctica en la pestaña Materiales. El progreso se guarda únicamente en este navegador.</p>`;
+      <p class="note">Las preguntas son una práctica interactiva complementaria. ${m.practice ? 'Descargá la práctica completa en la pestaña Materiales. ' : ''} El progreso se guarda únicamente en este navegador.</p>`;
   }
 
   /* ---------- Laboratorio ---------- */
@@ -284,6 +320,17 @@
   }
 
   function renderLab(m) {
+    if (m.elements) {
+      return `<div class="panel">
+        <span class="eyebrow">LABORATORIO INTERACTIVO</span>
+        <h2>Explorador de orbitales</h2>
+        <p class="muted">Elegí un átomo neutro. Compará su configuración abreviada y el último electrón según la convención de llenado indicada.</p>
+        <div class="field"><label for="chem-element">Elemento</label>
+          <select id="chem-element">${m.elements.map((e, i) => `<option value="${i}">${esc(e.name)} (${esc(e.symbol)})</option>`).join('')}</select>
+        </div>
+        <div id="chem-result" class="chem-result" aria-live="polite"></div>
+      </div>`;
+    }
     const forms = {
       vectores: [field('f1', 'Magnitud del vector', 50), field('f2', 'Ángulo respecto al eje +x (°)', 30)],
       relativo: [field('f1', 'Velocidad A respecto al suelo (km/h)', 80), field('f2', 'Velocidad B respecto al suelo (km/h)', 50)],
@@ -304,6 +351,23 @@
         ${m.id === 'graficas' ? graph() : ''}
         <p class="note" style="margin-top:20px">Se aplican las fórmulas del modelo ideal y las convenciones de signo indicadas en el módulo. Usá punto o coma decimal según admita tu navegador.</p>
       </div>`;
+  }
+
+  function renderChemResult(m) {
+    const e = m.elements[Number(document.getElementById('chem-element').value)];
+    const orbitals = Array.from({ length: 2 * e.l + 1 }, (_, i) => {
+      const spins = (e.count > i ? '↑' : '') + (e.count > i + 2 * e.l + 1 ? '↓' : '');
+      const ml = i - e.l;
+      const last = ml === e.ml;
+      const readable = { '↑': 'un electrón con espín positivo', '↑↓': 'dos electrones apareados', '': 'sin electrones' }[spins];
+      return `<div class="orbital ${last ? 'last' : ''}" role="listitem" aria-label="m l ${ml}: ${readable}${last ? ', orbital del último electrón' : ''}"><b aria-hidden="true">${spins}</b><span aria-hidden="true">${ml > 0 ? '+' : ''}${ml}</span></div>`;
+    });
+    document.getElementById('chem-result').innerHTML = `
+      <h3>${esc(e.name)} · Z = ${e.z}</h3>
+      <div class="formula" data-config>${math(e.config)}</div>
+      <div class="orbitals" role="list" aria-label="Orbitales del subnivel ${esc(e.subshell)}">${orbitals.join('')}</div>
+      <p class="answer">n = ${e.n}; l = ${e.l}; m<sub>l</sub> = ${e.ml > 0 ? '+' : ''}${e.ml}; m<sub>s</sub> = −½.</p>
+      <p class="note">${esc(e.note)}</p>`;
   }
 
   function calculate(m) {
@@ -389,7 +453,7 @@ function bind() {
 
       const list = document.getElementById('module-list');
 
-      list.innerHTML = cards(modules.filter(matches));
+      list.innerHTML = cards(currentModules().filter(matches));
 
       bindRoutes(list);
     });
@@ -426,7 +490,7 @@ function bind() {
   }
 
   // Identificar módulo activo
-  const m = modules.find(x => x.id === route);
+  const m = currentModules().find(x => x.id === route);
 
   if (!m) return;
 
@@ -488,6 +552,11 @@ function bind() {
 
   // Laboratorio interactivo
   if (tab === 'herramienta') {
+    if (m.elements) {
+      document.getElementById('chem-element').addEventListener('change', () => renderChemResult(m));
+      renderChemResult(m);
+      return;
+    }
     document.querySelectorAll('.field input').forEach(el =>
       el.addEventListener('input', () => calculate(m))
     );
@@ -516,14 +585,16 @@ function bind() {
   } catch {}
 
   window.addEventListener('hashchange', () => {
-    const id = location.hash.slice(1);
-    if (id !== route && !(id === 'inicio' && route === 'home')) {
-      route = modules.some(m => m.id === id) ? id : 'home';
-      tab = 'teoria';
+    const next = decodeRoute(location.hash);
+    if (next.route !== route || next.subject !== subject) {
+      setRoute(next);
       render();
     }
   });
 
-  route = modules.some(m => m.id === location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+  if (new Set(allModules.map(m => m.id)).size !== allModules.length) {
+    throw new Error('Cada módulo del portal debe tener un identificador único.');
+  }
+  setRoute(decodeRoute(location.hash));
   render();
 })();

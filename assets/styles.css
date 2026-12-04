@@ -12,3 +12,34 @@
 
 /* Accesibilidad: respetar la preferencia de movimiento reducido */
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.btn:hover,.card:hover{transform:none}}
+
+/* Navegación por ciencias y explorador de orbitales */
+.subject-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0 25px}
+.subject-tab{display:flex;align-items:center;gap:12px;padding:13px 15px;min-height:60px;color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:13px;text-decoration:none}
+.subject-tab:hover,.subject-tab.active{border-color:var(--accent);background:var(--soft)}
+.subject-tab.active{box-shadow:inset 0 -3px var(--accent)}
+.subject-tab strong,.subject-tab small{display:block}
+.subject-tab small{margin-top:2px;color:var(--muted);font-size:12px}
+.subject-icon{font-size:21px;color:var(--accent)}
+.chem-result{margin-top:20px}
+.field select{width:min(100%,22rem);max-width:100%;min-height:44px;font:inherit;padding:10px 12px;border:1px solid var(--border);border-radius:9px;color:var(--ink);background:var(--surface)}
+.orbitals{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.orbital{display:grid;justify-items:center;gap:4px}
+.orbital b{display:grid;place-items:center;min-width:36px;min-height:36px;color:var(--ink);border:1px solid var(--muted);border-radius:7px}
+.orbital.last b{border:2px solid var(--accent);background:var(--soft)}
+.orbital span{color:var(--muted);font-size:12px}
+@media(max-width:480px){
+  .subject-tabs{gap:8px}
+  .subject-tab{padding:9px 10px;gap:8px}
+  .subject-tab small{font-size:11px}
+  .section-head:has(.search){align-items:stretch;flex-direction:column}
+  .stats .stat{padding-inline:8px;min-width:0}
+  .stats .stat b{font-size:clamp(16px,5vw,22px)}
+}
+.subject-icon{display:grid;place-items:center;flex:0 0 28px;height:28px;border-radius:8px;background:var(--soft);font-size:14px;font-weight:800}
+.subject-tab.active .subject-icon{background:var(--surface)}
+.breadcrumbs a{color:var(--accent);text-underline-offset:2px}
+@media(max-width:640px){
+  .tabs{flex-wrap:wrap;overflow:visible}
+  .tab{min-height:44px;padding:8px 10px}
+}

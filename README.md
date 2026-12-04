@@ -1,6 +1,6 @@
-# Física Interactiva — Portal para GitHub Pages
+# Ciencias Interactivas — Portal para GitHub Pages
 
-Sitio web estático de Física para secundaria. No requiere servidor, Node.js, base de datos ni compilación.
+Sitio web estático de Física y Química para secundaria. No requiere servidor, Node.js, base de datos ni compilación.
 
 ## Publicación en GitHub Pages
 
@@ -14,13 +14,14 @@ Sitio web estático de Física para secundaria. No requiere servidor, Node.js, b
 
 - `index.html`: estructura principal.
 - `assets/styles.css`: estilos y diseño adaptable.
-- `assets/data.js`: módulos, conceptos, ejemplos y preguntas.
+- `assets/data.js`: módulos de Física.
+- `assets/quimica.js`: módulos de Química. El primero cubre configuración electrónica, números cuánticos y orbitales.
 - `assets/app.js`: navegación, cuestionarios, calculadoras y progreso local.
-- `materiales/*.tex`: ocho archivos LaTeX originales.
+- `materiales/*.tex`: materiales originales en LaTeX.
 
 ## Cómo ampliar
 
-Para agregar un módulo, añadí otro objeto a `window.PORTAL.modules` en `assets/data.js`, siguiendo el formato de los módulos existentes. Los componentes del menú, portada, cuestionario y recursos se generan automáticamente. Si agregás un nuevo tipo de laboratorio, extendé la función `renderLab` y `calculate` en `assets/app.js`.
+Para agregar un módulo, añadí otro objeto a la lista de la materia (`window.PORTAL.modules` o `window.PORTAL.chemistry`), siguiendo el formato de los módulos existentes. Los componentes del menú, portada, cuestionario y recursos se generan automáticamente. Si agregás un nuevo tipo de laboratorio, extendé la función `renderLab` y `calculate` en `assets/app.js`.
 
 ## Limitaciones y privacidad
 
