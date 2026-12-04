@@ -43,3 +43,5 @@
   .tabs{flex-wrap:wrap;overflow:visible}
   .tab{min-height:44px;padding:8px 10px}
 }
+
+.module-presentation{margin:14px 0 0}

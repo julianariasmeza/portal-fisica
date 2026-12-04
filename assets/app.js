@@ -210,7 +210,10 @@
     ];
     return `
       <div class="module-head">${icon(m)}
-        <div><span class="eyebrow">${m.tag}</span><h1>${m.name}</h1><div class="muted">${m.description}</div></div>
+        <div>
+          <span class="eyebrow">${m.tag}</span><h1>${m.name}</h1><div class="muted">${m.description}</div>
+          ${m.presentationHtml ? `<p class="module-presentation"><a class="btn btn-primary" href="${esc(m.presentationHtml)}">Ver presentación</a></p>` : ''}
+        </div>
       </div>
       <div class="tabs" role="tablist">
         ${tabs.map(([id, label]) =>
