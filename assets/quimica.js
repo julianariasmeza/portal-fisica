@@ -76,5 +76,39 @@ window.PORTAL.chemistry = [
       { name: 'Paladio', symbol: 'Pd', z: 46, config: '[Kr] 4d^{10}', subshell: '4d', count: 10, n: 4, l: 2, ml: 2,
         note: 'El estado fundamental tiene 4d completo y 5s vacío. El último electrón dibujado se aparea en el quinto orbital.' }
     ]
+  },
+  {
+    id: 'numeros-cuanticos',
+    icon: 'n',
+    name: 'Números cuánticos',
+    tag: 'Estructura atómica',
+    color: '#7958b3',
+    description: 'Aprendé a interpretar n, l, mₗ y mₛ y a comprobar si un conjunto de valores es válido.',
+    presentationHtml: 'presentaciones/numeros-cuanticos.html',
+    labHtml: 'laboratorios/numeros-cuanticos.html',
+    sections: ['Número principal', 'Número azimutal', 'Número magnético', 'Espín y exclusión de Pauli'],
+    concepts: [
+      { title: 'Número principal · n', text: 'Indica el nivel principal. Los valores permitidos son los enteros positivos.', formula: 'n = 1, 2, 3, …' },
+      { title: 'Número azimutal · l', text: 'Distingue el subnivel. Los primeros valores, 0, 1, 2 y 3, corresponden a s, p, d y f.', formula: '0 ≤ l ≤ n − 1' },
+      { title: 'Número magnético · mₗ', text: 'Describe la proyección del momento angular orbital. Hay 2l + 1 valores posibles en un subnivel.', formula: 'm_l = −l, …, +l' },
+      { title: 'Número de espín · mₛ', text: 'Indica la proyección del espín del electrón. No describe una rotación física. En un átomo, dos electrones no pueden compartir los cuatro números (principio de Pauli).', formula: 'm_s = +½ o −½' }
+    ],
+    example: {
+      title: 'Comprobá un conjunto para el subnivel 3p',
+      statement: '¿Es posible el conjunto (n, l, mₗ, mₛ) = (3, 1, 0, −½)?',
+      steps: [
+        'n = 3 es un entero positivo. Para ese nivel, l puede ser 0, 1 o 2.',
+        'l = 1 representa el subnivel p; permite mₗ = −1, 0 o +1.',
+        'mₗ = 0 está permitido y el espín puede tomar el valor −½.'
+      ],
+      answer: 'El conjunto es válido y corresponde al subnivel 3p.'
+    },
+    quiz: [
+      { q: 'Si n = 3, ¿qué valores de l son posibles?', options: ['0, 1 y 2', '1, 2 y 3', '0, 1, 2 y 3'], correct: 0, why: 'l toma valores enteros entre 0 y n − 1.' },
+      { q: '¿Cuántos orbitales hay en un subnivel d?', options: ['3', '5', '10'], correct: 1, why: 'Para d, l = 2: hay 2l + 1 = 5 orbitales.' },
+      { q: '¿Cuál es válido si l = 1?', options: ['mₗ = +2', 'mₗ = −2', 'mₗ = 0'], correct: 2, why: 'mₗ solo puede ser −1, 0 o +1.' },
+      { q: 'Dos electrones de un mismo orbital deben diferir en:', options: ['n', 'l', 'mₛ'], correct: 2, why: 'Comparten n, l y mₗ, pero el principio de Pauli exige que tengan mₛ opuestos.' },
+      { q: '¿Cuál conjunto (n, l, mₗ, mₛ) es válido?', options: ['(2, 2, 0, +½)', '(4, 3, +3, −½)', '(3, 2, −3, +½)'], correct: 1, why: 'Para n = 4 se permite l = 3. En ese subnivel, mₗ puede ser +3 y mₛ puede ser −½.' }
+    ]
   }
 ];

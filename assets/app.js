@@ -19,6 +19,7 @@
   let selected = null;
   let checked = false;
   let search = '';
+  let labResize = null;
 
   /* ---------- Estado guardado ---------- */
   const storage = 'fisica-portal-v1';
@@ -125,6 +126,8 @@
   }
 
   function render() {
+  labResize?.disconnect();
+  labResize = null;
   renderNav();
 
   const m = currentModules().find(x => x.id === route);
@@ -323,6 +326,14 @@
   }
 
   function renderLab(m) {
+    if (m.labHtml) {
+      return `<div class="panel">
+        <h2>Explorador y comprobador</h2>
+        <p class="muted">Mové los controles para explorar los valores permitidos y comprobá tus propios conjuntos.</p>
+        <p><a class="btn btn-outline" href="${esc(m.labHtml)}">Abrir explorador en página completa</a></p>
+        <iframe class="module-lab-frame" src="${esc(m.labHtml)}" title="Explorador y comprobador de números cuánticos"></iframe>
+      </div>`;
+    }
     if (m.elements) {
       return `<div class="panel">
         <span class="eyebrow">LABORATORIO INTERACTIVO</span>
@@ -555,6 +566,24 @@ function bind() {
 
   // Laboratorio interactivo
   if (tab === 'herramienta') {
+    if (m.labHtml) {
+      const frame = document.querySelector('.module-lab-frame');
+      const setup = () => {
+        if (!frame?.isConnected) return;
+        const lab = frame.contentDocument?.querySelector('main');
+        if (!lab) return;
+        labResize?.disconnect();
+        const fit = () => { frame.style.height = Math.ceil(lab.getBoundingClientRect().height + 2) + 'px'; };
+        fit();
+        if (window.ResizeObserver) {
+          labResize = new ResizeObserver(fit);
+          labResize.observe(lab);
+        }
+      };
+      frame.addEventListener('load', setup);
+      if (frame.contentDocument?.readyState === 'complete') setup();
+      return;
+    }
     if (m.elements) {
       document.getElementById('chem-element').addEventListener('change', () => renderChemResult(m));
       renderChemResult(m);
