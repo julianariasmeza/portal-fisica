@@ -5,6 +5,7 @@ window.PORTAL.chemistry = [
     icon: 'Q',
     name: 'Configuración electrónica',
     presentationHtml: 'presentaciones/configuracion-electronica.html',
+    practice: 'practica-configuracion-electronica.tex',
     tag: 'Estructura atómica',
     color: '#128477',
     description: 'Configuración abreviada y números cuánticos del cloro, el estroncio y el paladio.',

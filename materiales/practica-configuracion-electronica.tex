@@ -1,0 +1,143 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,array,xcolor,geometry,fancyhdr}
+\geometry{left=19mm,right=19mm,top=17mm,bottom=19mm,footskip=10mm}
+\definecolor{tinta}{HTML}{12203A}
+\definecolor{azul}{HTML}{1D6A96}
+\definecolor{linea}{HTML}{ADB9C6}
+\definecolor{fondo}{HTML}{F1F6F9}
+\color{tinta}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{\footnotesize Ciencias Interactivas · Química}
+\fancyfoot[R]{\footnotesize\thepage{} / 4}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\newcommand{\cabecera}[3]{%
+  {\small\bfseries\color{azul} CIENCIAS INTERACTIVAS \quad / \quad QUÍMICA DE SECUNDARIA \quad / \quad BLOQUE #1\par}%
+  \vspace{3mm}{\LARGE\bfseries #2\par}\vspace{2mm}%
+  {\small #3\par}\vspace{2mm}{\color{azul}\hrule height .7pt}\vspace{5mm}}
+\newcommand{\ejercicio}[2]{%
+  \par\noindent{\setlength{\fboxsep}{4pt}\colorbox{azul}{\color{white}\bfseries\makebox[1.3em]{#1}}}\hspace{2mm}%
+  {\large\bfseries #2}\par\smallskip}
+\newcommand{\linea}[1]{\par\noindent\makebox[\linewidth][l]{\strut #1\enspace{\color{linea}\hrulefill}}\par\vspace{3mm}}
+\newcommand{\doblelinea}[2]{\noindent\begin{minipage}[t]{.48\linewidth}\linea{#1}\end{minipage}\hfill\begin{minipage}[t]{.48\linewidth}\linea{#2}\end{minipage}\par}
+\newcommand{\renglon}{\par\vspace{5mm}{\color{linea}\hrule height .35pt}\vspace{3mm}}
+\newenvironment{referencia}{%
+  \par\begingroup\setlength{\fboxsep}{8pt}\noindent
+  \begin{lrbox}{\refbox}\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\small
+}{\end{minipage}\end{lrbox}\colorbox{fondo}{\usebox{\refbox}}\par\endgroup}
+\newsavebox{\refbox}
+\newcommand{\orbital}[1]{\begin{tabular}{@{}c@{}}\fbox{\rule{0pt}{9mm}\rule{10mm}{0pt}}\\[-1pt]\scriptsize $#1$\end{tabular}}
+\newcommand{\orbitalesP}{\par\smallskip
+  \hspace*{7mm}\orbital{-1}\hspace{3mm}\orbital{0}\hspace{3mm}\orbital{+1}\par\medskip}
+
+\begin{document}
+\cabecera{1}{Configuración electrónica}{Práctica en blanco \quad · \quad Configuración completa}
+\linea{Nombre:}
+\doblelinea{Fecha:}{Sección:}
+\begin{referencia}
+\textbf{Indicaciones.} Trabajá con átomos neutros. Justificá los pasos y comprobá que la suma de los exponentes coincida con \(Z\).\\[2mm]
+\textbf{Orden de referencia:}\quad
+\(1s,\,2s,\,2p,\,3s,\,3p,\,4s,\,3d,\,4p,\,5s,\,4d.\)\\[1mm]
+\textbf{Capacidad máxima:}\quad \(s:2;\quad p:6;\quad d:10;\quad f:14.\)
+\end{referencia}
+\vspace{7mm}
+\ejercicio{1}{Oxígeno \(\mathrm{O}\) \quad \(Z=8\)}
+\textbf{a)} Escribí la configuración electrónica completa.\\
+\textbf{b)} Sumá los exponentes para comprobar el total de electrones.
+\vspace{2mm}
+\linea{Configuración:}
+\linea{Suma de exponentes:}
+\renglon
+\vspace{8mm}
+\ejercicio{2}{Calcio \(\mathrm{Ca}\) \quad \(Z=20\)}
+\textbf{a)} Escribí la configuración electrónica completa.\\
+\textbf{b)} Indicá cuántos electrones ocupan el nivel más externo y anotá ese nivel.
+\vspace{2mm}
+\linea{Configuración:}
+\linea{Nivel más externo:}
+\linea{Electrones de ese nivel:}
+\renglon
+
+\newpage
+\cabecera{2}{Configuración abreviada}{Elegí el gas noble anterior y determiná cuántos electrones faltan por ubicar.}
+\begin{referencia}
+\textbf{Gases nobles de referencia:}\quad
+\([\mathrm{He}]:2,\quad[\mathrm{Ne}]:10,\quad[\mathrm{Ar}]:18,\quad[\mathrm{Kr}]:36.\)
+\end{referencia}
+\vspace{8mm}
+\ejercicio{3}{Magnesio \(\mathrm{Mg}\) \quad \(Z=12\)}
+\textbf{a)} Anotá el gas noble anterior.\\
+\textbf{b)} Calculá los electrones restantes y escribí la configuración abreviada.
+\vspace{3mm}
+\linea{Gas noble anterior:}
+\linea{Electrones restantes:}
+\linea{Configuración abreviada:}
+\renglon
+\vspace{9mm}
+\ejercicio{4}{Bromo \(\mathrm{Br}\) \quad \(Z=35\)}
+\textbf{a)} Escribí la configuración abreviada y comprobá el total de electrones.\\
+\textbf{b)} Indicá el período y el bloque.
+\vspace{3mm}
+\linea{Gas noble anterior:}
+\linea{Configuración abreviada:}
+\linea{Comprobación:}
+\doblelinea{Período:}{Bloque:}
+\renglon
+
+\newpage
+\cabecera{3}{Diagramas de orbitales}{Dibujá flechas para representar los electrones en cada casilla.}
+\begin{referencia}
+\textbf{Convención de esta guía.} Las casillas \(p\) se ordenan de izquierda a derecha:
+\(m_l=-1,0,+1\). Colocá primero una flecha \(\uparrow\) por casilla y luego las flechas
+\(\downarrow\), empezando nuevamente por la izquierda.
+\end{referencia}
+\vspace{8mm}
+\ejercicio{5}{Nitrógeno \(\mathrm{N}\) \quad \(Z=7\)}
+\textbf{a)} Escribí la configuración abreviada.\\
+\textbf{b)} Dibujá el diagrama de \(2p\) e indicá cuántos electrones quedan sin pareja.
+\vspace{2mm}
+\linea{Configuración abreviada:}
+\orbitalesP
+\linea{Electrones sin pareja:}
+\renglon
+\vspace{9mm}
+\ejercicio{6}{Azufre \(\mathrm{S}\) \quad \(Z=16\)}
+\textbf{a)} Escribí la configuración abreviada y dibujá el diagrama de \(3p\).\\
+\textbf{b)} Encerrá en un círculo la última flecha que colocaste e indicá cuántos electrones quedan sin pareja.
+\vspace{2mm}
+\linea{Configuración abreviada:}
+\orbitalesP
+\linea{Electrones sin pareja:}
+\renglon
+
+\newpage
+\cabecera{4}{Números cuánticos y excepciones}{Usá el mismo orden de casillas y, para los orbitales \(d\), ordená \(m_l\) desde \(-2\) hasta \(+2\).}
+\begin{referencia}
+\textbf{Símbolos:}\quad \(s:l=0,\quad p:l=1,\quad d:l=2.\)
+\quad \(\uparrow:m_s=+\tfrac12,\qquad \downarrow:m_s=-\tfrac12.\)
+\end{referencia}
+\vspace{7mm}
+\ejercicio{7}{Cloro \(\mathrm{Cl}\) \quad \(Z=17\)}
+Escribí la configuración abreviada, dibujá el subnivel \(3p\) y asigná
+\((n,l,m_l,m_s)\) al último electrón que colocaste en tu diagrama.
+\vspace{2mm}
+\linea{Configuración abreviada:}
+\orbitalesP
+\linea{\((n,l,m_l,m_s)=\)}
+\vspace{7mm}
+\ejercicio{8}{Paladio \(\mathrm{Pd}\) \quad \(Z=46\)}
+Para el estado fundamental del paladio, el subnivel \(5s\) está vacío.
+\textbf{a)} Elegí entre \([\mathrm{Kr}]\,5s^{2}\,4d^{8}\) y \([\mathrm{Kr}]\,4d^{10}\), y justificá tu elección con el total de electrones y la condición de \(5s\).
+\textbf{b)} Dibujá \(4d\) y asigná \((n,l,m_l,m_s)\) al último electrón según la convención.
+\vspace{2mm}
+\linea{Configuración:}
+\linea{Justificación:}
+\par\smallskip\hspace*{7mm}\orbital{-2}\hspace{3mm}\orbital{-1}\hspace{3mm}\orbital{0}\hspace{3mm}\orbital{+1}\hspace{3mm}\orbital{+2}\par\medskip
+\linea{\((n,l,m_l,m_s)=\)}
+\end{document}
