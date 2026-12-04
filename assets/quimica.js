@@ -85,6 +85,7 @@ window.PORTAL.chemistry = [
     color: '#7958b3',
     description: 'Aprendé a interpretar n, l, mₗ y mₛ y a comprobar si un conjunto de valores es válido.',
     presentationHtml: 'presentaciones/numeros-cuanticos.html',
+    practice: 'practica-numeros-cuanticos.tex',
     labHtml: 'laboratorios/numeros-cuanticos.html',
     sections: ['Número principal', 'Número azimutal', 'Número magnético', 'Espín y exclusión de Pauli'],
     concepts: [
