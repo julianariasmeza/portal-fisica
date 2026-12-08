@@ -151,9 +151,12 @@ async function build() {
         if (file === 'assets/data.js' || file === 'assets/quimica.js') {
           bytes = publicData(bytes, file, referencedPdfs);
         }
-        if (file === 'index.html') bytes = replaceOne(bytes,
-          'Contenido educativo editable</footer>',
-          notice + '</footer>', file);
+        if (file === 'index.html') {
+          bytes = replaceOne(bytes, '</head>',
+            '  <meta name="application-name" content="Ciencias Interactivas">\n</head>', file);
+          bytes = replaceOne(bytes, 'Contenido educativo editable</footer>',
+            notice + '</footer>', file);
+        }
         assertPublicText(bytes, file);
         if (file.endsWith('.html')) assertHtmlLinks(bytes, file);
       }
