@@ -18,7 +18,7 @@ topics = [
 
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=os.getenv('CHROMIUM') or None, args=['--no-sandbox'])
-    for w, h in [(1280, 800), (390, 844), (844, 390)]:
+    for w, h in [(1280, 800), (390, 844), (320, 720), (844, 390)]:
         page = browser.new_page(viewport={'width': w, 'height': h}, is_mobile=w < 900, has_touch=w < 900)
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
@@ -45,6 +45,14 @@ with sync_playwright() as p:
             expect(page.get_by_role('button', name='Imprimir / PDF')).to_be_visible()
             assert page.locator('#index-list li').count() >= 8
             page.get_by_role('button', name='Volver a la presentación').click()
+            back = page.get_by_role('link', name='Volver a Química')
+            expect(back).to_be_visible()
+            expect(back).to_have_attribute('href', '../#'+slug)
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+            back.click()
+            expect(page).to_have_url(base+'#'+slug)
+            expect(page.get_by_role('heading', name=title, exact=True, level=1)).to_be_visible()
+            expect(page.get_by_role('heading', name='Práctica para imprimir')).to_be_visible()
 
         page.goto(base+'presentaciones/tabla-periodica.html#explorador')
         expect(page.locator('.pt-el')).to_have_count(118)

@@ -173,6 +173,8 @@ body.focus-mode .viewer{position:fixed;inset:0;z-index:2;background:#0b1220}
 .index-grid b{font-family:'Rubik',Arial,sans-serif;font-size:20px}
 .index-grid span{color:var(--soft)}
 .noscript{padding:16px}
+.hud .portal-link{display:inline-grid;place-items:center;min-height:44px;padding:4px 10px;color:#e8eefc;text-decoration:none;font-size:14px}
+.hud .portal-link:hover{text-decoration:underline}
 @media(max-width:550px){.viewport{padding:6px}.hud{gap:5px}.hud button{min-width:44px}}
 @page{size:1920px 1080px;margin:0}
 @media print{
@@ -330,6 +332,7 @@ body.focus-mode .viewer{position:fixed;inset:0;z-index:2;background:#0b1220}
     </main>
   </div>
   <nav id="hud" class="hud" aria-label="Controles de presentación">
+    <a class="portal-link" href="../#estructura-atomica">← Volver a Química</a>
     <output id="counter" aria-live="polite" aria-atomic="true"></output>
     <button id="prev" type="button" aria-label="Diapositiva anterior" title="Anterior (←)">◀</button>
     <button id="next" type="button" aria-label="Diapositiva siguiente" title="Siguiente (→)">▶</button>
