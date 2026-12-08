@@ -144,7 +144,7 @@
   function renderHome() {
     const modules = currentModules();
     const done = modules.reduce((s, m) => s + (state[m.id]?.length || 0), 0);
-    const total = modules.reduce((s, m) => s + m.quiz.length, 0);
+    const total = modules.reduce((s, m) => s + (m.quiz?.length || 0), 0);
     const filtered = modules.filter(matches);
     return `
       <section class="hero">
@@ -195,9 +195,9 @@
           <div class="card-top">${icon(m)}<span class="tag">${m.tag}</span></div>
           <h3>${m.name}</h3>
           <p class="muted">${m.description}</p>
-          <div class="progress-track"><div class="progress-fill" style="width:${progress(m)}%"></div></div>
+          ${m.presentationOnly ? '' : `<div class="progress-track"><div class="progress-fill" style="width:${progress(m)}%"></div></div>`}
           <div class="card-bottom">
-            <span class="muted">${progress(m)} % completado</span>
+            <span class="muted">${m.presentationOnly ? 'Presentación interactiva' : `${progress(m)} % completado`}</span>
             <button class="link-btn" data-route="${m.id}">Explorar módulo →</button>
           </div>
         </article>`).join('')
@@ -206,6 +206,18 @@
 
   /* ---------- Módulo ---------- */
   function renderModule(m) {
+    if (m.presentationOnly) {
+      return `
+        <div class="module-head">${icon(m)}
+          <div><span class="eyebrow">${esc(m.tag)}</span><h1>${esc(m.name)}</h1><p class="muted">${esc(m.description)}</p>
+            <p class="module-presentation"><a class="btn btn-primary" href="${esc(m.presentationHtml)}">Ver presentación</a></p>
+          </div>
+        </div>
+        <div class="panel"><h2>Contenidos de la presentación</h2>
+          <div class="topics">${m.sections.map(topic => `<span class="topic">${esc(topic)}</span>`).join('')}</div>
+          <p class="muted" style="margin-top:12px">Para imprimir todas las diapositivas, usá ▦ → Imprimir / PDF.</p>
+        </div>`;
+    }
     const tabs = [
       ['teoria', 'Conceptos'], ['ejemplo', 'Ejemplo resuelto'], ['practica', 'Práctica'],
       ['herramienta', 'Laboratorio'],

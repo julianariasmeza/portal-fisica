@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Tabla periódica interactiva: grupos, períodos, familias y bloques.">
+<title>Tabla periódica · Ciencias Interactivas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+
+:root{
+  --ink:#12203A;--soft:#44506A;--paper:#F6F3EA;--paper2:#ECE6D6;--card:#FBF9F3;--mute:#B9C2D6;
+  --s:#F4977A;--p:#7FB8D6;--d:#B79FDB;--f:#F2C45A;
+  --sd:#A3340F;--pd:#1D6A96;--dd:#6B46A8;--fd:#9A5B00;
+}
+body{font-family:'Nunito Sans',Arial,sans-serif;color:var(--ink)}
+section{background:var(--paper);color:var(--ink);padding:128px 128px 160px;counter-increment:page;font-family:'Nunito Sans',Arial,sans-serif}
+section.alt{background:var(--paper2)}
+section.dark{background:var(--ink);color:var(--paper)}
+section.cover{padding:128px}
+
+h1,h2,h3{font-family:'Rubik',Arial,sans-serif;margin:0}
+h1{font-size:120px;font-weight:600;line-height:1.05}
+h2{font-size:72px;font-weight:600;line-height:1.1}
+h3{font-size:44px;font-weight:600;line-height:1.1}
+p{margin:0}
+
+.eyebrow{font-size:32px;font-weight:700;letter-spacing:3px;line-height:1.2;color:var(--sd)}
+.dark .eyebrow{color:var(--s)}
+.head{display:flex;flex-direction:column;gap:12px}
+.body{margin-top:48px}
+.note{margin-top:32px}
+.lead{font-size:32px;line-height:1.4;color:var(--soft)}
+.dark .lead{color:var(--mute)}
+.lead.xl{font-size:44px;line-height:1.25}
+.ct{font-size:32px;line-height:1.3}
+.cap{font-size:32px;font-weight:700;line-height:1.3;color:var(--soft)}
+.big{font-family:'Rubik',Arial,sans-serif;font-size:120px;font-weight:600;line-height:1}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;line-height:1;color:var(--soft)}
+.foot::after{content:"  ·  " counter(page)}
+.dark .foot{color:var(--mute)}
+.ts{color:var(--sd)}
+.tp{color:var(--pd)}
+.td{color:var(--dd)}
+.tf{color:var(--fd)}
+
+.row{display:flex;gap:24px}
+.row.top{align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:16px}
+.two{display:flex;gap:96px}
+.left{width:760px;display:flex;flex-direction:column;gap:40px}
+.right{flex:1;display:flex;flex-direction:column;gap:20px}
+.left2{width:640px;display:flex;flex-direction:column;gap:32px}
+.right2{flex:1;display:flex;flex-direction:column;gap:16px}
+
+.card{flex:1;display:flex;flex-direction:column;gap:16px;padding:32px;border-radius:28px;background:var(--paper2);color:var(--ink)}
+.card.s{background:var(--s)}
+.card.p{background:var(--p)}
+.card.d{background:var(--d)}
+.card.f{background:var(--f)}
+.card.w{background:var(--card)}
+.up{display:flex;flex-direction:column;gap:16px}
+.illus{display:flex;align-items:center;gap:12px}
+
+.chip{font-family:'Rubik',Arial,sans-serif;font-size:44px;font-weight:600;line-height:1;padding:14px 22px;border-radius:18px;background:var(--paper2);color:var(--ink)}
+.chip.s{background:var(--s)}
+.chip.p{background:var(--p)}
+.chip.d{background:var(--d)}
+.chip.f{background:var(--f)}
+.chip.k{background:var(--ink);color:var(--paper)}
+.chip.n{background:var(--card)}
+.chip.sm{font-size:32px;padding:10px 16px;border-radius:14px}
+.tag{width:80px;padding:14px 0;text-align:center}
+
+.pill{flex:1;font-size:32px;font-weight:700;line-height:1.2;padding:20px 24px;border-radius:20px;background:var(--card);color:var(--ink)}
+.pill.k{background:var(--ink);color:var(--paper)}
+.map{display:flex;align-items:center;gap:20px}
+.arr{width:44px;font-size:44px;font-weight:700;line-height:1;text-align:center;color:var(--soft)}
+
+.orb{font-size:44px;line-height:1.1;width:96px;padding:14px 0;text-align:center;border:4px solid var(--ink);border-radius:14px;background:var(--card);color:var(--ink)}
+.orb.lg{width:120px;padding:20px 0}
+.orb.s{border-color:var(--sd)}
+.orb.p{border-color:var(--pd)}
+.orb.d{border-color:var(--dd)}
+.orb.f{border-color:var(--fd)}
+.dif{color:var(--sd);font-weight:700}
+.orow{display:flex;align-items:center;gap:32px}
+.olab{width:380px;display:flex;align-items:center;gap:20px}
+
+.read{display:flex;align-items:center;gap:28px}
+.orow2{display:flex;align-items:center;gap:14px}
+.lab{width:190px}
+
+.sq{font-family:'Rubik',Arial,sans-serif;font-size:120px;font-weight:600;line-height:1;width:200px;padding:40px 0;text-align:center;border-radius:36px;color:var(--ink)}
+.sq.s{background:var(--s)}
+.sq.p{background:var(--p)}
+.sq.d{background:var(--d)}
+.sq.f{background:var(--f)}
+.stage{display:flex;flex-direction:column;justify-content:space-between;height:824px}
+.mid{display:flex;flex-direction:column;gap:24px}
+
+.tile{width:320px;display:flex;flex-direction:column;gap:8px;padding:28px;border-radius:28px;background:var(--p);color:var(--ink)}
+.tile.fl{flex:1;width:auto;background:var(--paper2)}
+.z{font-size:32px;font-weight:700;line-height:1}
+.steps{flex:1;font-size:32px;line-height:1.35;margin:0}
+.steps li{margin:0 0 14px}
+
+.chips{margin-top:40px;gap:14px}
+.grp{display:flex;gap:12px;padding:16px;border-radius:24px;background:var(--card)}
+.two2{display:flex;gap:72px;align-items:flex-start}
+.grp2{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.callout{margin-top:40px}
+.stat{flex:1;display:flex;flex-direction:column;gap:16px;padding:32px;border-radius:28px;background:var(--card);color:var(--ink)}
+
+.pt{display:flex;flex-direction:column;gap:6px}
+.prow{display:flex;gap:8px}
+.prow.fr{padding-left:60px}
+.prow.gap{margin-top:22px}
+.pn{width:52px;font-size:24px;font-weight:700;line-height:1;padding:14px 0;color:var(--soft)}
+.pg{flex:1;display:grid;grid-template-columns:repeat(18,1fr);gap:4px}
+.seg{font-size:32px;font-weight:700;line-height:1;padding:10px 0;text-align:center;border-radius:10px;color:var(--ink)}
+.seg.s{background:var(--s)}
+.seg.p{background:var(--p)}
+.seg.d{background:var(--d)}
+.seg.f{background:var(--f)}
+.cl{grid-column:1/2}
+.cr{grid-column:18/19}
+.cs{grid-column:1/3}
+.cd{grid-column:3/13}
+.cp{grid-column:13/19}
+.cf{grid-column:3/17}
+.legend{display:flex;align-items:center;gap:20px}
+
+.tbl{font-size:32px;color:var(--ink);font-family:'Nunito Sans',Arial,sans-serif}
+.sumrow{display:flex;align-items:flex-start;gap:28px}
+
+
+
+/* Visor e índice. Las diapositivas conservan el lienzo original de 1920 × 1080. */
+*{box-sizing:border-box}
+:root{color-scheme:dark}
+body{margin:0;background:#0b1220;color:var(--paper)}
+section,.slide-index{color-scheme:light}
+.hidden,[hidden]{display:none!important}
+.viewer{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100vh;height:100dvh}
+.viewport{position:relative;min-height:0;display:grid;place-items:center;overflow:hidden;padding:12px}
+.frame{position:relative;width:min(100%,960px);aspect-ratio:16 / 9;overflow:hidden;border-radius:5px;box-shadow:0 8px 36px #0008}
+#stage{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:0 0;counter-reset:page}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden}
+#stage>section:focus{outline:none}
+.foot::after{content:"  ·  " attr(data-n)}
+.steps{padding-left:44px}
+.steps li:last-child{margin-bottom:0}
+.guide-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:44px}
+.card{min-width:0}
+.rule{border-top:3px solid var(--ink);padding-top:20px}
+.hud{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:8px 10px max(10px,env(safe-area-inset-bottom));color:var(--mute)}
+.hud button,.index-toolbar button{display:inline-grid;place-items:center;height:44px;min-width:48px;padding:4px 12px;border:1px solid #465775;border-radius:10px;color:#e8eefc;background:#1b2740;font:700 16px 'Nunito Sans',Arial,sans-serif;cursor:pointer}
+.hud button:disabled{opacity:.42;cursor:default}
+.hud button:not(:disabled):hover,.index-toolbar button:hover{background:#2b3a59}
+:focus-visible{outline:3px solid var(--f);outline-offset:3px}
+#counter{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+#status{font-size:13px;text-align:center;margin:0;padding:4px 12px}
+.viewport{touch-action:pan-y}
+body.focus-mode .viewer{position:fixed;inset:0;z-index:2;background:#0b1220}
+.slide-index{max-width:1080px;margin:0 auto;padding:26px 18px;color:var(--paper)}
+.slide-index h1{font-size:clamp(26px,5vw,42px);margin-bottom:10px}
+.slide-index .index-caption{color:var(--mute);margin-bottom:18px}
+.index-toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.index-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;padding:0;list-style:none}
+.index-grid button{display:flex;flex-direction:column;text-align:left;gap:8px;width:100%;min-height:120px;border:2px solid transparent;border-radius:18px;padding:18px;color:var(--ink);background:var(--paper);font:inherit;cursor:pointer}
+.index-grid button[aria-current="true"]{border-color:var(--f);background:var(--paper2)}
+.index-grid b{font-family:'Rubik',Arial,sans-serif;font-size:20px}
+.index-grid span{color:var(--soft)}
+.noscript{padding:16px}
+@media(max-width:550px){.viewport{padding:6px}.hud{gap:5px}.hud button{min-width:44px}}
+@page{size:1920px 1080px;margin:0}
+@media print{
+ html,body{height:auto;background:white;overflow:visible;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #viewer,#viewer[hidden],body.focus-mode #viewer,#viewport,#frame,#stage{display:block!important;position:static!important;width:1920px!important;height:auto!important;transform:none!important;overflow:visible!important;padding:0;border-radius:0;box-shadow:none}
+ #stage>section,#stage>section[hidden]{display:block!important;position:relative;break-after:page;page-break-after:always}
+ #stage>section:last-child{break-after:auto;page-break-after:auto}
+ #hud,#status,#index,.noscript{display:none!important}
+}
+/* Explorador en el lienzo 16:9. */
+#stage #explorador{padding-bottom:95px}
+.periodic-controls{display:flex;align-items:center;gap:18px;margin:18px 0 14px;font-size:30px;font-weight:700}
+.periodic-controls button,.periodic-controls select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--soft);border-radius:12px;padding:7px 14px}
+.periodic-controls button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.pt-legend{display:flex;gap:8px;margin-left:8px}.pt-legend .chip{font-size:24px;padding:6px 13px}
+.periodic-table{display:grid;grid-template-columns:82px repeat(18,1fr);grid-template-rows:32px repeat(9,48px);gap:5px}
+.pt-axis,.pt-place{display:grid;place-content:center;color:var(--soft);font-size:20px;font-weight:700}
+.pt-place{background:var(--paper);border-radius:8px;font-size:16px}
+.pt-el{position:relative;border:2px solid transparent;border-radius:8px;background:var(--card);font:600 22px 'Rubik',Arial,sans-serif;color:var(--ink);cursor:pointer;padding:8px 0 0;min-width:0;line-height:1}
+.pt-el small{font:700 11px 'Nunito Sans',Arial,sans-serif;position:absolute;left:4px;top:3px}
+.pt-el[data-highlight=true]{background:var(--p)}
+.pt-el[data-block=s]{background:var(--s)}.pt-el[data-block=p]{background:var(--p)}.pt-el[data-block=d]{background:var(--d)}.pt-el[data-block=f]{background:var(--f)}
+.pt-el[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pt-result{font-size:28px;line-height:1.25;font-weight:700;margin-top:15px}
+.periodic-note{font-size:22px;color:var(--soft);margin-top:8px}
+.periodic-note a{color:var(--pd)}
+</style>
+</head>
+<body>
+<noscript><p class="noscript">Activá JavaScript para navegar entre las diapositivas. Podés verlas todas al imprimir.</p></noscript>
+<div id="viewer" class="viewer">
+  <div id="viewport" class="viewport">
+    <main id="frame" class="frame" aria-label="Presentación 16:9">
+      <div id="stage">
+        <section id="portada" class="dark cover" tabindex="-1" aria-labelledby="t-portada">
+          <div class="stage"><p class="eyebrow">Química · Tema 03</p><div class="mid"><h1 id="t-portada">Tabla periódica</h1><p class="lead xl">Aprendé a encontrar un elemento y a explicar cómo se clasifica.</p></div>
+          <div class="row"><p class="chip s">Grupos</p><p class="chip p">Períodos</p><p class="chip d">Familias</p><p class="chip f">Bloques</p></div></div>
+        </section>
+
+        <section id="coordenadas" class="alt" tabindex="-1" aria-labelledby="t-coordenadas">
+          <div class="head"><p class="eyebrow">01 · Ubicación</p><h2 id="t-coordenadas">La dirección de un elemento</h2></div>
+          <div class="row body"><article class="card s"><h3>Número atómico</h3><p class="ct">La tabla se ordena por Z, el número de protones. Cada elemento tiene un Z distinto.</p></article><article class="card p"><h3>Grupo</h3><p class="ct">Es una columna. Los grupos se numeran del 1 al 18.</p></article><article class="card d"><h3>Período</h3><p class="ct">Es una fila. Los períodos se numeran del 1 al 7.</p></article></div><p class="lead note">Por ejemplo: el cloro tiene Z = 17, está en el grupo 17 y en el período 3. Que Z y grupo coincidan aquí es casualidad.</p>
+          <p class="foot"></p>
+        </section>
+
+        <section id="familias-1" class="" tabindex="-1" aria-labelledby="t-familias-1">
+          <div class="head"><p class="eyebrow">02 · Familias</p><h2 id="t-familias-1">De los alcalinos a los gases nobles</h2></div>
+          <div class="row body"><article class="card s"><h3>Grupo 1</h3><p class="ct"><b>Alcalinos.</b> Li, Na y K son ejemplos. El hidrógeno está en el grupo 1, pero no es un metal alcalino.</p></article><article class="card p"><h3>Grupo 2</h3><p class="ct"><b>Alcalinotérreos.</b> Mg y Ca son ejemplos.</p></article><article class="card d"><h3>Grupo 17</h3><p class="ct"><b>Halógenos.</b> F, Cl, Br e I son ejemplos.</p></article><article class="card f"><h3>Grupo 18</h3><p class="ct"><b>Gases nobles.</b> He, Ne y Ar son ejemplos.</p></article></div>
+          <p class="foot"></p>
+        </section>
+
+        <section id="familias-2" class="alt" tabindex="-1" aria-labelledby="t-familias-2">
+          <div class="head"><p class="eyebrow">02 · Familias</p><h2 id="t-familias-2">Cuatro familias más</h2></div>
+          <div class="row body"><article class="card s"><h3>Grupo 13</h3><p class="ct">Familia del boro. Ejemplos: B y Al.</p></article><article class="card p"><h3>Grupo 14</h3><p class="ct">Familia del carbono. Ejemplos: C y Si.</p></article><article class="card d"><h3>Grupo 15</h3><p class="ct">Familia del nitrógeno. Ejemplos: N y P.</p></article><article class="card f"><h3>Grupo 16</h3><p class="ct">Calcógenos o familia del oxígeno. Ejemplos: O y S.</p></article></div><p class="lead note">Pertenecer a la misma familia no significa ser del mismo tipo: C es no metal y Si es metaloide, aunque ambos están en el grupo 14.</p>
+          <p class="foot"></p>
+        </section>
+
+        <section id="clasificacion" class="" tabindex="-1" aria-labelledby="t-clasificacion">
+          <div class="head"><p class="eyebrow">03 · Clasificación</p><h2 id="t-clasificacion">Familia y tipo no son lo mismo</h2></div>
+          <div class="row body"><article class="card s"><h3>Metales</h3><p class="ct">Ocupan principalmente la izquierda y el centro. Ejemplos: Na y Fe.</p></article><article class="card p"><h3>No metales</h3><p class="ct">Se encuentran sobre todo a la derecha; H es una excepción por su ubicación. Ejemplos: O y Cl.</p></article><article class="card d"><h3>Metaloides</h3><p class="ct">Están cerca del límite escalonado. Ejemplos habituales: B, Si y Ge.</p></article></div><p class="lead note">Las fronteras son una guía escolar: la clasificación de algunos elementos limítrofes varía según la referencia.</p>
+          <p class="foot"></p>
+        </section>
+
+        <section id="explorador" class="alt" tabindex="-1" aria-labelledby="t-explorador">
+          <div class="head"><p class="eyebrow">04 · Explorador</p><h2 id="t-explorador">Elegí un elemento</h2></div>
+          <div class="periodic-controls">
+          <label for="pt-choice">Elemento</label><select id="pt-choice"></select>
+          <button id="by-groups" type="button" aria-pressed="true">Resaltar grupo</button>
+          <button id="by-blocks" type="button" aria-pressed="false">Colorear bloques</button>
+          <span id="pt-legend" class="pt-legend" aria-label="Colores de los bloques" hidden><b class="chip s">s</b><b class="chip p">p</b><b class="chip d">d</b><b class="chip f">f</b></span>
+          </div>
+          <div id="periodic-table" class="periodic-table" aria-label="Tabla periódica interactiva"></div>
+          <p id="pt-result" class="pt-result" aria-live="polite"></p>
+          <p class="periodic-note">Filas separadas: lantánidos (período 6) y actínidos (período 7). Numeración de grupos: <a href="https://iupac.org/what-we-do/periodic-table-of-elements/">IUPAC</a>.</p>
+          <p class="foot"></p>
+        </section>
+
+        <section id="bloques" class="" tabindex="-1" aria-labelledby="t-bloques">
+          <div class="head"><p class="eyebrow">05 · Puente a configuración electrónica</p><h2 id="t-bloques">Bloques s, p, d y f</h2></div>
+          <div class="row body"><article class="card s"><h3>Bloque s</h3><p class="ct">Principalmente grupos 1 y 2. Ejemplo: Sr. He también es s, aunque esté en el grupo 18.</p></article><article class="card p"><h3>Bloque p</h3><p class="ct">Grupos 13–18, excepto He. Ejemplo: Sn.</p></article><article class="card d"><h3>Bloque d</h3><p class="ct">Región central de la tabla. Ejemplo: Fe.</p></article><article class="card f"><h3>Bloque f</h3><p class="ct">Zona de las series inferiores. Ejemplo: Ce.</p></article></div><p class="lead note">En el siguiente tema vas a relacionar estos bloques con los subniveles de la configuración electrónica.</p>
+          <p class="foot"></p>
+        </section>
+
+        <section id="ejemplo" class="alt" tabindex="-1" aria-labelledby="t-ejemplo">
+          <div class="head"><p class="eyebrow">06 · Ejemplo resuelto</p><h2 id="t-ejemplo">¿Cómo clasifico al cloro?</h2></div>
+          <div class="guide-layout body">
+          <article class="card p"><h3>Cloro</h3><p class="big">Cl</p><p class="ct">Número atómico: 17</p></article>
+          <article class="card w"><h3>Leé su posición</h3><ol class="steps"><li>Columna 17 → grupo 17, familia de los halógenos.</li><li>Fila 3 → período 3.</li><li>En la región derecha → bloque p. El cloro es un no metal.</li></ol><p class="chip k">Grupo 17 · Período 3 · Halógeno</p></article>
+          </div>
+          <p class="foot"></p>
+        </section>
+
+        <section id="practica" class="dark" tabindex="-1" aria-labelledby="t-practica">
+          <div class="head"><p class="eyebrow">07 · Ahora te toca</p><h2 id="t-practica">Clasificá sin memorizar la tabla</h2></div>
+          <div class="row body"><article class="card s"><h3>Potasio (K)</h3><p class="ct">Buscá grupo, período y familia.</p></article><article class="card p"><h3>Argón (Ar)</h3><p class="ct">Buscá grupo, familia y bloque.</p></article><article class="card d"><h3>Silicio (Si)</h3><p class="ct">Buscá grupo, período y tipo de elemento.</p></article></div><p class="lead note">Explicá una decisión y después verificala en el explorador.</p><p class="note"><a class="chip sm f" href="#explorador">Abrir explorador</a></p>
+          <p class="foot"></p>
+        </section>
+
+        <section id="cierre" class="dark" tabindex="-1" aria-labelledby="t-cierre">
+          <div class="head"><p class="eyebrow">Para recordar</p><h2 id="t-cierre">Ubicar primero, clasificar después</h2></div>
+          <div class="col body">
+          <div class="sumrow"><p class="chip s tag">1</p><p class="ct">Columna → grupo. Fila → período.</p></div>
+          <div class="sumrow"><p class="chip p tag">2</p><p class="ct">Familia, tipo de elemento y bloque describen cosas distintas.</p></div>
+          <div class="sumrow"><p class="chip f tag">3</p><p class="ct">Siguiente tema: ¿cómo se distribuyen los electrones?</p></div></div>
+          <p class="foot"></p>
+        </section>
+      </div>
+    </main>
+  </div>
+  <nav id="hud" class="hud" aria-label="Controles de presentación">
+    <output id="counter" aria-live="polite" aria-atomic="true"></output>
+    <button id="prev" type="button" aria-label="Diapositiva anterior" title="Anterior (←)">◀</button>
+    <button id="next" type="button" aria-label="Diapositiva siguiente" title="Siguiente (→)">▶</button>
+    <button id="full" type="button" aria-label="Pantalla completa" title="Pantalla completa (F)" aria-pressed="false">⛶</button>
+    <button id="all" type="button" aria-label="Ver todas las diapositivas" title="Ver todas / imprimir" aria-controls="index">▦</button>
+    <p id="status" role="status" hidden></p>
+  </nav>
+</div>
+<aside id="index" class="slide-index" aria-label="Índice de diapositivas" hidden>
+  <h1>Diapositivas</h1>
+  <p class="index-caption">Elegí una diapositiva o imprimí toda la presentación.</p>
+  <div class="index-toolbar"><button id="resume" type="button">Volver a la presentación</button><button id="print" type="button">Imprimir / PDF</button></div>
+  <ol id="index-list" class="index-grid"></ol>
+</aside>
+<script data-tema="Química · Tabla periódica">
+(() => {
+  'use strict';
+  const W = 1920, H = 1080;
+  const find = id => document.getElementById(id);
+  const viewer = find('viewer'), viewport = find('viewport'), frame = find('frame'), stage = find('stage');
+  const prev = find('prev'), next = find('next'), full = find('full'), all = find('all');
+  const counter = find('counter'), index = find('index'), list = find('index-list'), status = find('status');
+  const slides = [...stage.querySelectorAll(':scope > section')];
+  const theme = document.currentScript.dataset.tema || document.title;
+  if (!slides.length) return;
+  let current = 0, startX = null, startY = null;
+
+  const title = (s, i) => s.querySelector('h1,h2')?.textContent.trim() || 'Diapositiva ' + (i+1);
+  const cards = slides.map((s, i) => {
+    const foot = s.querySelector('.foot');
+    if (foot) { foot.textContent = theme; foot.dataset.n = String(i+1); }
+    const li = document.createElement('li'), button = document.createElement('button');
+    const n = document.createElement('span'), label = document.createElement('b');
+    button.type = 'button';
+    n.textContent = 'Diapositiva ' + (i+1);
+    label.textContent = title(s, i);
+    button.append(n, label); li.append(button); list.append(li);
+    button.addEventListener('click', () => { closeIndex(false); show(i, true, true); });
+    return button;
+  });
+
+  function fit() {
+    if (viewer.hidden) return;
+    const cs = getComputedStyle(viewport);
+    const x = viewport.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const y = viewport.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const scale = Math.max(0.01, Math.min(x / W, y / H));
+    frame.style.width = (W * scale) + 'px';
+    frame.style.height = (H * scale) + 'px';
+    stage.style.transform = 'scale(' + scale + ')';
+  }
+
+  function hashIndex() {
+    const hash = location.hash.slice(1);
+    if (/^\d+$/.test(hash)) return Math.max(0, Math.min(slides.length-1, Number(hash)-1));
+    return Math.max(0, slides.findIndex(s => s.id === hash));
+  }
+
+  function show(i, writeHash = true, focus = false) {
+    current = Math.max(0, Math.min(slides.length-1, i));
+    slides.forEach((s, n) => { s.hidden = n !== current; });
+    cards.forEach((b,n) => b.setAttribute('aria-current', String(n === current)));
+    counter.textContent = (current+1) + ' / ' + slides.length;
+    prev.disabled = current === 0;
+    next.disabled = current === slides.length-1;
+    if (writeHash) {
+      const hash = '#' + (slides[current].id || current+1);
+      if (location.hash !== hash) history.pushState(null, '', hash);
+    }
+    if (focus) slides[current].focus({preventScroll:true});
+  }
+
+  function openIndex() {
+    index.hidden = false; viewer.hidden = true;
+    cards[current].focus();
+  }
+
+  function closeIndex(returnFocus = true) {
+    index.hidden = true; viewer.hidden = false;
+    fit();
+    if (returnFocus) all.focus();
+  }
+
+  async function toggleFull() {
+    if (document.fullscreenElement) { await document.exitFullscreen(); return; }
+    if (document.body.classList.contains('focus-mode')) {
+      document.body.classList.remove('focus-mode');
+      status.textContent = ''; status.hidden = true;
+      updateFull();
+      return;
+    }
+    try {
+      if (!document.documentElement.requestFullscreen) throw new Error('No disponible');
+      await document.documentElement.requestFullscreen();
+    } catch {
+      document.body.classList.add('focus-mode');
+      status.textContent = 'Modo presentación. En el celular, girá la pantalla para ampliar.';
+      status.hidden = false;
+      updateFull();
+    }
+  }
+
+  function updateFull() {
+    full.setAttribute('aria-pressed', String(Boolean(document.fullscreenElement) || document.body.classList.contains('focus-mode')));
+    fit();
+  }
+
+  prev.addEventListener('click', () => show(current-1, true, true));
+  next.addEventListener('click', () => show(current+1, true, true));
+  full.addEventListener('click', toggleFull);
+  all.addEventListener('click', openIndex);
+  find('resume').addEventListener('click', () => closeIndex());
+  find('print').addEventListener('click', () => window.print());
+  addEventListener('resize', fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(viewport);
+  addEventListener('fullscreenchange', updateFull);
+  addEventListener('hashchange', () => show(hashIndex(), false));
+  addEventListener('popstate', () => show(hashIndex(), false));
+
+  addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
+    if (e.key === 'Escape') {
+      if (!index.hidden) closeIndex();
+      else if (document.body.classList.contains('focus-mode')) toggleFull();
+      return;
+    }
+    if (!index.hidden || e.target.closest?.('button,a,input,select,textarea,[contenteditable]')) return;
+    const keys = { ArrowRight:current+1, PageDown:current+1, ' ':current+1, Enter:current+1,
+      ArrowLeft:current-1, PageUp:current-1, Home:0, End:slides.length-1 };
+    if (Object.hasOwn(keys,e.key)) { e.preventDefault(); show(keys[e.key], true, true); }
+    else if (e.key.toLowerCase() === 'f') { e.preventDefault(); toggleFull(); }
+  });
+
+  frame.addEventListener('touchstart', e => {
+    startX = e.changedTouches[0].clientX; startY = e.changedTouches[0].clientY;
+  }, {passive:true});
+  frame.addEventListener('touchcancel', () => { startX = startY = null; }, {passive:true});
+  frame.addEventListener('touchend', e => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX, dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > 1.5 * Math.abs(dy)) show(current + (dx < 0 ? 1 : -1));
+    startX = startY = null;
+  }, {passive:true});
+
+  show(hashIndex(), false); fit();
+})();
+</script>
+<script>
+(() => {
+  const elements = [[1,"H","Hidrógeno",1,1,"s",1,1],[2,"He","Helio",1,18,"s",1,18],[3,"Li","Litio",2,1,"s",2,1],[4,"Be","Berilio",2,2,"s",2,2],[5,"B","Boro",2,13,"p",2,13],[6,"C","Carbono",2,14,"p",2,14],[7,"N","Nitrógeno",2,15,"p",2,15],[8,"O","Oxígeno",2,16,"p",2,16],[9,"F","Flúor",2,17,"p",2,17],[10,"Ne","Neón",2,18,"p",2,18],[11,"Na","Sodio",3,1,"s",3,1],[12,"Mg","Magnesio",3,2,"s",3,2],[13,"Al","Aluminio",3,13,"p",3,13],[14,"Si","Silicio",3,14,"p",3,14],[15,"P","Fósforo",3,15,"p",3,15],[16,"S","Azufre",3,16,"p",3,16],[17,"Cl","Cloro",3,17,"p",3,17],[18,"Ar","Argón",3,18,"p",3,18],[19,"K","Potasio",4,1,"s",4,1],[20,"Ca","Calcio",4,2,"s",4,2],[21,"Sc","Escandio",4,3,"d",4,3],[22,"Ti","Titanio",4,4,"d",4,4],[23,"V","Vanadio",4,5,"d",4,5],[24,"Cr","Cromo",4,6,"d",4,6],[25,"Mn","Manganeso",4,7,"d",4,7],[26,"Fe","Hierro",4,8,"d",4,8],[27,"Co","Cobalto",4,9,"d",4,9],[28,"Ni","Níquel",4,10,"d",4,10],[29,"Cu","Cobre",4,11,"d",4,11],[30,"Zn","Zinc",4,12,"d",4,12],[31,"Ga","Galio",4,13,"p",4,13],[32,"Ge","Germanio",4,14,"p",4,14],[33,"As","Arsénico",4,15,"p",4,15],[34,"Se","Selenio",4,16,"p",4,16],[35,"Br","Bromo",4,17,"p",4,17],[36,"Kr","Kriptón",4,18,"p",4,18],[37,"Rb","Rubidio",5,1,"s",5,1],[38,"Sr","Estroncio",5,2,"s",5,2],[39,"Y","Itrio",5,3,"d",5,3],[40,"Zr","Circonio",5,4,"d",5,4],[41,"Nb","Niobio",5,5,"d",5,5],[42,"Mo","Molibdeno",5,6,"d",5,6],[43,"Tc","Tecnecio",5,7,"d",5,7],[44,"Ru","Rutenio",5,8,"d",5,8],[45,"Rh","Rodio",5,9,"d",5,9],[46,"Pd","Paladio",5,10,"d",5,10],[47,"Ag","Plata",5,11,"d",5,11],[48,"Cd","Cadmio",5,12,"d",5,12],[49,"In","Indio",5,13,"p",5,13],[50,"Sn","Estaño",5,14,"p",5,14],[51,"Sb","Antimonio",5,15,"p",5,15],[52,"Te","Telurio",5,16,"p",5,16],[53,"I","Yodo",5,17,"p",5,17],[54,"Xe","Xenón",5,18,"p",5,18],[55,"Cs","Cesio",6,1,"s",6,1],[56,"Ba","Bario",6,2,"s",6,2],[57,"La","Lantano",6,0,"d",8,4],[58,"Ce","Cerio",6,0,"f",8,5],[59,"Pr","Praseodimio",6,0,"f",8,6],[60,"Nd","Neodimio",6,0,"f",8,7],[61,"Pm","Prometio",6,0,"f",8,8],[62,"Sm","Samario",6,0,"f",8,9],[63,"Eu","Europio",6,0,"f",8,10],[64,"Gd","Gadolinio",6,0,"f",8,11],[65,"Tb","Terbio",6,0,"f",8,12],[66,"Dy","Disprosio",6,0,"f",8,13],[67,"Ho","Holmio",6,0,"f",8,14],[68,"Er","Erbio",6,0,"f",8,15],[69,"Tm","Tulio",6,0,"f",8,16],[70,"Yb","Iterbio",6,0,"f",8,17],[71,"Lu","Lutecio",6,0,"d",8,18],[72,"Hf","Hafnio",6,4,"d",6,4],[73,"Ta","Tantalio",6,5,"d",6,5],[74,"W","Wolframio",6,6,"d",6,6],[75,"Re","Renio",6,7,"d",6,7],[76,"Os","Osmio",6,8,"d",6,8],[77,"Ir","Iridio",6,9,"d",6,9],[78,"Pt","Platino",6,10,"d",6,10],[79,"Au","Oro",6,11,"d",6,11],[80,"Hg","Mercurio",6,12,"d",6,12],[81,"Tl","Talio",6,13,"p",6,13],[82,"Pb","Plomo",6,14,"p",6,14],[83,"Bi","Bismuto",6,15,"p",6,15],[84,"Po","Polonio",6,16,"p",6,16],[85,"At","Astato",6,17,"p",6,17],[86,"Rn","Radón",6,18,"p",6,18],[87,"Fr","Francio",7,1,"s",7,1],[88,"Ra","Radio",7,2,"s",7,2],[89,"Ac","Actinio",7,0,"d",9,4],[90,"Th","Torio",7,0,"f",9,5],[91,"Pa","Protactinio",7,0,"f",9,6],[92,"U","Uranio",7,0,"f",9,7],[93,"Np","Neptunio",7,0,"f",9,8],[94,"Pu","Plutonio",7,0,"f",9,9],[95,"Am","Americio",7,0,"f",9,10],[96,"Cm","Curio",7,0,"f",9,11],[97,"Bk","Berkelio",7,0,"f",9,12],[98,"Cf","Californio",7,0,"f",9,13],[99,"Es","Einsteinio",7,0,"f",9,14],[100,"Fm","Fermio",7,0,"f",9,15],[101,"Md","Mendelevio",7,0,"f",9,16],[102,"No","Nobelio",7,0,"f",9,17],[103,"Lr","Lawrencio",7,0,"f",9,18],[104,"Rf","Rutherfordio",7,4,"d",7,4],[105,"Db","Dubnio",7,5,"d",7,5],[106,"Sg","Seaborgio",7,6,"d",7,6],[107,"Bh","Bohrio",7,7,"d",7,7],[108,"Hs","Hassio",7,8,"d",7,8],[109,"Mt","Meitnerio",7,9,"d",7,9],[110,"Ds","Darmstadtio",7,10,"d",7,10],[111,"Rg","Roentgenio",7,11,"d",7,11],[112,"Cn","Copernicio",7,12,"d",7,12],[113,"Nh","Nihonio",7,13,"p",7,13],[114,"Fl","Flerovio",7,14,"p",7,14],[115,"Mc","Moscovio",7,15,"p",7,15],[116,"Lv","Livermorio",7,16,"p",7,16],[117,"Ts","Teneso",7,17,"p",7,17],[118,"Og","Oganesón",7,18,"p",7,18]];
+  const grid=document.getElementById('periodic-table'), select=document.getElementById('pt-choice'), result=document.getElementById('pt-result');
+  const groups=document.getElementById('by-groups'), blocks=document.getElementById('by-blocks');
+  const families={1:'alcalino',2:'alcalinotérreo',13:'familia del boro',14:'familia del carbono',15:'familia del nitrógeno',16:'calcógeno',17:'halógeno',18:'familia de los gases nobles'};
+  const types=new Map();
+  for (const [name, symbols] of [['no metal','H C N O F P S Se Cl Br I He Ne Ar Kr Xe Rn'],['metaloide','B Si Ge As Sb Te'],['clasificación variable o propiedades poco conocidas','Po At Nh Fl Mc Lv Ts Og']]) for(const sym of symbols.split(' ')) types.set(sym,name);
+  let selected=17,mode='group';
+  function cell(txt,r,c,css){const e=document.createElement('span');e.textContent=txt;e.className=css;e.style.gridRow=r;e.style.gridColumn=c;grid.append(e);}
+  for(let g=1;g<=18;g++) cell(g,1,g+1,'pt-axis');
+  for(let p=1;p<=9;p++) cell(p<=7?p:p===8?'Ln':'An',p+1,1,'pt-axis');
+  cell('57–71',7,4,'pt-place');cell('89–103',8,4,'pt-place');
+  const buttons=new Map();
+  for(const [z,sym,name,p,g,b,r,c] of elements){
+    select.append(new Option(sym+' · '+name,z));
+    const el=document.createElement('button');
+    el.type='button';el.className='pt-el';el.style.gridRow=r+1;el.style.gridColumn=c+1;
+    el.setAttribute('aria-label',name+' ('+sym+'), número atómico '+z);
+    const number=document.createElement('small');number.textContent=z;number.setAttribute('aria-hidden','true');
+    el.append(number,document.createTextNode(sym));el.addEventListener('click',()=>{selected=z;update();});
+    grid.append(el);buttons.set(z,el);
+  }
+  function update(){
+    const [z,sym,name,p,g,b,r]=elements[selected-1];
+    const family=z===1?'fuera de los metales alcalinos':!g?(r===8?'lantánido':'actínido'):(families[g]||'región de transición');
+    const group=g?'grupo '+g:'serie inferior';
+    const type=types.get(sym)||'metal';
+    result.textContent=sym+' · '+name+' · Z = '+z+' · '+group+' · período '+p+' · '+family+' · '+type+' · bloque '+b;
+    select.value=String(z);
+    groups.setAttribute('aria-pressed',String(mode==='group'));blocks.setAttribute('aria-pressed',String(mode==='block'));
+    document.getElementById('pt-legend').hidden=mode!=='block';
+    for(const [n,,,,gg,bb,rr] of elements){
+      const el=buttons.get(n);
+      el.setAttribute('aria-pressed',String(n===z));
+      el.dataset.highlight=String(mode==='group'&&(g?gg===g:rr===r));
+      el.dataset.block=mode==='block'?bb:'';
+    }
+  }
+  select.addEventListener('change',()=>{selected=Number(select.value);update();});
+  groups.addEventListener('click',()=>{mode='group';update();});
+  blocks.addEventListener('click',()=>{mode='block';update();});
+  update();
+})();
+</script>
+</body>
+</html>

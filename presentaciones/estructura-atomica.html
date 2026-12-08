@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Presentación de Química sobre partículas, número atómico y másico, isótopos e iones.">
+<title>Estructura atómica · Ciencias Interactivas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+
+:root{
+  --ink:#12203A;--soft:#44506A;--paper:#F6F3EA;--paper2:#ECE6D6;--card:#FBF9F3;--mute:#B9C2D6;
+  --s:#F4977A;--p:#7FB8D6;--d:#B79FDB;--f:#F2C45A;
+  --sd:#A3340F;--pd:#1D6A96;--dd:#6B46A8;--fd:#9A5B00;
+}
+body{font-family:'Nunito Sans',Arial,sans-serif;color:var(--ink)}
+section{background:var(--paper);color:var(--ink);padding:128px 128px 160px;counter-increment:page;font-family:'Nunito Sans',Arial,sans-serif}
+section.alt{background:var(--paper2)}
+section.dark{background:var(--ink);color:var(--paper)}
+section.cover{padding:128px}
+
+h1,h2,h3{font-family:'Rubik',Arial,sans-serif;margin:0}
+h1{font-size:120px;font-weight:600;line-height:1.05}
+h2{font-size:72px;font-weight:600;line-height:1.1}
+h3{font-size:44px;font-weight:600;line-height:1.1}
+p{margin:0}
+
+.eyebrow{font-size:32px;font-weight:700;letter-spacing:3px;line-height:1.2;color:var(--sd)}
+.dark .eyebrow{color:var(--s)}
+.head{display:flex;flex-direction:column;gap:12px}
+.body{margin-top:48px}
+.note{margin-top:32px}
+.lead{font-size:32px;line-height:1.4;color:var(--soft)}
+.dark .lead{color:var(--mute)}
+.lead.xl{font-size:44px;line-height:1.25}
+.ct{font-size:32px;line-height:1.3}
+.cap{font-size:32px;font-weight:700;line-height:1.3;color:var(--soft)}
+.big{font-family:'Rubik',Arial,sans-serif;font-size:120px;font-weight:600;line-height:1}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;line-height:1;color:var(--soft)}
+.foot::after{content:"  ·  " counter(page)}
+.dark .foot{color:var(--mute)}
+.ts{color:var(--sd)}
+.tp{color:var(--pd)}
+.td{color:var(--dd)}
+.tf{color:var(--fd)}
+
+.row{display:flex;gap:24px}
+.row.top{align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:16px}
+.two{display:flex;gap:96px}
+.left{width:760px;display:flex;flex-direction:column;gap:40px}
+.right{flex:1;display:flex;flex-direction:column;gap:20px}
+.left2{width:640px;display:flex;flex-direction:column;gap:32px}
+.right2{flex:1;display:flex;flex-direction:column;gap:16px}
+
+.card{flex:1;display:flex;flex-direction:column;gap:16px;padding:32px;border-radius:28px;background:var(--paper2);color:var(--ink)}
+.card.s{background:var(--s)}
+.card.p{background:var(--p)}
+.card.d{background:var(--d)}
+.card.f{background:var(--f)}
+.card.w{background:var(--card)}
+.up{display:flex;flex-direction:column;gap:16px}
+.illus{display:flex;align-items:center;gap:12px}
+
+.chip{font-family:'Rubik',Arial,sans-serif;font-size:44px;font-weight:600;line-height:1;padding:14px 22px;border-radius:18px;background:var(--paper2);color:var(--ink)}
+.chip.s{background:var(--s)}
+.chip.p{background:var(--p)}
+.chip.d{background:var(--d)}
+.chip.f{background:var(--f)}
+.chip.k{background:var(--ink);color:var(--paper)}
+.chip.n{background:var(--card)}
+.chip.sm{font-size:32px;padding:10px 16px;border-radius:14px}
+.tag{width:80px;padding:14px 0;text-align:center}
+
+.pill{flex:1;font-size:32px;font-weight:700;line-height:1.2;padding:20px 24px;border-radius:20px;background:var(--card);color:var(--ink)}
+.pill.k{background:var(--ink);color:var(--paper)}
+.map{display:flex;align-items:center;gap:20px}
+.arr{width:44px;font-size:44px;font-weight:700;line-height:1;text-align:center;color:var(--soft)}
+
+.orb{font-size:44px;line-height:1.1;width:96px;padding:14px 0;text-align:center;border:4px solid var(--ink);border-radius:14px;background:var(--card);color:var(--ink)}
+.orb.lg{width:120px;padding:20px 0}
+.orb.s{border-color:var(--sd)}
+.orb.p{border-color:var(--pd)}
+.orb.d{border-color:var(--dd)}
+.orb.f{border-color:var(--fd)}
+.dif{color:var(--sd);font-weight:700}
+.orow{display:flex;align-items:center;gap:32px}
+.olab{width:380px;display:flex;align-items:center;gap:20px}
+
+.read{display:flex;align-items:center;gap:28px}
+.orow2{display:flex;align-items:center;gap:14px}
+.lab{width:190px}
+
+.sq{font-family:'Rubik',Arial,sans-serif;font-size:120px;font-weight:600;line-height:1;width:200px;padding:40px 0;text-align:center;border-radius:36px;color:var(--ink)}
+.sq.s{background:var(--s)}
+.sq.p{background:var(--p)}
+.sq.d{background:var(--d)}
+.sq.f{background:var(--f)}
+.stage{display:flex;flex-direction:column;justify-content:space-between;height:824px}
+.mid{display:flex;flex-direction:column;gap:24px}
+
+.tile{width:320px;display:flex;flex-direction:column;gap:8px;padding:28px;border-radius:28px;background:var(--p);color:var(--ink)}
+.tile.fl{flex:1;width:auto;background:var(--paper2)}
+.z{font-size:32px;font-weight:700;line-height:1}
+.steps{flex:1;font-size:32px;line-height:1.35;margin:0}
+.steps li{margin:0 0 14px}
+
+.chips{margin-top:40px;gap:14px}
+.grp{display:flex;gap:12px;padding:16px;border-radius:24px;background:var(--card)}
+.two2{display:flex;gap:72px;align-items:flex-start}
+.grp2{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.callout{margin-top:40px}
+.stat{flex:1;display:flex;flex-direction:column;gap:16px;padding:32px;border-radius:28px;background:var(--card);color:var(--ink)}
+
+.pt{display:flex;flex-direction:column;gap:6px}
+.prow{display:flex;gap:8px}
+.prow.fr{padding-left:60px}
+.prow.gap{margin-top:22px}
+.pn{width:52px;font-size:24px;font-weight:700;line-height:1;padding:14px 0;color:var(--soft)}
+.pg{flex:1;display:grid;grid-template-columns:repeat(18,1fr);gap:4px}
+.seg{font-size:32px;font-weight:700;line-height:1;padding:10px 0;text-align:center;border-radius:10px;color:var(--ink)}
+.seg.s{background:var(--s)}
+.seg.p{background:var(--p)}
+.seg.d{background:var(--d)}
+.seg.f{background:var(--f)}
+.cl{grid-column:1/2}
+.cr{grid-column:18/19}
+.cs{grid-column:1/3}
+.cd{grid-column:3/13}
+.cp{grid-column:13/19}
+.cf{grid-column:3/17}
+.legend{display:flex;align-items:center;gap:20px}
+
+.tbl{font-size:32px;color:var(--ink);font-family:'Nunito Sans',Arial,sans-serif}
+.sumrow{display:flex;align-items:flex-start;gap:28px}
+
+
+
+/* Visor e índice. Las diapositivas conservan el lienzo original de 1920 × 1080. */
+*{box-sizing:border-box}
+:root{color-scheme:dark}
+body{margin:0;background:#0b1220;color:var(--paper)}
+section,.slide-index{color-scheme:light}
+.hidden,[hidden]{display:none!important}
+.viewer{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100vh;height:100dvh}
+.viewport{position:relative;min-height:0;display:grid;place-items:center;overflow:hidden;padding:12px}
+.frame{position:relative;width:min(100%,960px);aspect-ratio:16 / 9;overflow:hidden;border-radius:5px;box-shadow:0 8px 36px #0008}
+#stage{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:0 0;counter-reset:page}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden}
+#stage>section:focus{outline:none}
+.foot::after{content:"  ·  " attr(data-n)}
+.steps{padding-left:44px}
+.steps li:last-child{margin-bottom:0}
+.guide-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:44px}
+.card{min-width:0}
+.rule{border-top:3px solid var(--ink);padding-top:20px}
+.hud{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:8px 10px max(10px,env(safe-area-inset-bottom));color:var(--mute)}
+.hud button,.index-toolbar button{display:inline-grid;place-items:center;height:44px;min-width:48px;padding:4px 12px;border:1px solid #465775;border-radius:10px;color:#e8eefc;background:#1b2740;font:700 16px 'Nunito Sans',Arial,sans-serif;cursor:pointer}
+.hud button:disabled{opacity:.42;cursor:default}
+.hud button:not(:disabled):hover,.index-toolbar button:hover{background:#2b3a59}
+:focus-visible{outline:3px solid var(--f);outline-offset:3px}
+#counter{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+#status{font-size:13px;text-align:center;margin:0;padding:4px 12px}
+.viewport{touch-action:pan-y}
+body.focus-mode .viewer{position:fixed;inset:0;z-index:2;background:#0b1220}
+.slide-index{max-width:1080px;margin:0 auto;padding:26px 18px;color:var(--paper)}
+.slide-index h1{font-size:clamp(26px,5vw,42px);margin-bottom:10px}
+.slide-index .index-caption{color:var(--mute);margin-bottom:18px}
+.index-toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.index-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;padding:0;list-style:none}
+.index-grid button{display:flex;flex-direction:column;text-align:left;gap:8px;width:100%;min-height:120px;border:2px solid transparent;border-radius:18px;padding:18px;color:var(--ink);background:var(--paper);font:inherit;cursor:pointer}
+.index-grid button[aria-current="true"]{border-color:var(--f);background:var(--paper2)}
+.index-grid b{font-family:'Rubik',Arial,sans-serif;font-size:20px}
+.index-grid span{color:var(--soft)}
+.noscript{padding:16px}
+@media(max-width:550px){.viewport{padding:6px}.hud{gap:5px}.hud button{min-width:44px}}
+@page{size:1920px 1080px;margin:0}
+@media print{
+ html,body{height:auto;background:white;overflow:visible;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #viewer,#viewer[hidden],body.focus-mode #viewer,#viewport,#frame,#stage{display:block!important;position:static!important;width:1920px!important;height:auto!important;transform:none!important;overflow:visible!important;padding:0;border-radius:0;box-shadow:none}
+ #stage>section,#stage>section[hidden]{display:block!important;position:relative;break-after:page;page-break-after:always}
+ #stage>section:last-child{break-after:auto;page-break-after:auto}
+ #hud,#status,#index,.noscript{display:none!important}
+}
+/* Notación nuclear y práctica; los controles preservan el lienzo 16:9. */
+.nuclide{display:flex;justify-content:center;align-items:center;font:600 154px/1.05 Rubik,Arial,sans-serif}
+.nuclide-numbers{display:flex;flex-direction:column;gap:32px;font:700 52px/1 'Nunito Sans',Arial,sans-serif;margin-right:16px}
+.nuclide-charge{align-self:flex-start;font:700 52px/1 'Nunito Sans',Arial,sans-serif;margin:5px 0 0 13px}
+.notation-card .ct{text-align:center}
+.atom-form label,.atom-form select,.atom-form input,.atom-form button{font:700 37px/1.25 'Nunito Sans',Arial,sans-serif;color:var(--ink)}
+.atom-form select,.atom-form input,.atom-form button{border:3px solid var(--ink);border-radius:18px;padding:13px 20px;background:var(--paper)}
+.atom-form button{background:var(--ink);color:var(--paper);cursor:pointer}
+.atom-inputs{margin-top:14px;align-items:flex-end}
+.atom-inputs label{flex:1;display:grid;gap:8px}
+.atom-form input{width:100%;min-width:0}
+.atom-feedback{min-height:90px;margin-top:4px}
+.atom-feedback[data-ok="true"]{color:#155b43}
+.atom-feedback[data-ok="false"]{color:var(--sd)}
+@media print{.atom-form button{visibility:hidden}.atom-feedback{visibility:hidden}}
+</style>
+</head>
+<body>
+<noscript><p class="noscript">Activá JavaScript para navegar entre las diapositivas. Podés verlas todas al imprimir.</p></noscript>
+<div id="viewer" class="viewer">
+  <div id="viewport" class="viewport">
+    <main id="frame" class="frame" aria-label="Presentación 16:9">
+      <div id="stage">
+<section id="portada" class="dark cover" tabindex="-1" aria-labelledby="titulo-portada">
+  <div class="stage">
+    <p class="eyebrow">Química · Tema 01</p>
+    <div class="mid">
+      <h1 id="titulo-portada">Estructura atómica</h1>
+      <p class="lead xl">¿Qué cambia cuando un átomo gana un electrón o tiene un neutrón más?</p>
+    </div>
+    <div class="row" aria-label="Secuencia de la clase"><p class="chip s">Partículas</p><p class="chip p">Identidad</p><p class="chip d">Isótopos</p><p class="chip f">Iones</p></div>
+  </div>
+</section>
+
+<section id="particulas" class="alt" tabindex="-1" aria-labelledby="titulo-particulas">
+  <div class="head"><p class="eyebrow">01 · Dentro del átomo</p><h2 id="titulo-particulas">Tres partículas, dos regiones</h2></div>
+  <div class="row body">
+    <article class="card s"><p class="big">p<sup>+</sup></p><h3>Protón</h3><p class="ct">Carga +1 · En el núcleo.</p></article>
+    <article class="card p"><p class="big">n<sup>0</sup></p><h3>Neutrón</h3><p class="ct">Carga 0 · En el núcleo.</p></article>
+    <article class="card d"><p class="big">e<sup>−</sup></p><h3>Electrón</h3><p class="ct">Carga −1 · En la nube electrónica, alrededor del núcleo.</p></article>
+  </div>
+  <p class="lead note">Las cargas se expresan en unidades de la carga elemental. El núcleo reúne casi toda la masa del átomo.</p>
+  <p class="foot"></p>
+</section>
+
+<section id="identidad" tabindex="-1" aria-labelledby="titulo-identidad">
+  <div class="head"><p class="eyebrow">02 · Los números del núcleo</p><h2 id="titulo-identidad">Z identifica; A cuenta</h2></div>
+  <div class="row body">
+    <article class="card s"><h3>Número atómico, Z</h3><p class="ct">Cuenta los protones. Si cambia Z, cambia el elemento.</p><p class="chip n">Z = p⁺</p></article>
+    <article class="card p"><h3>Número másico, A</h3><p class="ct">Cuenta protones y neutrones. No es la masa atómica promedio de la tabla.</p><p class="chip n">A = p⁺ + n⁰</p></article>
+  </div>
+  <p class="lead note">Para hallar los neutrones: <strong>n⁰ = A − Z</strong>. Necesitás saber qué isótopo estás usando.</p>
+  <p class="foot"></p>
+</section>
+
+<section id="notacion" class="alt" tabindex="-1" aria-labelledby="titulo-notacion">
+  <div class="head"><p class="eyebrow">03 · La notación nuclear</p><h2 id="titulo-notacion">¿Dónde se escribe cada dato?</h2></div>
+  <div class="guide-layout body">
+    <article class="card p notation-card">
+      <div class="nuclide" aria-hidden="true"><div class="nuclide-numbers"><span>24</span><span>12</span></div><strong>Mg</strong><span class="nuclide-charge">2+</span></div>
+      <p class="ct">Se lee: ion magnesio-24 con carga +2.</p>
+    </article>
+    <article class="card w"><div class="col">
+      <p class="ct"><strong>Arriba a la izquierda:</strong> A = 24.</p><p class="ct"><strong>Abajo a la izquierda:</strong> Z = 12.</p>
+      <p class="ct"><strong>Arriba a la derecha:</strong> carga 2+. Si es neutro, no se escribe carga.</p>
+      <p class="ct"><strong>Centro:</strong> Mg es el símbolo del elemento.</p>
+    </div></article>
+  </div>
+  <p class="foot"></p>
+</section>
+
+<section id="isotopos" tabindex="-1" aria-labelledby="titulo-isotopos">
+  <div class="head"><p class="eyebrow">04 · Distintos neutrones</p><h2 id="titulo-isotopos">Isótopos: mismo elemento, distinto A</h2></div>
+  <div class="row body">
+    <article class="card p"><h3><sup>35</sup>Cl · Cloro-35</h3><p class="ct">Z = 17 → 17 protones.</p><p class="chip n">35 − 17 = 18 neutrones</p></article>
+    <article class="card d"><h3><sup>37</sup>Cl · Cloro-37</h3><p class="ct">Z = 17 → 17 protones.</p><p class="chip n">37 − 17 = 20 neutrones</p></article>
+  </div>
+  <p class="lead note">Los dos son cloro porque tienen 17 protones. Como átomos neutros, ambos tienen 17 electrones.</p>
+  <p class="foot"></p>
+</section>
+
+<section id="iones" class="alt" tabindex="-1" aria-labelledby="titulo-iones">
+  <div class="head"><p class="eyebrow">05 · Distintos electrones</p><h2 id="titulo-iones">Iones: la carga cambia</h2></div>
+  <div class="row body">
+    <article class="card w"><h3>Neutro</h3><p class="ct">La cantidad de protones y electrones es igual.</p><p class="chip n">p⁺ = e⁻</p></article>
+    <article class="card s"><h3>Catión</h3><p class="ct">Pierde electrones y queda con carga positiva.</p><p class="chip n">K → K<sup>+</sup></p></article>
+    <article class="card d"><h3>Anión</h3><p class="ct">Gana electrones y queda con carga negativa.</p><p class="chip n">S → S<sup>2−</sup></p></article>
+  </div>
+  <p class="lead note">Carga con signo = p⁺ − e⁻. Al formar un ion no cambian Z ni A.</p>
+  <p class="foot"></p>
+</section>
+
+<section id="ejemplo-magnesio" tabindex="-1" aria-labelledby="titulo-ejemplo">
+  <div class="head"><p class="eyebrow">Ejemplo resuelto · Datos, procedimiento y respuesta</p><h2 id="titulo-ejemplo">De <sup>24</sup>Mg a <sup>24</sup>Mg<sup>2+</sup></h2></div>
+  <div class="guide-layout body">
+    <article class="card p"><h3>Datos</h3><p class="ct">El magnesio-24 tiene Z = 12 y A = 24.</p><p class="ct">Comparamos el átomo neutro con el ion de carga +2.</p></article>
+    <article class="card w"><h3>Procedimiento</h3><ol class="steps">
+      <li>Protones: p⁺ = Z = 12 en ambos.</li><li>Neutrones: n⁰ = A − Z = 24 − 12 = 12 en ambos.</li>
+      <li>Electrones del ion: e⁻ = p⁺ − carga = 12 − (+2) = 10.</li>
+    </ol><p class="chip d">Neutro: 12 e⁻ · Ion Mg<sup>2+</sup>: 10 e⁻</p></article>
+  </div>
+  <p class="foot"></p>
+</section>
+
+<section id="comprobar" class="alt" tabindex="-1" aria-labelledby="titulo-comprobar">
+  <div class="head"><p class="eyebrow">Ahora te toca · Actividad interactiva</p><h2 id="titulo-comprobar">Contá las partículas</h2></div>
+  <form id="practica-atomo" class="card w body atom-form">
+    <label for="especie">1. Elegí una especie</label>
+    <select id="especie" aria-label="Especie química">
+      <option value="0">Oxígeno-16 (O²⁻) · Z = 8, A = 16, carga −2</option>
+      <option value="1">Sodio-23 (Na) · Z = 11, A = 23, carga 0</option>
+      <option value="2">Aluminio-27 (Al³⁺) · Z = 13, A = 27, carga +3</option>
+    </select>
+    <div class="row atom-inputs">
+      <label>2. Protones <input name="protones" type="number" min="0" step="1" inputmode="numeric" required></label>
+      <label>Neutrones <input name="neutrones" type="number" min="0" step="1" inputmode="numeric" required></label>
+      <label>Electrones <input name="electrones" type="number" min="0" step="1" inputmode="numeric" required></label>
+      <button type="submit">Comprobar</button>
+    </div>
+    <p id="resultado-atomo" class="ct atom-feedback" role="status">Pista: usá Z, A − Z y Z − carga.</p>
+  </form>
+  <p class="foot"></p>
+</section>
+
+<section id="practica" tabindex="-1" aria-labelledby="titulo-practica">
+  <div class="head"><p class="eyebrow">Cuaderno · Dos retos</p><h2 id="titulo-practica">Explicá qué cambió</h2></div>
+  <div class="row body">
+    <article class="card s"><h3>1. Dos átomos de carbono</h3><p class="ct">Compará <sup>12</sup>C y <sup>13</sup>C neutros. Ambos tienen Z = 6. Contá sus protones, neutrones y electrones. ¿Por qué son isótopos?</p></article>
+    <article class="card p"><h3>2. El ion potasio</h3><p class="ct">Para <sup>39</sup>K<sup>+</sup> (Z = 19), contá las tres partículas. ¿Es catión o anión? Justificá con su carga.</p></article>
+  </div>
+  <p class="lead note">Empezá por los protones. Después identificá el dato que necesitás para cada cálculo.</p>
+  <p class="foot"></p>
+</section>
+
+<section id="resumen" class="dark" tabindex="-1" aria-labelledby="titulo-resumen">
+  <div class="head"><p class="eyebrow">Para recordar</p><h2 id="titulo-resumen">¿Qué cambia y qué se conserva?</h2></div>
+  <div class="row body">
+    <article class="card s"><h3>Protones</h3><p class="ct">Definen el elemento. Z = p⁺.</p></article>
+    <article class="card p"><h3>Neutrones</h3><p class="ct">Distinguen isótopos del mismo elemento. n⁰ = A − Z.</p></article>
+    <article class="card d"><h3>Electrones</h3><p class="ct">Determinan la carga al comparar con los protones. e⁻ = Z − carga.</p></article>
+  </div>
+  <p class="lead xl note">Siguiente tema: si un elemento tiene varios isótopos, ¿qué masa aparece en la tabla periódica?</p>
+  <p class="foot"></p>
+</section>
+      </div>
+    </main>
+  </div>
+  <nav id="hud" class="hud" aria-label="Controles de presentación">
+    <output id="counter" aria-live="polite" aria-atomic="true"></output>
+    <button id="prev" type="button" aria-label="Diapositiva anterior" title="Anterior (←)">◀</button>
+    <button id="next" type="button" aria-label="Diapositiva siguiente" title="Siguiente (→)">▶</button>
+    <button id="full" type="button" aria-label="Pantalla completa" title="Pantalla completa (F)" aria-pressed="false">⛶</button>
+    <button id="all" type="button" aria-label="Ver todas las diapositivas" title="Ver todas / imprimir" aria-controls="index">▦</button>
+    <p id="status" role="status" hidden></p>
+  </nav>
+</div>
+<aside id="index" class="slide-index" aria-label="Índice de diapositivas" hidden>
+  <h1>Diapositivas</h1>
+  <p class="index-caption">Elegí una diapositiva o imprimí toda la presentación.</p>
+  <div class="index-toolbar"><button id="resume" type="button">Volver a la presentación</button><button id="print" type="button">Imprimir / PDF</button></div>
+  <ol id="index-list" class="index-grid"></ol>
+</aside>
+<script data-tema="Química · Estructura atómica">
+(() => {
+  'use strict';
+  const W = 1920, H = 1080;
+  const find = id => document.getElementById(id);
+  const viewer = find('viewer'), viewport = find('viewport'), frame = find('frame'), stage = find('stage');
+  const prev = find('prev'), next = find('next'), full = find('full'), all = find('all');
+  const counter = find('counter'), index = find('index'), list = find('index-list'), status = find('status');
+  const slides = [...stage.querySelectorAll(':scope > section')];
+  const theme = document.currentScript.dataset.tema || document.title;
+  if (!slides.length) return;
+  let current = 0, startX = null, startY = null;
+
+  const title = (s, i) => s.querySelector('h1,h2')?.textContent.trim() || 'Diapositiva ' + (i+1);
+  const cards = slides.map((s, i) => {
+    const foot = s.querySelector('.foot');
+    if (foot) { foot.textContent = theme; foot.dataset.n = String(i+1); }
+    const li = document.createElement('li'), button = document.createElement('button');
+    const n = document.createElement('span'), label = document.createElement('b');
+    button.type = 'button';
+    n.textContent = 'Diapositiva ' + (i+1);
+    label.textContent = title(s, i);
+    button.append(n, label); li.append(button); list.append(li);
+    button.addEventListener('click', () => { closeIndex(false); show(i, true, true); });
+    return button;
+  });
+
+  function fit() {
+    if (viewer.hidden) return;
+    const cs = getComputedStyle(viewport);
+    const x = viewport.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const y = viewport.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const scale = Math.max(0.01, Math.min(x / W, y / H));
+    frame.style.width = (W * scale) + 'px';
+    frame.style.height = (H * scale) + 'px';
+    stage.style.transform = 'scale(' + scale + ')';
+  }
+
+  function hashIndex() {
+    const hash = location.hash.slice(1);
+    if (/^\d+$/.test(hash)) return Math.max(0, Math.min(slides.length-1, Number(hash)-1));
+    return Math.max(0, slides.findIndex(s => s.id === hash));
+  }
+
+  function show(i, writeHash = true, focus = false) {
+    current = Math.max(0, Math.min(slides.length-1, i));
+    slides.forEach((s, n) => { s.hidden = n !== current; });
+    cards.forEach((b,n) => b.setAttribute('aria-current', String(n === current)));
+    counter.textContent = (current+1) + ' / ' + slides.length;
+    prev.disabled = current === 0;
+    next.disabled = current === slides.length-1;
+    if (writeHash) {
+      const hash = '#' + (slides[current].id || current+1);
+      if (location.hash !== hash) history.pushState(null, '', hash);
+    }
+    if (focus) slides[current].focus({preventScroll:true});
+  }
+
+  function openIndex() {
+    index.hidden = false; viewer.hidden = true;
+    cards[current].focus();
+  }
+
+  function closeIndex(returnFocus = true) {
+    index.hidden = true; viewer.hidden = false;
+    fit();
+    if (returnFocus) all.focus();
+  }
+
+  async function toggleFull() {
+    if (document.fullscreenElement) { await document.exitFullscreen(); return; }
+    if (document.body.classList.contains('focus-mode')) {
+      document.body.classList.remove('focus-mode');
+      status.textContent = ''; status.hidden = true;
+      updateFull();
+      return;
+    }
+    try {
+      if (!document.documentElement.requestFullscreen) throw new Error('No disponible');
+      await document.documentElement.requestFullscreen();
+    } catch {
+      document.body.classList.add('focus-mode');
+      status.textContent = 'Modo presentación. En el celular, girá la pantalla para ampliar.';
+      status.hidden = false;
+      updateFull();
+    }
+  }
+
+  function updateFull() {
+    full.setAttribute('aria-pressed', String(Boolean(document.fullscreenElement) || document.body.classList.contains('focus-mode')));
+    fit();
+  }
+
+  prev.addEventListener('click', () => show(current-1, true, true));
+  next.addEventListener('click', () => show(current+1, true, true));
+  full.addEventListener('click', toggleFull);
+  all.addEventListener('click', openIndex);
+  find('resume').addEventListener('click', () => closeIndex());
+  find('print').addEventListener('click', () => window.print());
+  addEventListener('resize', fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(viewport);
+  addEventListener('fullscreenchange', updateFull);
+  addEventListener('hashchange', () => show(hashIndex(), false));
+  addEventListener('popstate', () => show(hashIndex(), false));
+
+  addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
+    if (e.key === 'Escape') {
+      if (!index.hidden) closeIndex();
+      else if (document.body.classList.contains('focus-mode')) toggleFull();
+      return;
+    }
+    if (!index.hidden || e.target.closest?.('button,a,input,select,textarea,[contenteditable]')) return;
+    const keys = { ArrowRight:current+1, PageDown:current+1, ' ':current+1, Enter:current+1,
+      ArrowLeft:current-1, PageUp:current-1, Home:0, End:slides.length-1 };
+    if (Object.hasOwn(keys,e.key)) { e.preventDefault(); show(keys[e.key], true, true); }
+    else if (e.key.toLowerCase() === 'f') { e.preventDefault(); toggleFull(); }
+  });
+
+  frame.addEventListener('touchstart', e => {
+    startX = e.changedTouches[0].clientX; startY = e.changedTouches[0].clientY;
+  }, {passive:true});
+  frame.addEventListener('touchcancel', () => { startX = startY = null; }, {passive:true});
+  frame.addEventListener('touchend', e => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX, dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > 1.5 * Math.abs(dy)) show(current + (dx < 0 ? 1 : -1));
+    startX = startY = null;
+  }, {passive:true});
+
+  show(hashIndex(), false); fit();
+})();
+</script>
+<script>
+(() => {
+  const form = document.querySelector('#practica-atomo');
+  const species = document.querySelector('#especie');
+  const feedback = document.querySelector('#resultado-atomo');
+  const given = [{z:8,a:16,q:-2},{z:11,a:23,q:0},{z:13,a:27,q:3}];
+  const fieldNames = ['protones', 'neutrones', 'electrones'];
+  const rules = ['p⁺ = Z', 'n⁰ = A − Z', 'e⁻ = Z − carga'];
+  const resetFeedback = () => {
+    feedback.textContent = 'Pista: usá Z, A − Z y Z − carga.';
+    feedback.removeAttribute('data-ok');
+  };
+  species.addEventListener('change', () => {
+    fieldNames.forEach(n => { form.elements.namedItem(n).value = ''; });
+    resetFeedback();
+  });
+  fieldNames.forEach(n => form.elements.namedItem(n).addEventListener('input', resetFeedback));
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const {z,a,q} = given[Number(species.value)];
+    const expected = [z, a-z, z-q];
+    const wrong = fieldNames.flatMap((n,i) => form.elements.namedItem(n).valueAsNumber === expected[i] ? [] : [rules[i]]);
+    feedback.dataset.ok = String(wrong.length === 0);
+    feedback.textContent = wrong.length ? 'Revisá: ' + wrong.join('; ') + '.' : '¡Correcto! Las tres cantidades corresponden a la especie.';
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,6 +1,39 @@
 /* Módulos de Química del portal. No requiere servicios externos. */
 window.PORTAL.chemistry = [
   {
+    id: 'estructura-atomica',
+    icon: 'Z',
+    name: 'Estructura atómica',
+    presentationHtml: 'presentaciones/estructura-atomica.html',
+    presentationOnly: true,
+    tag: 'Tema 01 · Química',
+    color: '#a3340f',
+    description: 'Leé la notación de un átomo y distinguí un ion de un isótopo.',
+    sections: ['Protones, neutrones y electrones', 'Número atómico Z y número másico A', 'Átomos neutros e iones', 'Isótopos y comprobador']
+  },
+  {
+    id: 'masa-atomica-promedio',
+    icon: 'u',
+    name: 'Masa atómica promedio',
+    presentationHtml: 'presentaciones/masa-atomica-promedio.html',
+    presentationOnly: true,
+    tag: 'Tema 02 · Química',
+    color: '#1d6a96',
+    description: 'Usá las masas y abundancias de los isótopos para calcular un promedio ponderado.',
+    sections: ['Masa isotópica y abundancia', 'Ejemplo resuelto: cloro', 'Explorador de mezclas', 'Práctica: magnesio']
+  },
+  {
+    id: 'tabla-periodica',
+    icon: '▦',
+    name: 'Tabla periódica',
+    presentationHtml: 'presentaciones/tabla-periodica.html',
+    presentationOnly: true,
+    tag: 'Tema 03 · Química',
+    color: '#6b46a8',
+    description: 'Ubicá y clasificá los elementos por grupo, período, familia y bloque.',
+    sections: ['Grupos y períodos', 'Familias y tipos de elementos', 'Tabla interactiva de 118 elementos', 'Bloques s, p, d y f']
+  },
+  {
     id: 'configuracion-electronica',
     icon: 'Q',
     name: 'Configuración electrónica',

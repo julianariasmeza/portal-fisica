@@ -20,7 +20,7 @@ with sync_playwright() as p:
   page.on('pageerror',lambda e:errors.append(str(e)))
   page.route('https://fonts.googleapis.com/**',lambda route:route.abort())
   page.goto(base+'#quimica')
-  expect(page.locator('#module-list h3')).to_have_text(['Configuración electrónica','Números cuánticos'])
+  expect(page.locator('#module-list h3')).to_have_text(['Estructura atómica', 'Masa atómica promedio', 'Tabla periódica', 'Configuración electrónica', 'Números cuánticos'])
   page.locator('#module-list [data-route="numeros-cuanticos"]').click()
   expect(page.get_by_role('heading',level=1)).to_have_text('Números cuánticos')
   page.get_by_role('tab',name='Práctica').click()
