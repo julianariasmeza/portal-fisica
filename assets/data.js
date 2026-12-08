@@ -493,6 +493,8 @@ window.PORTAL = {
       "id": "gravitacion",
       "icon": "◌",
       "name": "Gravitación",
+      "presentation": "presentacion-gravitacion.tex",
+      "practice": "practica-gravitacion.tex",
       "tag": "Gravedad",
       "color": "#4663b5",
       "description": "Ley de gravitación universal, campo gravitatorio, masa, peso y distancia al centro.",

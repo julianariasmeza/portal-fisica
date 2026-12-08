@@ -1,0 +1,64 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[spanish]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,siunitx,xcolor,geometry,fancyhdr,tcolorbox}
+\setlength{\headheight}{13.6pt}
+\geometry{margin=1.8cm}
+\sisetup{output-decimal-marker={,}}
+\definecolor{azul}{HTML}{164B70}
+\pagestyle{fancy}\fancyhf{}\lhead{\textcolor{azul}{Física | Gravitación universal}}\rhead{Práctica}\cfoot{\thepage}
+\setlength{\parindent}{0pt}
+\newcommand{\ej}[2]{\textcolor{azul}{\textbf{Ejercicio #1.}} #2\par\medskip\textcolor{gray}{Datos e incógnita:}\par\vspace{1.5cm}\textcolor{gray}{Fórmula y procedimiento:}\par\vspace{4.8cm}\textcolor{gray}{Respuesta:}\ \hrulefill\par\vfill}
+\newcommand{\tema}[1]{\section*{\textcolor{azul}{#1}}}
+\begin{document}
+{\Huge\bfseries\color{azul} Gravitación universal}\par\medskip
+{\large Formulario y práctica de Física}\par\bigskip
+Nombre: \hrulefill\quad Fecha: \rule{3cm}{0.4pt}
+\tema{Formulario}
+\begin{tcolorbox}[colback=blue!3,colframe=azul,title=Ecuaciones principales]
+\[F_g=G\frac{Mm}{r^2}\qquad g=G\frac{M}{r^2}\]
+\[v=\sqrt{\frac{GM}{r}}\qquad r=R+h\]
+\[G=6{,}67\times10^{-11}\;\mathrm{N\,m^2/kg^2}\]
+\end{tcolorbox}
+\begin{tabular}{lll}
+\textbf{Símbolo}&\textbf{Magnitud}&\textbf{Unidad SI}\\[5pt]
+$F_g$& Fuerza gravitatoria & N\\[5pt]
+$M,m$& Masas & kg\\[5pt]
+$r$& Distancia entre centros o radio orbital & m\\[5pt]
+$R$& Radio del planeta & m\\[5pt]
+$h$& Altura sobre la superficie & m\\[5pt]
+$g$& Magnitud del campo gravitacional & N/kg o m/s$^2$\\[5pt]
+$v$& Rapidez orbital & m/s
+\end{tabular}
+\tema{Indicaciones}
+Identifique los datos, seleccione la fórmula, sustituya los valores y realice el procedimiento. Exprese las respuestas en unidades SI. Considere cuerpos esféricos y órbitas circulares cuando corresponda. Convierta los kilómetros a metros antes de calcular.
+\newpage
+\tema{I. Ley de gravitación universal}
+\ej{1}{Dos cuerpos de masas $40\,\mathrm{kg}$ y $60\,\mathrm{kg}$ se encuentran separados por $2\,\mathrm{m}$ entre sus centros. Determine la fuerza gravitatoria entre ellos.}
+\ej{2}{Dos cuerpos de masas $800\,\mathrm{kg}$ y $1200\,\mathrm{kg}$ están separados por $5\,\mathrm{m}$. Calcule la fuerza de atracción gravitatoria.}
+\newpage
+\ej{3}{Dos cuerpos de $200\,\mathrm{kg}$ y $300\,\mathrm{kg}$ se atraen con una fuerza de $1{,}00\times10^{-6}\,\mathrm{N}$. Determine la distancia entre sus centros.}
+\ej{4}{Un cuerpo de $500\,\mathrm{kg}$ atrae a otro con una fuerza de $2{,}00\times10^{-6}\,\mathrm{N}$. Si la separación entre centros es de $4\,\mathrm{m}$, determine la masa del segundo cuerpo.}
+\newpage
+\tema{II. Campo gravitacional}
+\ej{5}{La Tierra tiene una masa de $5{,}97\times10^{24}\,\mathrm{kg}$ y un radio de $6{,}37\times10^6\,\mathrm{m}$. Calcule el campo gravitacional en su superficie.}
+\ej{6}{La Luna tiene una masa de $7{,}35\times10^{22}\,\mathrm{kg}$ y un radio de $1{,}74\times10^6\,\mathrm{m}$. Determine el campo gravitacional en su superficie.}
+\newpage
+\ej{7}{Un planeta posee una masa de $4{,}8\times10^{24}\,\mathrm{kg}$ y un radio de $6000\,\mathrm{km}$. Calcule el campo gravitacional a $500\,\mathrm{km}$ sobre su superficie.}
+\ej{8}{En la superficie de un planeta de radio $3{,}0\times10^6\,\mathrm{m}$, el campo gravitacional es de $4{,}5\,\mathrm{N/kg}$. Determine la masa del planeta.}
+\newpage
+\tema{III. Velocidad orbital}
+\ej{9}{Un satélite describe una órbita circular alrededor de la Tierra a una distancia de $7{,}0\times10^6\,\mathrm{m}$ de su centro. Si la masa terrestre es $5{,}97\times10^{24}\,\mathrm{kg}$, calcule su rapidez orbital.}
+\ej{10}{Un satélite gira alrededor de un planeta de masa $8{,}0\times10^{24}\,\mathrm{kg}$ y radio $7000\,\mathrm{km}$. Si su altura orbital es de $800\,\mathrm{km}$, determine su rapidez orbital.}
+\newpage
+\ej{11}{Un satélite gira alrededor de un planeta de masa $6{,}0\times10^{24}\,\mathrm{kg}$ con rapidez orbital de $7000\,\mathrm{m/s}$. Determine el radio de su órbita circular.}
+\ej{12}{Un satélite describe una órbita circular de radio $9{,}0\times10^6\,\mathrm{m}$ con rapidez de $6000\,\mathrm{m/s}$. Determine la masa del planeta.}
+\newpage
+\tema{IV. Relaciones entre variables}
+\ej{13}{Dos cuerpos se atraen con una fuerza de $80\,\mathrm{N}$. Si se duplica la distancia entre sus centros sin modificar sus masas, determine la nueva fuerza.}
+\ej{14}{Dos cuerpos se atraen con una fuerza de $24\,\mathrm{N}$. Si se triplica una masa y se duplica la otra, manteniendo la distancia constante, determine la nueva fuerza.}
+\newpage
+\ej{15}{Un satélite tiene una rapidez orbital de $8000\,\mathrm{m/s}$. Si el radio de su órbita circular se cuadruplica alrededor del mismo planeta, determine su nueva rapidez orbital.}
+\ej{16}{Dos planetas tienen el mismo radio, pero el segundo posee cuatro veces la masa del primero. Compare sus campos gravitacionales superficiales y explique cuál tendría mayor rapidez orbital para un satélite a igual distancia del centro.}
+\end{document}

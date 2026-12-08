@@ -1,0 +1,159 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+\usepackage[spanish]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,siunitx,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\sisetup{output-decimal-marker={,},group-separator={\,}}
+\definecolor{navy}{HTML}{163B59}
+\definecolor{teal}{HTML}{087F8C}
+\definecolor{purple}{HTML}{7839A4}
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{frametitle}{fg=white,bg=navy}
+\setbeamercolor{block title}{fg=white,bg=teal}
+\setbeamercolor{block body}{bg=teal!7}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\color{navy}\insertframenumber\hspace{4mm}\vspace{2mm}}
+\newcommand{\resp}[1]{\[\color{purple}\boxed{#1}\]}
+\newcommand{\orbita}{\begin{tikzpicture}[>=Stealth,scale=.85]
+\draw[teal,thick] (0,0) circle (2);\fill[navy!85] (0,0) circle (.65);\node[white] at (0,0) {$M$};\fill[purple] (2,0) circle (.13);\draw[dashed] (0,0)--node[below]{$r$}(2,0);\draw[->,very thick,purple] (2,0)--(2,1.15) node[right]{$v$};\draw[->,very thick,teal] (1.85,0)--(.85,0) node[above]{$F_g$};\end{tikzpicture}}
+\title{Gravitación universal}
+\subtitle{Fuerza gravitatoria, campo y velocidad orbital}
+\author{Física | Educación diversificada}
+\date{}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{Formulario}
+\begin{columns}[T]\column{.48\textwidth}
+\begin{block}{Fuerza gravitatoria}\[F_g=G\frac{Mm}{r^2}\]\end{block}
+\begin{block}{Campo gravitacional}\[g=G\frac{M}{r^2}\]\end{block}
+\column{.48\textwidth}
+\begin{block}{Velocidad orbital circular}\[v=\sqrt{\frac{GM}{r}}\]\end{block}
+\begin{block}{Distancia al centro}\[r=R+h\]\end{block}
+\end{columns}
+\[G=6{,}67\times10^{-11}\;\mathrm{N\,m^2/kg^2}\]
+\end{frame}
+\begin{frame}{Simbología y unidades}
+\begin{center}\begin{tabular}{lll}
+\textbf{Símbolo}&\textbf{Magnitud}&\textbf{Unidad SI}\\\hline
+$F_g$& Fuerza gravitatoria & N\\
+$M,m$& Masas & kg\\
+$r$& Distancia entre centros & m\\
+$R$& Radio del planeta & m\\
+$h$& Altura sobre la superficie & m\\
+$g$& Campo gravitacional & N/kg o m/s$^2$\\
+$v$& Rapidez orbital & m/s
+\end{tabular}\end{center}
+\end{frame}
+\begin{frame}{Ley de gravitación universal}
+Dos cuerpos con masa se atraen mutuamente.
+\begin{center}\begin{tikzpicture}[>=Stealth]
+\fill[navy] (0,0) circle (.65);\fill[teal] (7,0) circle (.45);\node[white] at (0,0){$M$};\node[white] at (7,0){$m$};\draw[->,very thick,purple] (.7,0)--(2.4,0) node[above]{$F_g$};\draw[->,very thick,purple] (6.5,0)--(4.8,0) node[above]{$F_g$};\draw[<->] (0,-1)--node[below]{$r$}(7,-1);\end{tikzpicture}\end{center}
+\[F_g=G\frac{Mm}{r^2}\]
+Las fuerzas tienen igual magnitud y sentidos opuestos.
+\end{frame}
+\begin{frame}{¿Cómo influyen las masas?}
+\[F_g\propto Mm\]
+\begin{itemize}\item Si una masa se duplica, la fuerza se duplica.
+\item Si ambas masas se duplican, la fuerza se cuadruplica.
+\end{itemize}
+\begin{block}{Ejemplo}Si inicialmente $F_g=20\,\mathrm N$ y una masa se triplica, la nueva fuerza es $60\,\mathrm N$, manteniendo fija la distancia.\end{block}
+\end{frame}
+\begin{frame}{¿Cómo influye la distancia?}
+\begin{columns}\column{.48\textwidth}
+\[F_g\propto\frac{1}{r^2}\]
+\begin{itemize}\item Doble distancia: $F_g/4$.
+\item Triple distancia: $F_g/9$.
+\item Mitad de distancia: $4F_g$.
+\end{itemize}
+\column{.48\textwidth}
+\begin{tikzpicture}[scale=.85,>=Stealth]
+\draw[->] (0,0)--(5,0) node[right]{$r/r_0$};\draw[->] (0,0)--(0,3.5) node[above]{$F/F_0$};\draw[teal,very thick,domain=.58:4.5,samples=70] plot(\x,{1/(\x*\x)});\foreach \x in {1,2,3,4}{\draw (\x,.07)--(\x,-.07) node[below]{\x};}\draw (.07,1)--(-.07,1) node[left]{1};\end{tikzpicture}
+\end{columns}\end{frame}
+\begin{frame}{Ejemplo 1 | Fuerza gravitatoria}
+Dos cuerpos de masas $500\,\mathrm{kg}$ y $800\,\mathrm{kg}$ están separados por $2\,\mathrm m$ entre sus centros. Determine la fuerza gravitatoria.
+\begin{block}{Datos}\[M=500\,\mathrm{kg},\quad m=800\,\mathrm{kg},\quad r=2\,\mathrm m\]\end{block}
+\[F_g=G\frac{Mm}{r^2}\]
+\end{frame}
+\begin{frame}{Ejemplo 1 | Sustitución y resultado}
+\[F_g=\frac{(6{,}67\times10^{-11})(500)(800)}{2^2}\]
+\[F_g=\frac{2{,}668\times10^{-5}}{4}\]
+\resp{F_g=6{,}67\times10^{-6}\,\mathrm N}
+La fuerza es atractiva y muy pequeña para estas masas.
+\end{frame}
+\begin{frame}{Implicaciones de la gravitación}
+\begin{itemize}\setlength\itemsep{10pt}
+\item Mantiene los planetas en órbita alrededor del Sol.
+\item Mantiene la Luna y los satélites en órbita terrestre.
+\item Explica el peso y la caída de los cuerpos.
+\item Las diferencias de atracción gravitatoria contribuyen a las mareas.
+\end{itemize}
+\end{frame}
+\begin{frame}{Campo gravitacional}
+Es la fuerza gravitatoria por unidad de masa de prueba.
+\[g=\frac{F_g}{m}=G\frac{M}{r^2}\]
+\begin{center}\begin{tikzpicture}[>=Stealth,scale=.8]
+\fill[navy] (0,0) circle (.7);\node[white] at (0,0){$M$};\foreach \a in {0,45,...,315}{\draw[->,teal,thick] (\a:2)--(\a:.85);}\end{tikzpicture}\end{center}
+El campo apunta hacia el centro del cuerpo que lo produce.
+\end{frame}
+\begin{frame}{Distancia al centro del planeta}
+\begin{columns}\column{.48\textwidth}
+\[r=R+h\]
+$R$: radio del planeta.\\[4pt]
+$h$: altura sobre la superficie.\\[4pt]
+En la superficie: $h=0$ y $r=R$.
+\column{.48\textwidth}
+\begin{tikzpicture}[>=Stealth,scale=.9]
+\fill[navy!80] (0,0) circle (1.3);\fill[teal] (2.5,0) circle (.12);\draw[->,white,thick] (0,0)--node[above]{$R$}(1.3,0);\draw[<->] (1.3,.35)--node[above]{$h$}(2.5,.35);\draw[<->] (0,-1.6)--node[below]{$r$}(2.5,-1.6);\end{tikzpicture}
+\end{columns}\end{frame}
+\begin{frame}{Ejemplo 2 | Campo gravitacional terrestre}
+Determine el campo gravitacional en la superficie de la Tierra.
+\begin{block}{Datos}\[M=5{,}97\times10^{24}\,\mathrm{kg}\]\[R=6{,}37\times10^6\,\mathrm m\]\end{block}
+\[g=G\frac{M}{R^2}\]
+\end{frame}
+\begin{frame}{Ejemplo 2 | Sustitución y resultado}
+\[g=\frac{(6{,}67\times10^{-11})(5{,}97\times10^{24})}{(6{,}37\times10^6)^2}\]
+\resp{g\approx9{,}81\,\mathrm{N/kg}}
+Equivale aproximadamente a $9{,}81\,\mathrm{m/s^2}$.
+\end{frame}
+\begin{frame}{Velocidad orbital}
+\begin{columns}\column{.48\textwidth}
+Para una órbita circular, la gravedad proporciona la fuerza centrípeta.
+\[G\frac{Mm}{r^2}=\frac{mv^2}{r}\]
+\[v=\sqrt{\frac{GM}{r}}\]
+\column{.48\textwidth}\centering\orbita
+\end{columns}\end{frame}
+\begin{frame}{¿Qué modifica la velocidad orbital?}
+\[v\propto\sqrt{M}\qquad v\propto\frac{1}{\sqrt r}\]
+\begin{itemize}\setlength\itemsep{8pt}
+\item Si la masa del planeta se cuadruplica, la rapidez orbital se duplica.
+\item Si el radio orbital se cuadruplica, la rapidez se reduce a la mitad.
+\item La masa del satélite no aparece en la fórmula, bajo la aproximación de satélite de masa despreciable frente al planeta.
+\end{itemize}\end{frame}
+\begin{frame}{Ejemplo 3 | Satélite terrestre}
+Un satélite describe una órbita circular a $400\,\mathrm{km}$ sobre la superficie terrestre. Determine su rapidez orbital.
+\begin{block}{Datos}\[M=5{,}97\times10^{24}\,\mathrm{kg},\quad R=6{,}37\times10^6\,\mathrm m\]\[h=400\,000\,\mathrm m\]\end{block}
+\[r=R+h=6{,}77\times10^6\,\mathrm m\]
+\end{frame}
+\begin{frame}{Ejemplo 3 | Sustitución y resultado}
+\[v=\sqrt{\frac{GM}{r}}\]
+\[v=\sqrt{\frac{(6{,}67\times10^{-11})(5{,}97\times10^{24})}{6{,}77\times10^6}}\]
+\resp{v\approx7{,}67\times10^3\,\mathrm{m/s}}
+\end{frame}
+\begin{frame}{Práctica | Fuerza gravitatoria}
+\begin{enumerate}\setlength\itemsep{12pt}
+\item Dos masas de $200\,\mathrm{kg}$ y $300\,\mathrm{kg}$ están separadas por $3\,\mathrm m$. Calcule la fuerza gravitatoria.
+\item Si la fuerza inicial es $36\,\mathrm N$ y la distancia se triplica, determine la nueva fuerza.
+\end{enumerate}\end{frame}
+\begin{frame}{Práctica | Campo y órbitas}
+\begin{enumerate}\setcounter{enumi}{2}\setlength\itemsep{12pt}
+\item Un planeta tiene masa $4\times10^{24}\,\mathrm{kg}$ y radio $5\times10^6\,\mathrm m$. Calcule el campo en su superficie.
+\item Un satélite orbita ese planeta a una distancia de $8\times10^6\,\mathrm m$ de su centro. Determine su rapidez orbital circular.
+\end{enumerate}\end{frame}
+\begin{frame}{Respuestas de la práctica}
+\begin{align*}
+1.\quad F_g&=4{,}45\times10^{-7}\,\mathrm N\\
+2.\quad F_g&=4\,\mathrm N\\
+3.\quad g&=10{,}67\,\mathrm{N/kg}\\
+4.\quad v&=5{,}77\times10^3\,\mathrm{m/s}
+\end{align*}\end{frame}
+\end{document}
