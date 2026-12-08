@@ -350,19 +350,31 @@
       relativo: [field('f1', 'Velocidad A respecto al suelo (km/h)', 80), field('f2', 'Velocidad B respecto al suelo (km/h)', 50)],
       mrua: [field('f1', 'Velocidad inicial (m/s)', 0), field('f2', 'Aceleración (m/s²)', 2.5), field('f3', 'Tiempo (s)', 8)],
       graficas: [field('f1', 'Posición inicial (m)', 2), field('f2', 'Posición final (m)', 14), field('f3', 'Tiempo transcurrido (s)', 4)],
+      'trabajo-energia': [field('f1', 'Masa (kg)', 2), field('f2', 'Altura inicial (m)', 5),
+        `<div class="field"><label for="f3">Fracción del descenso</label><input id="f3" type="range" min="0" max="100" step="1" value="50"></div>`],
+      gravitacion: [field('f1', 'Masa del cuerpo M (kg)', 1000), field('f2', 'Masa de prueba m (kg)', 100), field('f3', 'Distancia entre centros (m)', 2)],
       dinamica: [
         field('f1', 'Masa (kg)', 20), field('f2', 'Fuerza aplicada (N)', 100),
         field('f3', 'Ángulo sobre la horizontal (°)', 30), field('f4', 'Coeficiente de fricción μₖ', 0.15)
       ]
     };
+    const labInfo = {
+      'trabajo-energia': ['Energía en caída libre', 'Partí del reposo y mové el control desde que soltás el objeto (0 %) hasta el suelo (100 %). Sin aire y con el suelo como nivel cero, ¿cuándo se igualan las dos energías?'],
+      gravitacion: ['La gravedad y la distancia', 'Probá duplicar la distancia entre centros sin cambiar las masas. ¿Qué pasa con la fuerza y con el campo producido por M? El modelo usa masas puntuales.']
+    };
+    const [labTitle, labInstructions] = labInfo[m.id] || ['Experimentá con los valores', 'Modificá los datos y observá los resultados calculados automáticamente.'];
     return `
       <div class="panel">
         <span class="eyebrow">LABORATORIO INTERACTIVO</span>
-        <h2 style="margin-top:10px">Experimentá con los valores</h2>
-        <p class="muted">Modificá los datos y observá los resultados calculados automáticamente.</p>
+        <h2 style="margin-top:10px">${labTitle}</h2>
+        <p class="muted">${labInstructions}</p>
         <div class="input-grid">${(forms[m.id] || []).join('')}</div>
         <div id="calc-result" class="calc-result" aria-live="polite"></div>
         ${m.id === 'graficas' ? graph() : ''}
+        ${m.id === 'trabajo-energia' ? `<div id="energy-bars" class="input-grid" style="margin-top:1rem">
+          <div class="field"><label for="ep">Energía potencial</label><progress id="ep" max="100" value="50" style="width:100%;accent-color:#b16f1c"></progress></div>
+          <div class="field"><label for="ek">Energía cinética</label><progress id="ek" max="100" value="50" style="width:100%;accent-color:#4663b5"></progress></div>
+        </div>` : ''}
         <p class="note" style="margin-top:20px">Se aplican las fórmulas del modelo ideal y las convenciones de signo indicadas en el módulo. Usá punto o coma decimal según admita tu navegador.</p>
       </div>`;
   }
@@ -411,6 +423,32 @@
         const f = k * N;
         const net = b * Math.cos(t) - f;
         out = `N = ${fmt(N)} N · fₖ = ${fmt(f)} N · a = ${fmt(Math.max(0, net) / a)} m/s²`;
+      }
+    }
+    if (m.id === 'trabajo-energia') {
+      const valid = a > 0 && b > 0 && Number.isFinite(a * 9.8 * b);
+      document.getElementById('energy-bars').style.display = valid ? '' : 'none';
+      if (!valid) {
+        out = 'Ingresá una masa y una altura inicial mayores que cero.';
+      } else {
+        const fraction = c / 100;
+        const total = a * 9.8 * b;
+        const kinetic = total * fraction;
+        const potential = total - kinetic;
+        document.getElementById('ep').value = 100 - c;
+        document.getElementById('ek').value = c;
+        out = `Descenso: ${fmt(c)} % · h = ${fmt(b * (1 - fraction))} m · Rapidez = ${fmt(Math.sqrt(b * fraction) * Math.sqrt(19.6))} m/s · Ep = ${fmt(potential)} J · Ec = ${fmt(kinetic)} J · E total = ${fmt(total)} J`;
+      }
+    }
+    if (m.id === 'gravitacion') {
+      const fieldStrength = 6.67e-11 * a / c / c;
+      const force = fieldStrength * b;
+      if ([a, b, c, fieldStrength, force].some(value => !Number.isFinite(value) || value <= 0)) {
+        out = 'Ingresá masas y una distancia positivas dentro del rango de cálculo.';
+      } else {
+        const scientific = new Intl.NumberFormat('es-CR', { notation: 'scientific', maximumSignificantDigits: 4 });
+        const display = n => scientific.format(n);
+        out = `F = ${display(force)} N · g producido por M = ${display(fieldStrength)} N/kg · Al doble de distancia: F = ${display(force / 4)} N`;
       }
     }
     if (m.id === 'graficas') {

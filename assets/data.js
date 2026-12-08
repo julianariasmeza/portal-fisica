@@ -374,7 +374,228 @@ window.PORTAL = {
           why: 'La masa mayor tiene un peso mayor y desciende.'
         }
       ]
+    },
+
+    {
+      "id": "trabajo-energia",
+      "icon": "↯",
+      "name": "Trabajo y energía",
+      "tag": "Energía",
+      "color": "#a75a23",
+      "description": "Trabajo de una fuerza, energía cinética y potencial, conservación de la energía y potencia.",
+      "sections": [
+        "Trabajo y signo",
+        "Energía cinética",
+        "Energía potencial gravitatoria",
+        "Conservación de la energía mecánica",
+        "Potencia media"
+      ],
+      "concepts": [
+        {
+          "title": "Trabajo de una fuerza constante",
+          "text": "Solo aporta al trabajo la componente de la fuerza en la dirección del desplazamiento. El trabajo es positivo si favorece el movimiento, negativo si se opone y cero si la fuerza es perpendicular. Se mide en joules (J).",
+          "formula": "W=Fd\\cos\\theta"
+        },
+        {
+          "title": "Energía cinética y trabajo neto",
+          "text": "La energía cinética depende de la masa y del cuadrado de la rapidez. El trabajo de todas las fuerzas, sumado con signo, es igual al cambio de energía cinética.",
+          "formula": "E_c=\\frac{mv^2}{2}\\quad W_{neto}=\\Delta E_c"
+        },
+        {
+          "title": "Energía potencial gravitatoria",
+          "text": "Cerca de la superficie terrestre usamos g = 9,8 m/s². La altura h se mide desde el nivel cero elegido; lo que importa en una caída es el cambio de altura.",
+          "formula": "E_p=mgh"
+        },
+        {
+          "title": "Conservación de la energía mecánica",
+          "text": "Si solo la gravedad realiza trabajo, la suma de energía cinética y potencial se mantiene. Si actúa fricción cinética, parte de la energía mecánica se transforma en energía térmica.",
+          "formula": "E_m=E_c+E_p"
+        },
+        {
+          "title": "Potencia media",
+          "text": "Es el trabajo realizado por unidad de tiempo. Un watt equivale a un joule por segundo.",
+          "formula": "P_{media}=\\frac{W}{\\Delta t}"
+        }
+      ],
+      "example": {
+        "title": "De la altura a la rapidez",
+        "statement": "Se suelta una pelota de 2 kg desde 5 m de altura. ¿Cuál es su rapidez justo antes de tocar el suelo? Despreciá la resistencia del aire y tomá g = 9,8 m/s².",
+        "steps": [
+          "Datos: m = 2 kg; hᵢ = 5 m; h_f = 0 m; vᵢ = 0 m/s.",
+          "Fórmula: E_c inicial + E_p inicial = E_c final + E_p final.",
+          "Sustitución: 0 + 2(9,8)(5) = ½(2)v² + 0.",
+          "Procedimiento: la energía inicial es 98 J; v² = 98 m²/s²."
+        ],
+        "answer": "La rapidez al llegar al suelo es v ≈ 9,90 m/s."
+      },
+      "quiz": [
+        {
+          "q": "Una fuerza de 20 N forma 60° con un desplazamiento de 5 m. ¿Qué trabajo realiza?",
+          "options": [
+            "100 J",
+            "50 J",
+            "20 J",
+            "0 J"
+          ],
+          "correct": 1,
+          "why": "W = 20(5) cos 60° = 50 J."
+        },
+        {
+          "q": "Si la rapidez se duplica y la masa no cambia, la energía cinética:",
+          "options": [
+            "Se duplica",
+            "No cambia",
+            "Se reduce a la mitad",
+            "Se cuadruplica"
+          ],
+          "correct": 3,
+          "why": "La energía cinética es proporcional a v²."
+        },
+        {
+          "q": "¿Qué trabajo hace una fricción de 6 N que se opone a un desplazamiento de 4 m?",
+          "options": [
+            "−24 J",
+            "24 J",
+            "−1,5 J",
+            "0 J"
+          ],
+          "correct": 0,
+          "why": "La fricción es opuesta al desplazamiento: cos 180° = −1."
+        },
+        {
+          "q": "En una caída ideal desde el reposo, con el suelo como referencia, al perder la mitad de la altura inicial:",
+          "options": [
+            "Desaparece la energía mecánica",
+            "La energía potencial se duplica",
+            "La energía cinética iguala a la potencial",
+            "La rapidez llega a la mitad de su valor final"
+          ],
+          "correct": 2,
+          "why": "Con el suelo como referencia, la energía potencial que queda es la mitad de la inicial; la otra mitad se convirtió en cinética."
+        },
+        {
+          "q": "Una máquina hace 180 J de trabajo en 6 s. ¿Cuál es su potencia media?",
+          "options": [
+            "1080 W",
+            "30 W",
+            "180 W",
+            "6 W"
+          ],
+          "correct": 1,
+          "why": "P = W/Δt = 180/6 = 30 W."
+        }
+      ]
+    },
+
+    {
+      "id": "gravitacion",
+      "icon": "◌",
+      "name": "Gravitación",
+      "tag": "Gravedad",
+      "color": "#4663b5",
+      "description": "Ley de gravitación universal, campo gravitatorio, masa, peso y distancia al centro.",
+      "sections": [
+        "Ley de Newton",
+        "Distancia entre centros",
+        "Campo gravitatorio",
+        "Masa y peso",
+        "Energía potencial gravitatoria"
+      ],
+      "concepts": [
+        {
+          "title": "Ley de gravitación universal",
+          "text": "Dos masas se atraen con fuerzas iguales en magnitud y de sentido opuesto. Para cuerpos esféricos que no se superponen, r es la distancia entre sus centros. G ≈ 6,67 × 10⁻¹¹ N·m²/kg².",
+          "formula": "F=\\frac{Gm_1m_2}{r^2}"
+        },
+        {
+          "title": "Relación inversa con el cuadrado",
+          "text": "Duplicar la distancia entre centros reduce la fuerza a la cuarta parte. Triplicarla reduce la fuerza a la novena parte, si las masas no cambian.",
+          "formula": "r: r_0 → 2r_0 \\quad F: F_0 → F_0/4"
+        },
+        {
+          "title": "Campo gravitatorio",
+          "text": "En el exterior de un cuerpo esférico de masa M, g mide la fuerza por kilogramo. A una altura h sobre la superficie se usa r = R + h, no solo h.",
+          "formula": "g=\\frac{GM}{r^2}\\quad r=R+h"
+        },
+        {
+          "title": "Masa y peso",
+          "text": "La masa se mide en kilogramos y no cambia al ir a otro planeta. El peso es una fuerza, se mide en newtons y cambia con el campo gravitatorio.",
+          "formula": "P=mg"
+        },
+        {
+          "title": "De energía a gravitación",
+          "text": "En Trabajo y energía usamos ΔEₚ ≈ mgΔh cerca de la superficie. Si la altura cambia mucho y g ya no es casi constante, se usa la expresión gravitatoria general, con cero en el infinito.",
+          "formula": "E_p=-\\frac{GMm}{r}"
+        }
+      ],
+      "example": {
+        "title": "Peso en la superficie y a gran altura",
+        "statement": "Una persona de 60 kg tiene un peso de 588 N en la superficie terrestre. ¿Cuánto pesaría a una altura igual a un radio terrestre R? Despreciá la rotación de la Tierra.",
+        "steps": [
+          "Datos: h = R, r inicial = R y r final = R + h = 2R.",
+          "Fórmula: g = GM/r². A distancia 2R, g es la cuarta parte del valor de superficie.",
+          "Sustitución: g = 9,8/4 = 2,45 m/s².",
+          "Procedimiento: P = mg = 60(2,45) = 147 N."
+        ],
+        "answer": "Su peso es 147 N. Su masa sigue siendo de 60 kg."
+      },
+      "quiz": [
+        {
+          "q": "Si se triplica la distancia entre centros y las masas no cambian, la fuerza gravitatoria queda en:",
+          "options": [
+            "9F",
+            "3F",
+            "F/9",
+            "F/3"
+          ],
+          "correct": 2,
+          "why": "La fuerza es inversamente proporcional a r²; al triplicar r, se divide entre 9."
+        },
+        {
+          "q": "Si una de las dos masas se duplica sin cambiar la distancia entre centros, la fuerza:",
+          "options": [
+            "Se duplica",
+            "Se cuadruplica",
+            "No cambia",
+            "Se divide entre dos"
+          ],
+          "correct": 0,
+          "why": "F es directamente proporcional al producto de las masas."
+        },
+        {
+          "q": "Un objeto está a una altura de 2R sobre un planeta de radio R. ¿Qué distancia se usa en la fórmula de g?",
+          "options": [
+            "R",
+            "2R",
+            "4R",
+            "3R"
+          ],
+          "correct": 3,
+          "why": "La distancia se mide desde el centro: R + 2R = 3R."
+        },
+        {
+          "q": "¿Qué magnitud cambia cuando un astronauta va de la Tierra a la Luna?",
+          "options": [
+            "La masa",
+            "El peso",
+            "La cantidad de materia",
+            "Ninguna"
+          ],
+          "correct": 1,
+          "why": "La masa no cambia, pero P = mg y el campo gravitatorio lunar es menor."
+        },
+        {
+          "q": "Si la Tierra atrae a la Luna, ¿qué fuerza ejerce la Luna sobre la Tierra?",
+          "options": [
+            "Ninguna",
+            "Una mayor",
+            "Una de igual magnitud y sentido opuesto",
+            "Una menor"
+          ],
+          "correct": 2,
+          "why": "Son un par de acción y reacción; las aceleraciones pueden diferir porque sus masas son diferentes."
+        }
+      ]
     }
   ]
 };
-
