@@ -195,9 +195,9 @@
           <div class="card-top">${icon(m)}<span class="tag">${m.tag}</span></div>
           <h3>${m.name}</h3>
           <p class="muted">${m.description}</p>
-          ${m.presentationOnly ? '' : `<div class="progress-track"><div class="progress-fill" style="width:${progress(m)}%"></div></div>`}
+          <div class="progress-track"><div class="progress-fill" style="width:${progress(m)}%"></div></div>
           <div class="card-bottom">
-            <span class="muted">${m.presentationOnly ? 'Presentación interactiva' : `${progress(m)} % completado`}</span>
+            <span class="muted">${progress(m)} % completado</span>
             <button class="link-btn" data-route="${m.id}">Explorar módulo →</button>
           </div>
         </article>`).join('')
@@ -206,23 +206,6 @@
 
   /* ---------- Módulo ---------- */
   function renderModule(m) {
-    if (m.presentationOnly) {
-      return `
-        <div class="module-head">${icon(m)}
-          <div><span class="eyebrow">${esc(m.tag)}</span><h1>${esc(m.name)}</h1><p class="muted">${esc(m.description)}</p>
-            <p class="module-presentation"><a class="btn btn-primary" href="${esc(m.presentationHtml)}">Ver presentación</a></p>
-          </div>
-        </div>
-        <div class="panel"><h2>Contenidos de la presentación</h2>
-          <div class="topics">${m.sections.map(topic => `<span class="topic">${esc(topic)}</span>`).join('')}</div>
-          <p class="muted" style="margin-top:12px">Para imprimir todas las diapositivas, usá ▦ → Imprimir / PDF.</p>
-        </div>
-        ${m.practice ? `<section class="panel" aria-labelledby="practice-heading">
-          <h2 id="practice-heading">Práctica para imprimir</h2>
-          <p class="muted">8 ejercicios en 3 páginas tamaño carta, con espacio para resolver.</p>
-          ${renderResource('Práctica de ejercicios', m.practice, 'PDF para imprimir y LaTeX editable')}
-        </section>` : ''}`;
-    }
     const tabs = [
       ['teoria', 'Conceptos'], ['ejemplo', 'Ejemplo resuelto'], ['practica', 'Práctica'],
       ['herramienta', 'Laboratorio'],
@@ -345,7 +328,79 @@
     </svg>`;
   }
 
+  const periodicSample = [
+    ['H', 'Hidrógeno', 1, 1, 1, 'no es alcalino', 'no metal', 's'],
+    ['He', 'Helio', 2, 18, 1, 'gas noble', 'no metal', 's'],
+    ['Li', 'Litio', 3, 1, 2, 'alcalino', 'metal', 's'],
+    ['O', 'Oxígeno', 8, 16, 2, 'calcógeno', 'no metal', 'p'],
+    ['Mg', 'Magnesio', 12, 2, 3, 'alcalinotérreo', 'metal', 's'],
+    ['Si', 'Silicio', 14, 14, 3, 'familia del carbono', 'metaloide', 'p'],
+    ['Cl', 'Cloro', 17, 17, 3, 'halógeno', 'no metal', 'p'],
+    ['Ar', 'Argón', 18, 18, 3, 'gas noble', 'no metal', 'p'],
+    ['Fe', 'Hierro', 26, 8, 4, 'metal de transición', 'metal', 'd']
+  ];
+
+  function renderIntroChemLab(m) {
+    const labs = {
+      atom: {
+        title: 'Construí una especie',
+        instruction: 'Cambiá la carga sin variar Z ni A. Después probá cambiar A: ¿cuál conteo cambia en cada caso? Es un modelo de conteo, no una predicción de iones estables.',
+        fields: [
+          field('atom-z', 'Número atómico Z', 12),
+          field('atom-a', 'Número másico A', 24),
+          field('atom-q', 'Carga q (entera, con signo)', 0)
+        ],
+        slide: 'comprobar'
+      },
+      mixture: {
+        title: 'Cambiá la mezcla de cloro',
+        instruction: 'Variá el porcentaje de cloro-35. La abundancia del cloro-37 se ajusta para sumar 100 %.',
+        fields: [`<div class="field"><label for="cl-abundance">Abundancia del Cl-35 (%)</label>
+          <input id="cl-abundance" type="range" min="0" max="100" step="0.01" value="75.77"></div>`],
+        slide: 'explorador'
+      },
+      periodic: {
+        title: 'Compará grupos, familias y bloques',
+        instruction: 'Elegí un elemento de la muestra y leé su ficha. Compará el H y el Li, o el He y el Ar.',
+        fields: [`<div class="field"><label for="periodic-choice">Elemento</label>
+          <select id="periodic-choice">${periodicSample.map(([sym,name],i) => `<option value="${i}">${sym} · ${name}</option>`).join('')}</select></div>`],
+        slide: 'explorador'
+      }
+    };
+    const lab = labs[m.introLab];
+    return `<section class="panel">
+      <span class="eyebrow">LABORATORIO INTERACTIVO</span>
+      <h2 style="margin-top:10px">${lab.title}</h2>
+      <p class="muted">${lab.instruction}</p>
+      <div class="input-grid" id="intro-chem-fields">${lab.fields.join('')}</div>
+      <div id="calc-result" class="calc-result" aria-live="polite"></div>
+      <p class="note"><a class="btn btn-outline" href="${esc(m.presentationHtml)}#${lab.slide}">Abrir actividad en la presentación</a></p>
+    </section>`;
+  }
+
+  function calculateIntroChem(m) {
+    const val = id => document.getElementById(id).valueAsNumber;
+    const result = document.getElementById('calc-result');
+    if (m.introLab === 'atom') {
+      const z = val('atom-z'), a = val('atom-a'), q = val('atom-q');
+      if (![z, a, q].every(Number.isSafeInteger) || z < 1 || z > 118 || a < z || z - q < 0 || !Number.isSafeInteger(z - q)) {
+        result.textContent = 'Usá enteros: Z de 1 a 118, A ≥ Z y una carga que no deje un número negativo de electrones.';
+        return;
+      }
+      const kind = q === 0 ? 'átomo neutro' : q > 0 ? 'catión' : 'anión';
+      result.textContent = `Protones: ${z} · Neutrones: ${a - z} · Electrones: ${z - q} · ${kind}.`;
+    } else if (m.introLab === 'mixture') {
+      const light = val('cl-abundance'), heavy = 100 - light;
+      const average = (34.9689 * light + 36.9659 * heavy) / 100;
+      result.textContent = `Cl-35: ${fmt(light)} % · Cl-37: ${fmt(heavy)} % · Masa promedio: ${average.toFixed(2).replace('.', ',')} u.`;
+    } else if (m.introLab === 'periodic') {
+      const [sym, name, z, group, period, family, kind, block] = periodicSample[Number(document.getElementById('periodic-choice').value)];
+      result.textContent = `${sym} · ${name} · Z = ${z} · grupo ${group} · período ${period} · ${family} · ${kind} · bloque ${block}.`;
+    }
+  }
+
   function renderLab(m) {
+    if (m.introLab) return renderIntroChemLab(m);
     if (m.labHtml) {
       return `<div class="panel">
         <h2>Explorador y comprobador</h2>
@@ -624,6 +679,11 @@ function bind() {
 
   // Laboratorio interactivo
   if (tab === 'herramienta') {
+    if (m.introLab) {
+      document.getElementById('intro-chem-fields').addEventListener('input', () => calculateIntroChem(m));
+      calculateIntroChem(m);
+      return;
+    }
     if (m.labHtml) {
       const frame = document.querySelector('.module-lab-frame');
       const setup = () => {

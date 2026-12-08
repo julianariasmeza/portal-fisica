@@ -1,4 +1,5 @@
-/* Módulos de Química del portal. No requiere servicios externos. */
+/* Módulos de Química del portal. No requiere servicios externos.
+ * Secuencia didáctica: Conceptos, Ejemplo resuelto, Práctica, Laboratorio y Materiales. */
 window.PORTAL.chemistry = [
   {
     id: 'estructura-atomica',
@@ -6,11 +7,30 @@ window.PORTAL.chemistry = [
     name: 'Estructura atómica',
     presentationHtml: 'presentaciones/estructura-atomica.html',
     practice: '01_practica_estructura_atomica.tex',
-    presentationOnly: true,
     tag: 'Tema 01 · Química',
     color: '#a3340f',
     description: 'Leé la notación de un átomo y distinguí un ion de un isótopo.',
-    sections: ['Protones, neutrones y electrones', 'Número atómico Z y número másico A', 'Átomos neutros e iones', 'Isótopos y comprobador']
+    sections: ['Protones, neutrones y electrones', 'Número atómico Z y número másico A', 'Átomos neutros e iones', 'Isótopos'],
+    concepts: [
+      { title: 'El número atómico identifica al elemento', text: 'Z cuenta los protones. Si cambia el número de protones, cambia el elemento.', formula: 'Z = p^{+}' },
+      { title: 'El número másico cuenta partículas del núcleo', text: 'A suma protones y neutrones. Para hallar los neutrones, restá el número atómico.', formula: 'A = Z + n; n = A − Z' },
+      { title: 'La carga depende de los electrones', text: 'Un catión perdió electrones; un anión ganó electrones. En un átomo neutro hay tantos electrones como protones.', formula: 'q = Z − e^{−}' },
+      { title: 'Los isótopos comparten Z, pero no A', text: 'Cloro-35 y cloro-37 tienen 17 protones. El segundo tiene dos neutrones más.', formula: '^{35}Cl y ^{37}Cl' }
+    ],
+    example: {
+      title: 'Compará magnesio neutro y Mg²⁺',
+      statement: 'Para magnesio-24, Z = 12. Determiná protones, neutrones y electrones del átomo neutro y del ion Mg²⁺.',
+      steps: ['Protones: Z = 12 en las dos especies.', 'Neutrones: A − Z = 24 − 12 = 12 en ambas.', 'Electrones: el átomo neutro tiene 12; el ion de carga +2 perdió dos y tiene 12 − 2 = 10.'],
+      answer: 'Mg neutro: 12 p⁺, 12 n y 12 e⁻. Mg²⁺: 12 p⁺, 12 n y 10 e⁻.'
+    },
+    quiz: [
+      { q: 'Si A = 23 y Z = 11, ¿cuántos neutrones hay?', options: ['11', '12', '23'], correct: 1, why: 'Los neutrones se obtienen con A − Z = 23 − 11 = 12.' },
+      { q: '¿Cuántos electrones tiene O²⁻ si Z = 8?', options: ['6', '8', '10'], correct: 2, why: 'El anión ganó dos electrones: 8 + 2 = 10.' },
+      { q: '¿Qué comparten dos isótopos del mismo elemento?', options: ['El número de protones', 'El número de neutrones', 'El número másico'], correct: 0, why: 'Comparten Z; distintos neutrones dan distinto A.' },
+      { q: '¿Qué cambia al pasar de Na a Na⁺?', options: ['Z aumenta en 1', 'A baja en 1', 'El número de electrones baja en 1'], correct: 2, why: 'Al formar el ion se pierde un electrón, no un protón ni un neutrón.' },
+      { q: '¿Qué dato adicional necesitás para calcular los neutrones si ya conocés Z?', options: ['La carga', 'El número másico A', 'El grupo de la tabla'], correct: 1, why: 'Los neutrones son A − Z; la carga no aporta el número másico.' }
+    ],
+    introLab: 'atom'
   },
   {
     id: 'masa-atomica-promedio',
@@ -18,11 +38,30 @@ window.PORTAL.chemistry = [
     name: 'Masa atómica promedio',
     presentationHtml: 'presentaciones/masa-atomica-promedio.html',
     practice: '02_practica_masa_atomica_promedio.tex',
-    presentationOnly: true,
     tag: 'Tema 02 · Química',
     color: '#1d6a96',
     description: 'Usá las masas y abundancias de los isótopos para calcular un promedio ponderado.',
-    sections: ['Masa isotópica y abundancia', 'Ejemplo resuelto: cloro', 'Explorador de mezclas', 'Práctica: magnesio']
+    sections: ['Masa isotópica y abundancia', 'Conversión de porcentaje a fracción', 'Promedio ponderado', 'Verificación del resultado'],
+    concepts: [
+      { title: 'A no es lo mismo que masa isotópica', text: 'El número másico cuenta nucleones y es entero. La masa medida del isótopo se expresa en unidades de masa atómica (u).', formula: 'A(Cl-35) = 35; m(Cl-35) ≈ 34,9689 u' },
+      { title: 'Pasá de porcentajes a fracciones', text: 'Dividí cada porcentaje entre 100. Si la muestra está descrita por completo, las fracciones suman 1.', formula: '75,77 % → 0,7577' },
+      { title: 'Multiplicá y sumá', text: 'Multiplicá la masa de cada isótopo por su propia fracción y sumá todos los aportes. Redondeá al final.', formula: 'Promedio = ∑ m_i f_i' },
+      { title: 'Revisá si el resultado tiene sentido', text: 'El promedio queda entre la masa más baja y la más alta. Con dos isótopos, queda más cerca del más abundante si sus abundancias son distintas.', formula: 'm_{menor} ≤ promedio ≤ m_{mayor}' }
+    ],
+    example: {
+      title: 'Promedio ponderado del cloro',
+      statement: 'Cl-35 tiene masa 34,9689 u y abundancia 75,77 %. Cl-37 tiene masa 36,9659 u y abundancia 24,23 %.',
+      steps: ['Convertí: 75,77 % = 0,7577 y 24,23 % = 0,2423.', 'Sustituí: (34,9689)(0,7577) + (36,9659)(0,2423).', 'El resultado es 35,4527731 u. Redondeá a dos decimales al final.'],
+      answer: '35,45 u. El promedio está más cerca de la masa del Cl-35.'
+    },
+    quiz: [
+      { q: '¿Qué fracción decimal equivale a 24,23 %?', options: ['0,2423', '2,423', '24,23'], correct: 0, why: 'Dividí entre 100 para obtener 0,2423.' },
+      { q: 'Si 80 % de la muestra tiene masa 10 u y 20 % masa 11 u, ¿cuál es el promedio?', options: ['10,5 u', '10,2 u', '10,8 u'], correct: 1, why: 'El promedio ponderado es 10(0,80) + 11(0,20) = 10,2 u.' },
+      { q: 'Dos isótopos tienen masas de 28 u y 30 u. ¿Cuál promedio es imposible?', options: ['28,50 u', '29,00 u', '30,10 u'], correct: 2, why: 'Una mezcla no puede tener una masa promedio superior a la masa del isótopo más pesado.' },
+      { q: 'Dos de tres isótopos tienen abundancias de 78 % y 11 %. ¿Qué porcentaje falta?', options: ['11 %', '21 %', '89 %'], correct: 0, why: '100 % − 78 % − 11 % = 11 %.' },
+      { q: '¿Qué pasa con el promedio si aumenta la fracción del isótopo pesado?', options: ['Siempre disminuye', 'Aumenta', 'No cambia'], correct: 1, why: 'Al aumentar el peso del isótopo de mayor masa, el promedio sube.' }
+    ],
+    introLab: 'mixture'
   },
   {
     id: 'tabla-periodica',
@@ -30,11 +69,30 @@ window.PORTAL.chemistry = [
     name: 'Tabla periódica',
     presentationHtml: 'presentaciones/tabla-periodica.html',
     practice: '03_practica_tabla_periodica.tex',
-    presentationOnly: true,
     tag: 'Tema 03 · Química',
     color: '#6b46a8',
     description: 'Ubicá y clasificá los elementos por grupo, período, familia y bloque.',
-    sections: ['Grupos y períodos', 'Familias y tipos de elementos', 'Tabla interactiva de 118 elementos', 'Bloques s, p, d y f']
+    sections: ['Grupos y períodos', 'Familias', 'Metales, no metales y metaloides', 'Bloques s, p, d y f'],
+    concepts: [
+      { title: 'La tabla se ordena por número atómico', text: 'Las columnas son grupos y las filas son períodos. El número de grupo no se obtiene del número atómico.', formula: '18 grupos · 7 períodos' },
+      { title: 'Las familias reúnen elementos relacionados', text: 'Por ejemplo: alcalinotérreos en el grupo 2, halógenos en el 17 y gases nobles en el 18. El hidrógeno está en el grupo 1, pero no es un metal alcalino.', formula: 'Grupo 17 → halógenos' },
+      { title: 'Familia y tipo son clasificaciones distintas', text: 'Dos elementos pueden compartir familia y no ser del mismo tipo. El carbono es no metal y el silicio es metaloide; ambos están en el grupo 14.', formula: 'C y Si → grupo 14' },
+      { title: 'Los bloques distinguen regiones de la tabla', text: 'Los bloques se relacionan con la configuración electrónica. El helio pertenece al grupo 18, pero es del bloque s.', formula: 'Bloques: s, p, d y f' }
+    ],
+    example: {
+      title: 'Clasificá el cloro',
+      statement: 'Localizá Cl en la tabla e indicá grupo, período, familia, tipo y bloque.',
+      steps: ['Buscá la columna: Cl está en el grupo 17, el de los halógenos.', 'Leé la fila: está en el período 3.', 'La ficha lo clasifica como no metal y lo ubica en el bloque p.'],
+      answer: 'Cl: grupo 17, período 3, halógeno, no metal, bloque p.'
+    },
+    quiz: [
+      { q: '¿Cómo se llaman las filas de la tabla periódica?', options: ['Bloques', 'Períodos', 'Grupos'], correct: 1, why: 'Los períodos son las filas; los grupos son las columnas.' },
+      { q: '¿Cuáles comparten grupo?', options: ['Na y Mg', 'O y Ne', 'F y Cl'], correct: 2, why: 'El flúor y el cloro son halógenos del grupo 17.' },
+      { q: '¿Qué afirmación es correcta sobre el hidrógeno?', options: ['Está en el grupo 1 y no es un metal alcalino', 'Es un metal alcalino', 'Está en el grupo 18'], correct: 0, why: 'El hidrógeno es no metal aunque figure encima de los alcalinos.' },
+      { q: '¿Qué clasificación corresponde al silicio?', options: ['Grupo 14 y metal', 'Grupo 14 y metaloide', 'Grupo 17 y halógeno'], correct: 1, why: 'El silicio se clasifica habitualmente como metaloide y pertenece al grupo 14.' },
+      { q: '¿En qué bloque se ubica el helio?', options: ['p', 'd', 's'], correct: 2, why: 'Aunque se muestra en el grupo 18, el helio ocupa el subnivel 1s.' }
+    ],
+    introLab: 'periodic'
   },
   {
     id: 'configuracion-electronica',
