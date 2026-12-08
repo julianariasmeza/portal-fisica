@@ -1,0 +1,222 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath,siunitx,tikz}
+\usetikzlibrary{decorations.pathmorphing}
+\sisetup{output-decimal-marker={,}}
+\definecolor{navy}{HTML}{142B49}\definecolor{teal}{HTML}{007E87}\definecolor{purple}{HTML}{713B91}
+\setbeamercolor{normal text}{fg=navy,bg=white}\setbeamercolor{frametitle}{fg=white,bg=navy}\setbeamercolor{structure}{fg=teal}\setbeamercolor{block title}{fg=white,bg=teal}\setbeamercolor{block body}{bg=teal!7}\setbeamertemplate{navigation symbols}{}\setbeamertemplate{footline}{\hfill\color{teal} Física $\vert$ Trabajo y energía \quad\insertframenumber\hspace{5mm}\vspace{3mm}}
+\newcommand{\resp}[1]{\textcolor{purple}{\boxed{#1}}}
+\title{Trabajo, energía y potencia}\subtitle{Física de secundaria}\author{Material de clase}\date{}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{Formulario I: trabajo y energía}\large
+\[W=Fd\cos\theta\qquad W_{\mathrm{neto}}=\Delta E_c\]
+\[E_c=\frac12 mv^2\qquad E_{pg}=mgh\qquad E_{pe}=\frac12 kx^2\]
+\[E_m=E_c+E_{pg}+E_{pe}\]
+\begin{block}{Unidades}Trabajo y energía: joule (J). Fuerza: newton (N). Masa: kg. Distancia: m.\end{block}
+\end{frame}
+\begin{frame}{Formulario II: conservación y potencia}\large
+\[E_{mi}=E_{mf}\quad\text{(sin trabajo no conservativo)}\]
+\[E_{mi}+W_{nc}=E_{mf}\qquad P=\frac{W}{t}\]
+\begin{block}{Constantes y unidades} $g=9{,}8\ \mathrm{m/s^2}$; $k$ en N/m; potencia en watt (W); tiempo en s.\end{block}
+\end{frame}
+\begin{frame}{Formulario III: péndulos, toboganes y resortes}\normalsize
+\[h=L(1-\cos\theta)\qquad v=\sqrt{2gL(1-\cos\theta)}\]
+\[v=\sqrt{2gh}\qquad h_{\max}=\frac{v^2}{2g}\]
+\[\frac12 kx^2=\frac12 mv^2\qquad x=v\sqrt{\frac{m}{k}}\]
+\begin{block}{Condiciones}Sin rozamiento ni resistencia del aire. $L$: longitud del hilo; $h$: altura sobre el punto más bajo; $v$ se mide en ese punto (partiendo del reposo cuando corresponda).\end{block}
+\end{frame}
+\begin{frame}{Trabajo mecánico}Una fuerza realiza trabajo cuando tiene una componente en la dirección del desplazamiento.
+\[W=Fd\cos\theta\]
+\begin{center}\begin{tikzpicture}[scale=.85]\draw[thick](-1,0)--(8,0);\filldraw[fill=teal!20] (0,0) rectangle (1.5,1);\draw[very thick,->,teal] (.75,.5)--(4,2) node[right]{$F$};\draw[->,thick] (.75,.5)--(4,.5) node[right]{$d$};\draw (1.8,.5) arc (0:25:1.05);\node at (2.1,.8){$\theta$};\end{tikzpicture}\end{center}
+$\theta$ es el ángulo entre la fuerza y el desplazamiento.\end{frame}
+\begin{frame}{Signo del trabajo}\begin{itemize}\item Positivo: fuerza a favor del movimiento ($\theta=0^\circ$).\item Negativo: fuerza en contra ($\theta=180^\circ$).\item Nulo: fuerza perpendicular ($\theta=90^\circ$), o desplazamiento nulo.\end{itemize}\begin{block}{Ejemplo cotidiano}Al empujar una caja, la fuerza aplicada puede realizar trabajo positivo y el rozamiento trabajo negativo.\end{block}\end{frame}
+\begin{frame}{Ejemplo: trabajo mecánico}Una persona empuja una caja con una fuerza horizontal de 40 N durante 5 m.
+\[F=40\ \mathrm N,\quad d=5\ \mathrm m,\quad \theta=0^\circ\]
+\[W=Fd\cos\theta\]
+\[W=(40)(5)\cos 0^\circ\]
+\[\resp{W=200\ \mathrm J}\]
+La fuerza transfiere 200 J de energía a la caja mediante trabajo.\end{frame}
+\begin{frame}{Energía cinética}Es la energía asociada al movimiento de un cuerpo.
+\[E_c=\frac12 mv^2\]
+\begin{itemize}\item $m$: masa en kg.\item $v$: rapidez en m/s.\item Si la rapidez se duplica, la energía cinética se cuadruplica.\end{itemize}\end{frame}
+\begin{frame}{Ejemplo: energía cinética}Una bicicleta y su ciclista tienen una masa total de 80 kg y rapidez de 6 m/s.
+\[m=80\ \mathrm{kg},\qquad v=6\ \mathrm{m/s}\]
+\[E_c=\frac12 mv^2=\frac12(80)(6)^2\]
+\[\resp{E_c=1440\ \mathrm J}\]
+\end{frame}
+\begin{frame}{Energía potencial gravitacional}Energía asociada a la posición vertical respecto de un nivel de referencia.
+\[E_{pg}=mgh\]
+\begin{center}\begin{tikzpicture}\draw[thick] (0,0)--(7,0);\fill[teal!30] (2,2) rectangle (3,2.6);\draw[<->,thick] (3.5,0)--(3.5,2.3) node[midway,right]{$h$};\node at (5,.3){$h=0$};\end{tikzpicture}\end{center}\end{frame}
+\begin{frame}{Ejemplo: energía potencial gravitacional}Una mochila de 4 kg se encuentra a 2 m del suelo.
+\[m=4\ \mathrm{kg},\quad h=2\ \mathrm m,\quad g=9{,}8\ \mathrm{m/s^2}\]
+\[E_{pg}=mgh=(4)(9{,}8)(2)\]
+\[\resp{E_{pg}=78{,}4\ \mathrm J}\]
+\end{frame}
+\begin{frame}{Energía potencial elástica}Energía almacenada al deformar un resorte ideal.
+\[E_{pe}=\frac12 kx^2\]
+\begin{itemize}\item $k$: constante elástica (N/m).\item $x$: deformación respecto de la longitud natural (m).\end{itemize}\begin{block}{Ejemplos}Resortes, juguetes de cuerda y mecanismos elásticos.\end{block}\end{frame}
+\begin{frame}{Ejemplo: energía potencial elástica}Un resorte de constante 200 N/m se comprime 10 cm.
+\[k=200\ \mathrm{N/m},\qquad x=0{,}10\ \mathrm m\]
+\[E_{pe}=\frac12 kx^2=\frac12(200)(0{,}10)^2\]
+\[\resp{E_{pe}=1\ \mathrm J}\]
+\end{frame}
+\begin{frame}{Energía mecánica}Es la suma de las energías cinética y potenciales del sistema.
+\[E_m=E_c+E_{pg}+E_{pe}\]
+Una pelota de 2 kg se mueve a 3 m/s a una altura de 5 m, sin resorte.
+\[E_m=\frac12(2)(3)^2+(2)(9{,}8)(5)\]
+\[\resp{E_m=107\ \mathrm J}\]
+\end{frame}
+\begin{frame}{Teorema del trabajo y la energía}El trabajo neto sobre un cuerpo es igual al cambio de su energía cinética.
+\[W_{\mathrm{neto}}=E_{cf}-E_{ci}\]
+Un cuerpo de 2 kg aumenta su rapidez de 3 a 5 m/s.
+\[W_{\mathrm{neto}}=\frac12(2)(5)^2-\frac12(2)(3)^2\]
+\[\resp{W_{\mathrm{neto}}=16\ \mathrm J}\]
+\end{frame}
+\begin{frame}{Fuerzas conservativas y no conservativas}\begin{columns}[T]\column{.48\textwidth}\begin{block}{Conservativas}Su trabajo depende de las posiciones inicial y final, no de la trayectoria.\end{block}Ejemplos: gravedad y fuerza de un resorte ideal.\column{.48\textwidth}\begin{block}{No conservativas}Su trabajo puede depender de la trayectoria y modificar la energía mecánica.\end{block}Ejemplos: rozamiento y resistencia del aire.\end{columns}\end{frame}
+\begin{frame}{Conservación de la energía mecánica}Si el trabajo de las fuerzas no conservativas es cero:
+\[E_{mi}=E_{mf}\]
+\[E_{ci}+E_{pgi}+E_{pei}=E_{cf}+E_{pgf}+E_{pef}\]
+\begin{block}{Idea clave}La energía puede transformarse de potencial a cinética sin cambiar la energía mecánica total.\end{block}\end{frame}
+\begin{frame}{Ejemplo: caída libre}Se suelta una pelota desde 5 m de altura. Despreciá la resistencia del aire. ¿Con qué rapidez llega al suelo?
+\[v_i=0,\quad h_i=5\ \mathrm m,\quad h_f=0\]
+\[mgh_i=\frac12 mv_f^2\]
+\[v_f=\sqrt{2gh_i}=\sqrt{2(9{,}8)(5)}\]
+\[\resp{v_f\approx9{,}90\ \mathrm{m/s}}\]
+\end{frame}
+\begin{frame}{Ejemplo: energía con rozamiento}Una caja tiene 120 J de energía mecánica inicial. El rozamiento realiza un trabajo de $-35$ J.
+\[E_{mf}=E_{mi}+W_{nc}\]
+\[E_{mf}=120-35\]
+\[\resp{E_{mf}=85\ \mathrm J}\]
+Parte de la energía mecánica se transforma en energía interna.\end{frame}
+
+% ===================== PÉNDULOS =====================
+\begin{frame}{Péndulo simple}\small
+\begin{columns}[c]
+\column{.5\textwidth}
+Una masa colgada de un hilo de longitud $L$ oscila bajo la acción de dos fuerzas:
+\begin{itemize}
+\item \textbf{Peso}: conservativa.
+\item \textbf{Tensión}: siempre perpendicular al movimiento, su trabajo es nulo.
+\end{itemize}
+Sin resistencia del aire, la energía mecánica se conserva: la altura se convierte en rapidez y viceversa.
+\column{.5\textwidth}
+\begin{center}\begin{tikzpicture}[scale=.7]
+\draw[thick] (-1,0)--(1,0);
+\draw[dashed] (0,0)--(0,-3.3);
+\draw[thick] (0,0)--(1.93,-2.30);
+\filldraw[fill=teal] (1.93,-2.30) circle (.2);
+\draw (0,-.9) arc (-90:-50:.9);\node at (.28,-1.15){$\theta$};
+\node at (-.4,-1.4){$L$};
+\draw[dotted] (-1,-3)--(3.6,-3);
+\draw[dotted] (1.93,-2.30)--(3.3,-2.30);
+\draw[<->,thick] (3.3,-3)--(3.3,-2.30) node[midway,right]{$h$};
+\node at (-1.2,-3.3){$h=0$};
+\end{tikzpicture}\end{center}
+\end{columns}\end{frame}
+\begin{frame}{Péndulo: altura y rapidez}Respecto del punto más bajo, la altura de la masa es
+\[h=L-L\cos\theta=L(1-\cos\theta)\]
+Si se suelta del reposo en $\theta$, al pasar por el punto más bajo:
+\[mgh=\frac12 mv^2\quad\Rightarrow\quad v=\sqrt{2gL(1-\cos\theta)}\]
+\begin{block}{Idea clave}La rapidez en el punto más bajo no depende de la masa. En los extremos $v=0$ y la energía es toda potencial; en el punto más bajo es toda cinética.\end{block}\end{frame}
+\begin{frame}{Ejemplo: péndulo (rapidez)}Un péndulo de 2 m se suelta del reposo con un ángulo de $60^\circ$. ¿Con qué rapidez pasa por el punto más bajo?
+\[L=2\ \mathrm m,\quad \theta=60^\circ\]
+\[h=L(1-\cos\theta)=2(1-\cos60^\circ)=1\ \mathrm m\]
+\[v=\sqrt{2gh}=\sqrt{2(9{,}8)(1)}\]
+\[\resp{v\approx4{,}43\ \mathrm{m/s}}\]
+\end{frame}
+\begin{frame}{Ejemplo: péndulo (altura máxima)}Un péndulo pasa por su punto más bajo con una rapidez de 3 m/s. ¿Qué altura máxima alcanza respecto de ese punto?
+\[v=3\ \mathrm{m/s}\]
+\[\frac12 mv^2=mgh_{\max}\]
+\[h_{\max}=\frac{v^2}{2g}=\frac{3^2}{2(9{,}8)}\]
+\[\resp{h_{\max}\approx0{,}46\ \mathrm m}\]
+\end{frame}
+
+% ===================== TOBOGANES =====================
+\begin{frame}{Toboganes y rampas}\small
+\begin{columns}[c]
+\column{.52\textwidth}
+En un tobogán sin rozamiento:
+\begin{itemize}
+\item La \textbf{normal} es perpendicular al desplazamiento: no realiza trabajo.
+\item Solo la \textbf{gravedad} realiza trabajo.
+\item Por eso $E_m$ se conserva:
+\end{itemize}
+\[mgh=\frac12 mv^2\Rightarrow v=\sqrt{2gh}\]
+La rapidez en la base depende solo de la altura, no de la forma del tobogán ni de la masa.
+\column{.46\textwidth}
+\begin{center}\begin{tikzpicture}[scale=.75]
+\draw[thick,teal] (0,3)..controls (0,.3) and (1.2,0)..(3,0)--(4.5,0);
+\filldraw[fill=teal!40] (.2,3.15) circle (.2);
+\draw[dotted] (-.4,0)--(0,0);
+\draw[<->,thick] (-.7,0)--(-.7,3) node[midway,left]{$h$};
+\node at (4,.35){$h=0$};
+\end{tikzpicture}\end{center}
+\end{columns}\end{frame}
+\begin{frame}{Ejemplo: tobogán sin rozamiento}Un niño de 30 kg se desliza desde el reposo por un tobogán liso de 3 m de altura. ¿Con qué rapidez llega a la base?
+\[h_i=3\ \mathrm m,\quad v_i=0,\quad h_f=0\]
+\[mgh_i=\frac12 mv_f^2\]
+\[v_f=\sqrt{2gh_i}=\sqrt{2(9{,}8)(3)}\]
+\[\resp{v_f\approx7{,}67\ \mathrm{m/s}}\]
+La masa del niño se cancela.\end{frame}
+\begin{frame}{Ejemplo: tobogán con rozamiento}Un niño de 30 kg parte del reposo en lo alto de un tobogán de 4 m y llega a la base con 6 m/s. ¿Cuál es el trabajo del rozamiento?
+\[E_{mi}=mgh=(30)(9{,}8)(4)=1176\ \mathrm J\]
+\[E_{mf}=\frac12 mv^2=\frac12(30)(6)^2=540\ \mathrm J\]
+\[W_{nc}=E_{mf}-E_{mi}=540-1176\]
+\[\resp{W_{nc}=-636\ \mathrm J}\]
+\end{frame}
+
+% ===================== RESORTES =====================
+\begin{frame}{Sistemas masa-resorte}\small
+\begin{columns}[c]
+\column{.5\textwidth}
+Un bloque unido a un resorte ideal sobre una superficie lisa intercambia energía entre \textbf{elástica} y \textbf{cinética}:
+\[\frac12 kx^2=\frac12 mv^2\]
+\begin{itemize}
+\item Máxima compresión: $v=0$, toda la energía es elástica.
+\item Posición natural ($x=0$): rapidez máxima.
+\end{itemize}
+\column{.5\textwidth}
+\begin{center}\begin{tikzpicture}[scale=.75]
+\draw[very thick] (0,-.1)--(0,1.1);
+\draw[thick] (0,0)--(7,0);
+\draw[thick,decorate,decoration={zigzag,segment length=4,amplitude=3}] (0,.5)--(2.3,.5);
+\filldraw[fill=teal!30] (2.3,0) rectangle (3.5,1);
+\node at (2.9,.5){$m$};
+\node at (1.1,1.1){$k$};
+\draw[dashed] (4.2,-.1)--(4.2,1.1);
+\draw[<->,thick] (3.5,1.3)--(4.2,1.3) node[midway,above]{$x$};
+\end{tikzpicture}\end{center}
+\end{columns}\end{frame}
+\begin{frame}{Ejemplo: resorte que lanza un bloque}Un resorte de 200 N/m, comprimido 10 cm, lanza un bloque de 0,5 kg sobre una superficie lisa. ¿Con qué rapidez sale el bloque?
+\[E_{pe}=\frac12(200)(0{,}10)^2=1\ \mathrm J\]
+\[\frac12 kx^2=\frac12 mv^2\Rightarrow v=\sqrt{\frac{2(1)}{0{,}5}}\]
+\[\resp{v=2\ \mathrm{m/s}}\]
+\end{frame}
+\begin{frame}{Ejemplo: bloque que comprime un resorte}Un bloque de 2 kg con rapidez de 3 m/s choca contra un resorte de 800 N/m sobre una superficie lisa. ¿Cuánto se comprime como máximo?
+\[E_c=\frac12(2)(3)^2=9\ \mathrm J\]
+\[\frac12 kx^2=9\Rightarrow x=\sqrt{\frac{2(9)}{800}}\]
+\[\resp{x=0{,}15\ \mathrm m}\]
+\end{frame}
+\begin{frame}{Ejemplo: rampa y resorte}Un bloque de 2 kg se suelta desde 1 m de altura en una rampa lisa y luego comprime un resorte de 980 N/m en un tramo horizontal liso. ¿Cuánto se comprime el resorte?
+\[E_{pg}=mgh=(2)(9{,}8)(1)=19{,}6\ \mathrm J\]
+\[mgh=\frac12 kx^2\Rightarrow x=\sqrt{\frac{2(19{,}6)}{980}}\]
+\[\resp{x=0{,}20\ \mathrm m}\]
+\end{frame}
+\begin{frame}{Potencia mecánica}Indica la rapidez con la que se realiza trabajo.
+\[P=\frac{W}{t}\qquad 1\ \mathrm W=1\ \mathrm{J/s}\]
+Una máquina realiza 600 J de trabajo en 4 s.
+\[P=\frac{600}{4}\]
+\[\resp{P=150\ \mathrm W}\]
+\end{frame}
+\begin{frame}{Práctica 1: trabajo y energía cinética}\begin{enumerate}\item Una fuerza de 50 N desplaza una caja 8 m en la misma dirección. Calculá el trabajo.\vspace{1.4cm}\item Un objeto de 6 kg se mueve a 4 m/s. Calculá su energía cinética.\end{enumerate}\vspace{1cm}\end{frame}
+\begin{frame}{Práctica 2: energías potenciales}\begin{enumerate}\item Una caja de 8 kg está a 3 m del suelo. Calculá su energía potencial gravitacional.\vspace{1.4cm}\item Un resorte de 300 N/m se comprime 20 cm. Calculá su energía potencial elástica.\end{enumerate}\vspace{1cm}\end{frame}
+\begin{frame}{Práctica 3: conservación y potencia}\begin{enumerate}\item Se suelta una piedra desde 20 m. Sin resistencia del aire, calculá su rapidez al llegar al suelo.\vspace{1.4cm}\item Un motor realiza 2400 J de trabajo en 12 s. Calculá su potencia media.\end{enumerate}\vspace{1cm}\end{frame}
+\begin{frame}{Práctica 4: conceptos y trabajo neto}\begin{enumerate}\item Clasificá la gravedad y el rozamiento como fuerzas conservativas o no conservativas.\vspace{.8cm}\item Un cuerpo de 4 kg aumenta su rapidez de 2 a 6 m/s. Calculá el trabajo neto.\vspace{.8cm}\item Un sistema pierde 25 J de energía mecánica por rozamiento. Si inicialmente tenía 90 J, ¿cuánta energía mecánica conserva?\end{enumerate}\end{frame}
+\begin{frame}{Práctica 5: péndulos y toboganes}\small\begin{enumerate}\item Un péndulo de 1,5 m se suelta del reposo con un ángulo de $60^\circ$. Calculá su rapidez en el punto más bajo.\vspace{.7cm}\item Un péndulo pasa por su punto más bajo con 4 m/s. ¿Qué altura máxima alcanza respecto de ese punto?\vspace{.7cm}\item Un tobogán liso tiene 8 m de altura. Calculá la rapidez con que llega a la base una persona que parte del reposo.\vspace{.7cm}\item Un niño de 25 kg parte del reposo en lo alto de un tobogán de 3 m y llega a la base con 5 m/s. Calculá el trabajo del rozamiento.\end{enumerate}\end{frame}
+\begin{frame}{Práctica 6: sistemas masa-resorte}\small\begin{enumerate}\item Un resorte de 500 N/m se comprime 0,20 m y lanza un bloque de 1 kg sobre una superficie lisa. Calculá la rapidez del bloque al salir.\vspace{.8cm}\item Un bloque de 0,5 kg con rapidez de 4 m/s choca contra un resorte de 400 N/m sobre una superficie lisa. Calculá la compresión máxima.\vspace{.8cm}\item Un bloque de 3 kg se suelta desde 0,6 m de altura en una rampa lisa y comprime un resorte de 392 N/m en un tramo horizontal liso. Calculá la compresión máxima.\end{enumerate}\end{frame}
+\begin{frame}{Respuestas de la práctica (1 a 4)}\begin{columns}[T]\column{.48\textwidth}\begin{block}{Prácticas 1 y 2}1. $400\ \mathrm J$\\2. $48\ \mathrm J$\\3. $235{,}2\ \mathrm J$\\4. $6\ \mathrm J$\end{block}\begin{block}{Práctica 3}1. $19{,}80\ \mathrm{m/s}$\\2. $200\ \mathrm W$\end{block}\column{.48\textwidth}\begin{block}{Práctica 4}1. Gravedad: conservativa. Rozamiento: no conservativa.\\2. $64\ \mathrm J$\\3. $65\ \mathrm J$\end{block}\end{columns}\end{frame}
+\begin{frame}{Respuestas de la práctica (5 y 6)}\begin{columns}[T]\column{.48\textwidth}\begin{block}{Práctica 5}1. $3{,}83\ \mathrm{m/s}$\\2. $0{,}82\ \mathrm m$\\3. $12{,}52\ \mathrm{m/s}$\\4. $-422{,}5\ \mathrm J$\end{block}\column{.48\textwidth}\begin{block}{Práctica 6}1. $4{,}47\ \mathrm{m/s}$\\2. $0{,}14\ \mathrm m$\\3. $0{,}30\ \mathrm m$\end{block}\end{columns}\end{frame}
+\end{document}

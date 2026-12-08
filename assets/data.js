@@ -383,6 +383,8 @@ window.PORTAL = {
       "tag": "Energía",
       "color": "#a75a23",
       "description": "Trabajo de una fuerza, energía cinética y potencial, conservación de la energía y potencia.",
+      "presentation": "presentacion-trabajo-energia.tex",
+      "practice": "practica-trabajo-energia.tex",
       "sections": [
         "Trabajo y signo",
         "Energía cinética",

@@ -29,6 +29,19 @@ with sync_playwright() as p:
             expect(page.locator('.concept-grid article')).to_have_count(5)
             page.get_by_role('tab', name='Ejemplo resuelto').click()
             expect(page.locator('.answer')).to_contain_text(example)
+            if slug == 'trabajo-energia':
+                page.get_by_role('tab', name='Materiales').click()
+                for title, filename in (
+                    ('Presentación del tema', 'presentacion-trabajo-energia'),
+                    ('Práctica de ejercicios', 'practica-trabajo-energia'),
+                ):
+                    card = page.locator('.resource').filter(has_text=title)
+                    for label, ext in (('Ver PDF', 'pdf'), ('Descargar PDF', 'pdf'), ('Descargar .tex', 'tex')):
+                        link = card.get_by_role('link', name=label)
+                        expect(link).to_have_attribute('href', f'materiales/{filename}.{ext}')
+                        reply = page.request.get(url + link.get_attribute('href'))
+                        assert reply.ok
+                        assert reply.body().startswith(b'%PDF-' if ext == 'pdf' else bytes([92]) + b'documentclass')
             page.get_by_role('tab', name='Laboratorio').click()
             result = page.locator('#calc-result')
             if slug == 'trabajo-energia':
