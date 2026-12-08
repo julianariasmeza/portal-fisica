@@ -23,11 +23,19 @@ with sync_playwright() as p:
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.route('https://fonts.googleapis.com/**', lambda route: route.abort())
-        for slug, title in topics:
+        for index, (slug, title) in enumerate(topics, 1):
             page.goto(base + '#quimica')
             expect(page.locator('#module-list h3')).to_have_text([t for _, t in topics] + ['Configuración electrónica', 'Números cuánticos'])
             page.locator('#module-list [data-route="'+slug+'"]').click()
             expect(page.get_by_role('heading', exact=True, name=title, level=1)).to_be_visible()
+            practice = page.get_by_role('region', name='Práctica para imprimir')
+            expect(practice).to_be_visible()
+            stem = f'{index:02d}_practica_{slug.replace("-", "_")}'
+            for label, ext in (('Ver PDF', 'pdf'), ('Descargar PDF', 'pdf'), ('Descargar .tex', 'tex')):
+                path = f'materiales/{stem}.{ext}'
+                expect(practice.get_by_role('link', name=label)).to_have_attribute('href', path)
+                response = page.request.get(base + path)
+                assert response.ok and response.body() == (root / path).read_bytes()
             page.get_by_role('link', name='Ver presentación').click()
             expect(page).to_have_url(base + 'presentaciones/'+slug+'.html')
             expect(page.get_by_role('heading', name=title, exact=True, level=1)).to_be_visible()

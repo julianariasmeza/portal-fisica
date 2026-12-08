@@ -216,7 +216,12 @@
         <div class="panel"><h2>Contenidos de la presentación</h2>
           <div class="topics">${m.sections.map(topic => `<span class="topic">${esc(topic)}</span>`).join('')}</div>
           <p class="muted" style="margin-top:12px">Para imprimir todas las diapositivas, usá ▦ → Imprimir / PDF.</p>
-        </div>`;
+        </div>
+        ${m.practice ? `<section class="panel" aria-labelledby="practice-heading">
+          <h2 id="practice-heading">Práctica para imprimir</h2>
+          <p class="muted">8 ejercicios en 3 páginas tamaño carta, con espacio para resolver.</p>
+          ${renderResource('Práctica de ejercicios', m.practice, 'PDF para imprimir y LaTeX editable')}
+        </section>` : ''}`;
     }
     const tabs = [
       ['teoria', 'Conceptos'], ['ejemplo', 'Ejemplo resuelto'], ['practica', 'Práctica'],
@@ -279,21 +284,24 @@
       <div class="panel">
         <h2>Archivos originales en LaTeX</h2>
         <p class="muted">Descargá los materiales completos para editar, compilar o utilizar en clase. Los diagramas TikZ se conservan en sus archivos fuente.</p>
-        ${files.filter(([, file]) => file).map(([name, file, desc]) => {
-          const pdf = encodeURIComponent(file.replace(/\.tex$/i, '.pdf'));
-          return `
-          <div class="resource">
-            <div><b>📄 ${name}</b><p class="muted">${desc} · ${file}</p></div>
-            <div class="resource-actions">
-              <a class="btn btn-primary" href="materiales/${pdf}" target="_blank" rel="noopener">Ver PDF ↗</a>
-              <a class="btn btn-outline" href="materiales/${pdf}" download>Descargar PDF ↓</a>
-              <a class="btn btn-outline" href="materiales/${encodeURIComponent(file)}" download>Descargar .tex ↓</a>
-            </div>
-          </div>`;
-        }).join('')}
+        ${files.filter(([, file]) => file).map(([name, file, desc]) => renderResource(name, file, desc)).join('')}
       </div>
       <div class="panel"><h3>¿Cómo utilizar los archivos?</h3>
         <p>Podés abrirlos con un editor LaTeX o compilarlos en Overleaf. El portal web funciona independientemente de estos archivos.</p>
+      </div>`;
+  }
+
+  function renderResource(name, file, desc) {
+    const pdf = encodeURIComponent(file.replace(/\.tex$/i, '.pdf'));
+    const tex = encodeURIComponent(file);
+    return `
+      <div class="resource">
+        <div><b>📄 ${esc(name)}</b><p class="muted">${esc(desc)} · ${esc(file)}</p></div>
+        <div class="resource-actions">
+          <a class="btn btn-primary" href="materiales/${pdf}" target="_blank" rel="noopener">Ver PDF ↗</a>
+          <a class="btn btn-outline" href="materiales/${pdf}" download>Descargar PDF ↓</a>
+          <a class="btn btn-outline" href="materiales/${tex}" download>Descargar .tex ↓</a>
+        </div>
       </div>`;
   }
 

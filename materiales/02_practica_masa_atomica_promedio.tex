@@ -1,0 +1,93 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.74in,headheight=14pt]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{amsmath,array,tabularx,fancyhdr}
+\definecolor{marino}{HTML}{172743}
+\definecolor{azul}{HTML}{205676}
+\definecolor{tinta}{HTML}{26364B}
+\definecolor{claro}{HTML}{ECF3F8}
+\definecolor{linea}{HTML}{9CAABB}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\fboxsep}{8pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\bfseries\color{marino} Ciencias Interactivas}
+\rhead{\small\color{azul} Química $\mid$ Práctica 02}
+\cfoot{\small\color{azul}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\familydefault}{\sfdefault}
+\newcommand{\franja}[1]{\noindent\colorbox{claro}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright\small #1}}\par}
+\newcommand{\tema}[1]{\par\medskip{\large\bfseries\color{azul}#1}\par\smallskip}
+\newcommand{\ej}[2]{\par\medskip\textbf{\textcolor{azul}{#1.}}\enspace #2\par}
+\newcount\contlinea
+\newcommand{\renglones}[1]{\par\begingroup\color{linea}
+  \contlinea=0\loop\ifnum\contlinea<#1\relax
+    \vspace{0.40cm}\noindent\rule{\linewidth}{0.35pt}\par
+    \advance\contlinea by 1\relax
+  \repeat\endgroup}
+\newcommand{\uatom}{\,\mathrm{u}}
+\newcommand{\esp}[4]{{}^{#1}_{#2}\mathrm{#3}^{#4}}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.45}
+\begin{document}
+\color{tinta}
+{\color{azul}\small\bfseries FICHA DE PRÁCTICA \enspace 02 / 03}\par
+{\color{marino}\LARGE\bfseries Masa atómica promedio}\par
+{\color{azul}Abundancia isotópica y promedio ponderado}\par
+\vspace{4pt}
+\textbf{Nombre:} \hrulefill\quad\textbf{Fecha:} \rule{2.8cm}{0.35pt}\par
+\vspace{3pt}
+
+\franja{\textbf{Modelo:} \(\overline{m}=\sum_i m_i f_i\), con \(f_i=\text{abundancia porcentual}/100\). Antes de operar, verificá que las abundancias sumen \(100\,\%\). Redondeá solo el resultado final a dos decimales y escribí la unidad \(\mathrm{u}\).}
+\tema{A. Promedios de dos isótopos}
+\ej{1}{Una muestra didáctica tiene \(80\,\%\) de un isótopo de \(10{,}00\uatom\) y \(20\,\%\) de otro de \(11{,}00\uatom\). Pasá ambos porcentajes a fracciones decimales y calculá la masa promedio. ¿A cuál masa se acerca más?}
+\renglones{4}
+\ej{2}{Calculá la masa atómica promedio del cloro según estos datos. Escribí \textbf{datos, fórmula, sustitución y respuesta}.}
+\begin{tabularx}{\linewidth}{|Y|Y|Y|}
+\hline
+\rowcolor{claro} Isótopo & Masa isotópica (\(\mathrm{u}\)) & Abundancia (\(\%\))\\ \hline
+Cl-35 & \(34{,}9689\) & \(75{,}77\)\\ \hline
+Cl-37 & \(36{,}9659\) & \(24{,}23\)\\ \hline
+\end{tabularx}
+\renglones{4}
+\ej{3}{Calculá el promedio de dos isótopos de \(6{,}0151\uatom\) y \(7{,}0160\uatom\), con abundancias de \(7{,}59\,\%\) y \(92{,}41\,\%\), respectivamente. Explicá por qué no es igual a sumar las dos masas y dividir entre dos.}
+\renglones{3}
+
+\newpage
+\tema{B. Tres isótopos y datos incompletos}
+\ej{4}{Usá la tabla para calcular la masa atómica promedio del magnesio. Mostrá las tres contribuciones a la suma e identificá el isótopo más abundante.}
+\begin{tabularx}{\linewidth}{|Y|Y|Y|}
+\hline
+\rowcolor{claro} Isótopo & Masa isotópica (\(\mathrm{u}\)) & Abundancia (\(\%\))\\ \hline
+Mg-24 & \(23{,}9850\) & \(78{,}99\)\\ \hline
+Mg-25 & \(24{,}9858\) & \(10{,}00\)\\ \hline
+Mg-26 & \(25{,}9826\) & \(11{,}01\)\\ \hline
+\end{tabularx}
+\renglones{5}
+\ej{5}{El neón tiene tres isótopos. Completá la abundancia que falta y calculá el promedio.}
+\begin{tabularx}{\linewidth}{|Y|Y|Y|}
+\hline
+\rowcolor{claro} Isótopo & Masa isotópica (\(\mathrm{u}\)) & Abundancia (\(\%\))\\ \hline
+Ne-20 & \(19{,}9924\) & \(90{,}48\)\\ \hline
+Ne-21 & \(20{,}9938\) & \(0{,}27\)\\ \hline
+Ne-22 & \(21{,}9914\) & \rule{1.5cm}{0.35pt}\\ \hline
+\end{tabularx}
+\renglones{5}
+\ej{6}{En los datos de otra muestra aparecen abundancias de \(60\,\%\), \(30\,\%\) y \(9\,\%\), que se reportan como \textbf{exactas}. ¿Por qué no conviene aplicar la fórmula directamente? ¿Qué revisarías antes de calcular?}
+\renglones{3}
+
+\newpage
+\tema{C. Problemas inversos e interpretación}
+\ej{7}{Un elemento ficticio tiene dos isótopos, de \(28{,}00\uatom\) y \(30{,}00\uatom\). Su masa promedio es \(28{,}50\uatom\). Determiná el porcentaje de cada isótopo.}
+\franja{\textbf{Pista:} Si \(x\) es la fracción del isótopo de \(30{,}00\uatom\), la del otro es \(1-x\). Planteá una ecuación y comprobá tu resultado con el promedio ponderado.}
+\renglones{8}
+\ej{8}{Dos muestras contienen únicamente isótopos de \(35{,}00\uatom\) y \(37{,}00\uatom\). En la muestra A, el isótopo pesado representa \(20\,\%\); en B representa \(65\,\%\).}
+\textbf{a)} Sin calcular, predecí cuál muestra tiene mayor masa promedio y justificá.\par
+\textbf{b)} Calculá ambos promedios para comprobar tu predicción.\par
+\textbf{c)} ¿Podría alguna mezcla de esos dos isótopos tener un promedio de \(37{,}50\uatom\)? Explicá.
+\renglones{8}
+
+\end{document}

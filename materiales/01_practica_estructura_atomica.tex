@@ -1,0 +1,96 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.74in,headheight=14pt]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{amsmath,array,tabularx,fancyhdr}
+\definecolor{marino}{HTML}{172743}
+\definecolor{azul}{HTML}{205676}
+\definecolor{tinta}{HTML}{26364B}
+\definecolor{claro}{HTML}{ECF3F8}
+\definecolor{linea}{HTML}{9CAABB}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\fboxsep}{8pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\bfseries\color{marino} Ciencias Interactivas}
+\rhead{\small\color{azul} Química $\mid$ Práctica 01}
+\cfoot{\small\color{azul}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\familydefault}{\sfdefault}
+\newcommand{\franja}[1]{\noindent\colorbox{claro}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright\small #1}}\par}
+\newcommand{\tema}[1]{\par\medskip{\large\bfseries\color{azul}#1}\par\smallskip}
+\newcommand{\ej}[2]{\par\medskip\textbf{\textcolor{azul}{#1.}}\enspace #2\par}
+\newcount\contlinea
+\newcommand{\renglones}[1]{\par\begingroup\color{linea}
+  \contlinea=0\loop\ifnum\contlinea<#1\relax
+    \vspace{0.47cm}\noindent\rule{\linewidth}{0.35pt}\par
+    \advance\contlinea by 1\relax
+  \repeat\endgroup}
+\newcommand{\uatom}{\,\mathrm{u}}
+\newcommand{\esp}[4]{{}^{#1}_{#2}\mathrm{#3}^{#4}}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.45}
+\begin{document}
+\color{tinta}
+{\color{azul}\small\bfseries FICHA DE PRÁCTICA \enspace 01 / 03}\par
+{\color{marino}\LARGE\bfseries Estructura atómica}\par
+{\color{azul}Partículas subatómicas, notación nuclear, iones e isótopos}\par
+\vspace{4pt}
+\textbf{Nombre:} \hrulefill\quad\textbf{Fecha:} \rule{2.8cm}{0.35pt}\par
+\vspace{3pt}
+
+\franja{\textbf{Recordá:} \(Z=p^+\), \(A=p^++n^0\), \(n^0=A-Z\) y \(q=p^+-e^-\), donde \(q\) se expresa en unidades de carga elemental. Si el átomo es neutro, \(q=0\).}
+\tema{A. Leé la notación y contá partículas}
+\ej{1}{Para \(\esp{27}{13}{Al}{3+}\), identificá \(A\), \(Z\) y \(q\). Escribí cuántos protones, neutrones y electrones tiene.}
+\renglones{3}
+\ej{2}{Completá la tabla. La notación de cada especie ya incluye su número másico.}
+{\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{|Y|Y|Y|Y|Y|Y|Y|}
+\hline
+\rowcolor{claro} Especie & \(Z\) & \(A\) & \(p^+\) & \(n^0\) & \(e^-\) & \(q\)\\ \hline
+\(\esp{23}{11}{Na}{}\) & & & & & & \\[4pt]\hline
+\(\esp{24}{12}{Mg}{2+}\) & & & & & & \\[4pt]\hline
+\(\esp{16}{8}{O}{2-}\) & & & & & & \\[4pt]\hline
+\(\esp{35}{17}{Cl}{-}\) & & & & & & \\[4pt]\hline
+\(\esp{40}{20}{Ca}{}\) & & & & & & \\[4pt]\hline
+\end{tabularx}}
+\ej{3}{Compará \(\esp{24}{12}{Mg}{}\) con \(\esp{24}{12}{Mg}{2+}\). Indicá qué conteo cambia, en cuánto cambia y cuáles dos conteos se mantienen.}
+\renglones{4}
+
+\newpage
+\tema{B. Iones e isótopos}
+\ej{4}{Clasificá estas especies como \textbf{catión}, \textbf{anión} o \textbf{átomo neutro}. Además, indicá cuántos electrones gana o pierde cada ion respecto del átomo neutro.}
+\begin{tabularx}{\linewidth}{|Y|Y|L|}
+\hline
+\rowcolor{claro} Especie & Clasificación & Electrones ganados o perdidos\\ \hline
+\(\mathrm{S}^{2-}\) &&\\[8pt]\hline
+\(\mathrm{K}^{+}\) &&\\[8pt]\hline
+\(\mathrm{N}^{3-}\) &&\\[8pt]\hline
+\(\mathrm{Ne}\) &&\\[8pt]\hline
+\end{tabularx}
+\ej{5}{Compará \(\esp{35}{17}{Cl}{}\) y \(\esp{37}{17}{Cl}{}\). Calculá los neutrones de cada uno y explicá por qué son isótopos del mismo elemento.}
+\renglones{5}
+\ej{6}{Para cada par, indicá si cambia el número de neutrones, la carga o ambos. Justificá con los números de partículas.}
+\textbf{a)} \(\esp{35}{17}{Cl}{}\) y \(\esp{35}{17}{Cl}{-}\).\par
+\textbf{b)} \(\esp{35}{17}{Cl}{}\) y \(\esp{37}{17}{Cl}{-}\).
+\renglones{6}
+
+\newpage
+\tema{C. Reconstruí la especie}
+\franja{\textbf{Símbolos de apoyo:} \(Z=8\): O; \(Z=13\): Al; \(Z=16\): S; \(Z=19\): K. En el símbolo nuclear, \(A\) va arriba a la izquierda, \(Z\) abajo a la izquierda y la carga arriba a la derecha.}
+\ej{7}{A partir de los datos, calculá \(A\) y la carga \(q\). Luego escribí la notación nuclear completa de cada especie.}
+\begin{tabularx}{\linewidth}{|Y|Y|Y|Y|Y|Y|Y|}
+\hline
+\rowcolor{claro} Caso & \(p^+\) & \(n^0\) & \(e^-\) & \(A\) & \(q\) & Especie \\ \hline
+a & 8 & 10 & 10 & & &\\[9pt]\hline
+b & 13 & 14 & 10 & & &\\[9pt]\hline
+c & 19 & 20 & 19 & & &\\[9pt]\hline
+d & 16 & 18 & 18 & & &\\[9pt]\hline
+\end{tabularx}
+\renglones{5}
+\ej{8}{Un estudiante dice: ``Con solo leer \(\mathrm{Cl}^{-}\) y saber que \(Z=17\), puedo determinar los neutrones''. ¿Es correcto? Indicá qué cantidades sí se pueden conocer y qué dato hace falta para calcular los neutrones.}
+\renglones{8}
+
+\end{document}
