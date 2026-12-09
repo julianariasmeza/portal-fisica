@@ -38,7 +38,7 @@ else:
 
 COPYRIGHT = '© 2026 Clases de Matemática Paraíso. Todos los derechos reservados.'
 CHEM = ['estructura-atomica', 'masa-atomica-promedio', 'tabla-periodica',
-        'configuracion-electronica', 'numeros-cuanticos']
+        'configuracion-electronica', 'numeros-cuanticos', 'nomenclatura-inorganica']
 PHYS = ['vectores', 'relativo', 'mrua', 'graficas', 'dinamica', 'trabajo-energia', 'gravitacion']
 TABS = ['Conceptos', 'Ejemplo resuelto', 'Práctica', 'Laboratorio', 'Materiales']
 
@@ -63,15 +63,18 @@ with sync_playwright() as p:
             assert page.locator('.concept-grid article').count() > 0, slug
 
             page.get_by_role('tab', name='Ejemplo resuelto').click()
-            expect(page.locator('.answer')).to_be_visible()
+            expect(page.locator('.answer').first).to_be_visible()
             page.get_by_role('tab', name='Práctica', exact=True).click()
             page.locator('[data-choice]').first.click()
             page.locator('#check').click()
-            expect(page.locator('.answer')).to_be_visible()
+            expect(page.locator('.answer').first).to_be_visible()
             page.get_by_role('tab', name='Laboratorio').click()
             if slug == 'numeros-cuanticos':
                 fr = page.frame_locator('iframe.module-lab-frame')
                 expect(fr.locator('#res')).to_contain_text('Estado válido')
+            elif slug == 'nomenclatura-inorganica':
+                fr = page.frame_locator('iframe.module-lab-frame')
+                expect(fr.locator('#balance')).to_contain_text('+1')
             elif slug == 'configuracion-electronica':
                 expect(page.locator('[data-config]')).to_be_visible()
             else:
@@ -120,5 +123,5 @@ with sync_playwright() as p:
 if server:
     server.shutdown()
 
-print(f'Salida pública: {len(PHYS)+len(CHEM)} módulos, 5 presentaciones, {len(published_pdfs)} PDF, '
+print(f'Salida pública: {len(PHYS)+len(CHEM)} módulos, {len(CHEM)} presentaciones, {len(published_pdfs)} PDF, '
       f'5 pestañas por módulo y {len(restricted)} rutas internas no públicas.')

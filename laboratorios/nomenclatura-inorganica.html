@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constructor de fórmulas iónicas · Ciencias Interactivas</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f1e7;--panel:#fffdfa;--txt:#171e3b;--muted:#43506b;--border:#c7cadd;--accent:#43318a;--primary:#392c72;--soft:#ece7fa;--cat:#8eb5d1;--ani:#b39bd5;--ok:#176045;--err:#852d30;font:16px/1.5 'Nunito Sans',system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#10182b;--panel:#171f35;--txt:#f4f0e7;--muted:#bcc6df;--border:#465174;--accent:#cabcff;--primary:#473990;--soft:#2b2450;--ok:#8de6be;--err:#ffafa9}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt)}main{max-width:890px;margin:auto;padding:clamp(14px,4vw,34px);overflow-wrap:anywhere}
+a{color:var(--accent)}h1,h2,p{margin:0}h1{font-size:clamp(1.65rem,5vw,2.6rem);line-height:1.13;margin:.25em 0}.eyebrow{letter-spacing:.1em;font-size:.78rem;font-weight:800;text-transform:uppercase;color:var(--accent)}.intro{color:var(--muted);margin:.6em 0 1em}
+.panel{margin-top:14px;background:var(--panel);padding:clamp(14px,3vw,22px);border:1px solid var(--border);border-radius:16px}
+label{display:block;font-weight:750}select,input,button{font:inherit;min-height:44px;padding:7px 10px;border:1px solid var(--border);border-radius:9px;color:var(--txt);background:var(--panel)}select,input{width:100%;margin-top:6px}button{cursor:pointer;font-weight:760}button.primary{color:white;background:var(--primary)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.ions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}.ion{color:#171e3b;border-radius:12px;padding:12px}.cation{background:var(--cat)}.anion{background:var(--ani)}.ion strong{display:block;font-size:clamp(1.2rem,3vw,1.7rem)}
+.actions{display:flex;flex-wrap:wrap;gap:8px}.actions button{flex:1 1 auto}.result{margin-top:12px;border-radius:10px;background:var(--soft);padding:12px;font-weight:700}.result.ok{color:var(--ok)}.result.err{color:var(--err)}output{font-size:1.07rem;font-weight:750}.current{margin:10px 0;color:var(--muted)}.formula{display:block;font-size:1.7rem}.back{display:inline-block;margin-bottom:10px}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" id="back" href="../#nomenclatura-inorganica">← Volver a Química</a>
+  <p class="eyebrow">Laboratorio virtual · Química</p>
+  <h1>Constructor de fórmulas iónicas</h1>
+  <p class="intro">Encontrá la proporción entera más pequeña que deje la carga en cero. Si repetís un ion poliatómico, mantenelo unido con paréntesis.</p>
+  <form class="panel" id="builder">
+    <label for="compound">Compuesto</label>
+    <select id="compound">
+      <option>Cloruro de calcio</option><option>Óxido de hierro (III)</option>
+      <option>Hidróxido de cobre (II)</option><option>Sulfato de aluminio</option>
+      <option>Sulfuro de amonio</option><option>Sulfato de amonio</option><option>Carbonato de magnesio</option>
+    </select>
+    <div class="ions">
+      <div class="ion cation"><span>Catión</span><strong id="cation"></strong><label for="plus">Cantidad</label><input id="plus" type="number" min="1" max="12" step="1" value="1" required></div>
+      <div class="ion anion"><span>Anión</span><strong id="anion"></strong><label for="minus">Cantidad</label><input id="minus" type="number" min="1" max="12" step="1" value="1" required></div>
+    </div>
+    <p class="current">Tu balance: <output id="balance" for="plus minus" aria-live="polite"></output></p>
+    <div class="actions">
+      <button type="submit" class="primary">Comprobar fórmula</button>
+      <button type="button" id="hint">Ver pista</button>
+      <button type="button" id="reset">Reiniciar</button>
+    </div>
+    <div id="feedback" class="result" role="status" hidden></div>
+  </form>
+  <div class="panel"><h2>¿Cuándo usar este método?</h2><p>Para fórmulas iónicas. En compuestos covalentes como PCl₃, los prefijos cuentan átomos: no se usa este balance entre iones.</p></div>
+</main>
+<script>
+'use strict';
+const ions = [
+  [['Ca','Ca²⁺',2],['Cl','Cl⁻',1]],
+  [['Fe','Fe³⁺',3],['O','O²⁻',2]],
+  [['Cu','Cu²⁺',2],['OH','OH⁻',1,true]],
+  [['Al','Al³⁺',3],['SO₄','SO₄²⁻',2,true]],
+  [['NH₄','NH₄⁺',1,true],['S','S²⁻',2]],
+  [['NH₄','NH₄⁺',1,true],['SO₄','SO₄²⁻',2,true]],
+  [['Mg','Mg²⁺',2],['CO₃','CO₃²⁻',2,true]]
+];
+const $ = id => document.getElementById(id);
+const counts = () => [$('plus').valueAsNumber,$('minus').valueAsNumber];
+const pair = () => ions[$('compound').selectedIndex];
+const valid = ns => ns.every(n => Number.isInteger(n) && n >= 1 && n <= 12);
+const gcd = (a,b) => b === 0 ? a : gcd(b,a%b);
+const sub = n => String(n).replace(/[0-9]/g, d => '₀₁₂₃₄₅₆₇₈₉'[Number(d)]);
+const unit = ([symbol,,,poly], n) => n === 1 ? symbol : (poly ? '('+symbol+')' : symbol) + sub(n);
+const signed = n => n < 0 ? '−'+Math.abs(n) : n > 0 ? '+'+n : '0';
+function feedback(message, type='', formula='') {
+  const out = $('feedback'); out.className = 'result '+type; out.hidden = false; out.replaceChildren();
+  if (formula) {const node = document.createElement('strong'); node.className='formula'; node.textContent=formula; out.append(node);}
+  out.append(document.createTextNode(message));
+}
+function update() {
+  const [pos,neg] = pair(), ns=counts();
+  $('cation').textContent=pos[1]; $('anion').textContent=neg[1];
+  $('feedback').hidden=true;
+  const [a,b]=ns;
+  $('balance').textContent=valid(ns) ? a+' × (+'+pos[2]+') + '+b+' × (−'+neg[2]+') = '+signed(a*pos[2]-b*neg[2]) : 'Ingresá cantidades enteras de 1 a 12.';
+}
+function reset() { $('plus').value=1; $('minus').value=1; update(); }
+$('compound').addEventListener('change',reset);
+for(const id of ['plus','minus']) $(id).addEventListener('input',update);
+$('reset').addEventListener('click',reset);
+$('hint').addEventListener('click',() => {const [p,n]=pair();feedback('Buscá el menor múltiplo común de '+p[2]+' y '+n[2]+'. Dividilo por cada carga en valor absoluto para hallar la cantidad de iones.');});
+$('builder').addEventListener('submit',event=>{
+  event.preventDefault();
+  const ns=counts(),[a,b]=ns,[p,n]=pair();
+  if(!valid(ns)) return;
+  const charge=a*p[2]-b*n[2];
+  if(charge!==0) return feedback('Aún no es neutro: la carga es '+signed(charge)+'. Ajustá la cantidad de '+(charge>0?'aniones o reducí los cationes.':'cationes o reducí los aniones.'),'err');
+  if(gcd(a,b)>1) return feedback('Ya es neutro, pero podés simplificar la proporción. Dividí ambas cantidades entre '+gcd(a,b)+'.','err');
+  feedback('Proporción mínima '+a+':'+b+'. Las cargas se cancelan.', 'ok',unit(p,a)+unit(n,b));
+});
+if(window.parent!==window) $('back').hidden=true;
+update();
+</script>
+</body>
+</html>

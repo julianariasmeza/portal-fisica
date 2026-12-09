@@ -209,7 +209,7 @@
     const tabs = [
       ['teoria', 'Conceptos'], ['ejemplo', 'Ejemplo resuelto'], ['practica', 'Práctica'],
       ['herramienta', 'Laboratorio'],
-      ...(m.presentation || m.practice ? [['recursos', 'Materiales']] : [])
+      ...(m.presentation || m.practice || m.solution ? [['recursos', 'Materiales']] : [])
     ];
     return `
       <div class="module-head">${icon(m)}
@@ -244,15 +244,15 @@
     }
 
     if (tab === 'ejemplo') {
-      return `
+      return [m.example, ...(m.extraExamples || [])].map(example => `
         <div class="panel">
           <span class="eyebrow">EJEMPLO GUIADO</span>
-          <h2 style="margin-top:10px">${m.example.title}</h2>
-          <p>${m.example.statement}</p>
+          <h2 style="margin-top:10px">${example.title}</h2>
+          <p>${example.statement}</p>
           <h3>Solución paso a paso</h3>
-          ${m.example.steps.map((s, i) => `<div class="step"><span class="step-num">${i + 1}</span><span>${s}</span></div>`).join('')}
-          <div class="answer">Respuesta: ${m.example.answer}</div>
-        </div>`;
+          ${example.steps.map((s, i) => `<div class="step"><span class="step-num">${i + 1}</span><span>${s}</span></div>`).join('')}
+          <div class="answer">Respuesta: ${example.answer}</div>
+        </div>`).join('');
     }
 
     if (tab === 'practica') return renderQuiz(m);
@@ -261,12 +261,14 @@
     /* Materiales */
     const files = [
       ['Presentación del tema', m.presentation, 'Conceptos, fórmulas y ejemplos'],
-      ['Práctica de ejercicios', m.practice, 'Actividades del documento original']
+      ['Práctica de ejercicios', m.practice, 'Ejercicios para resolver'],
+      ['Solucionario', m.solution, 'Respuestas y justificaciones para revisar después de practicar']
     ];
     return `
       <div class="panel">
         <h2>Archivos originales en LaTeX</h2>
         <p class="muted">Descargá los materiales completos para editar, compilar o utilizar en clase. Los diagramas TikZ se conservan en sus archivos fuente.</p>
+        ${m.solution && m.presentationHtml ? `<p><a class="btn btn-outline" href="${esc(m.presentationHtml)}">Abrir presentación imprimible</a></p>` : ''}
         ${files.filter(([, file]) => file).map(([name, file, desc]) => renderResource(name, file, desc)).join('')}
       </div>
       <div class="panel"><h3>¿Cómo utilizar los archivos?</h3>
@@ -283,7 +285,7 @@
         <div class="resource-actions">
           <a class="btn btn-primary" href="materiales/${pdf}" target="_blank" rel="noopener">Ver PDF ↗</a>
           <a class="btn btn-outline" href="materiales/${pdf}" download>Descargar PDF ↓</a>
-          <a class="btn btn-outline" href="materiales/${tex}" download>Descargar .tex ↓</a>
+          ${file.toLowerCase().endsWith(".tex") ? `<a class="btn btn-outline" href="materiales/${tex}" download>Descargar .tex ↓</a>` : ''}
         </div>
       </div>`;
   }
@@ -297,6 +299,7 @@
       <div class="panel">
         <div class="quiz-meta"><span>Pregunta ${quizIndex + 1} de ${m.quiz.length}</span><span>${answered.length} respondidas correctamente</span></div>
         <div class="progress-track" style="margin-bottom:25px"><div class="progress-fill" style="width:${(quizIndex + 1) / m.quiz.length * 100}%"></div></div>
+        ${q.level ? `<p class="eyebrow">${esc(q.level)}</p>` : ''}
         <h2>${q.q}</h2>
         ${q.options.map((o, i) => `
           <button class="quiz-option ${selected === i ? 'selected' : ''} ${checked && i === q.correct ? 'correct' : ''} ${checked && selected === i && i !== q.correct ? 'wrong' : ''}" data-choice="${i}" ${checked ? 'disabled' : ''}>${String.fromCharCode(65 + i)}. ${o}</button>`).join('')}
@@ -403,10 +406,10 @@
     if (m.introLab) return renderIntroChemLab(m);
     if (m.labHtml) {
       return `<div class="panel">
-        <h2>Explorador y comprobador</h2>
-        <p class="muted">Mové los controles para explorar los valores permitidos y comprobá tus propios conjuntos.</p>
+        <h2>${esc(m.labTitle || 'Explorador y comprobador')}</h2>
+        <p class="muted">${esc(m.labIntro || 'Mové los controles para explorar los valores permitidos y comprobá tus propios conjuntos.')}</p>
         <p><a class="btn btn-outline" href="${esc(m.labHtml)}">Abrir explorador en página completa</a></p>
-        <iframe class="module-lab-frame" src="${esc(m.labHtml)}" title="Explorador y comprobador de números cuánticos"></iframe>
+        <iframe class="module-lab-frame" src="${esc(m.labHtml)}" title="${esc(m.labTitle || 'Explorador y comprobador de números cuánticos')}"></iframe>
       </div>`;
     }
     if (m.elements) {

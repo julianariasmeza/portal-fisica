@@ -16,10 +16,12 @@ const notice = '© 2026 Clases de Matemática Paraíso. Todos los derechos reser
 const html = [
   'index.html',
   'laboratorios/numeros-cuanticos.html',
+  'laboratorios/nomenclatura-inorganica.html',
   'presentaciones/configuracion-electronica.html',
   'presentaciones/estructura-atomica.html',
   'presentaciones/masa-atomica-promedio.html',
   'presentaciones/numeros-cuanticos.html',
+  'presentaciones/nomenclatura-inorganica.html',
   'presentaciones/tabla-periodica.html',
 ];
 const assets = ['assets/app.js', 'assets/data.js', 'assets/quimica.js', 'assets/styles.css'];
@@ -35,6 +37,8 @@ const pdfs = [
   'practica-configuracion-electronica.pdf',
   'practica-gravitacion.pdf',
   'practica-numeros-cuanticos.pdf',
+  'practica-nomenclatura-inorganica.pdf',
+  'solucionario-nomenclatura-inorganica.pdf',
   'practica-trabajo-energia.pdf',
   'practicaMRUA.pdf',
   'practicagraficas.pdf',
@@ -69,14 +73,14 @@ function publicApp(text) {
     ],
     ["file.replace(/\\.tex$/i, '.pdf')", 'file'],
     ['    const tex = encodeURIComponent(file);\n', ''],
-    ['          <a class="btn btn-outline" href="materiales/${tex}" download>Descargar .tex ↓</a>\n', ''],
+    ["          ${file.toLowerCase().endsWith(\".tex\") ? `<a class=\"btn btn-outline\" href=\"materiales/${tex}\" download>Descargar .tex ↓</a>` : ''}\n", ''],
   ];
   for (const [before, after] of edits) text = replaceOne(text, before, after, 'assets/app.js');
   return text;
 }
 
 function publicData(text, file, referencedPdfs) {
-  const out = text.replace(/((?:["']?(?:presentation|practice)["']?)\s*:\s*)(['"])([\w.-]+)\.tex\2/g,
+  const out = text.replace(/((?:["']?(?:presentation|practice|solution)["']?)\s*:\s*)(['"])([\w.-]+)\.(?:tex|pdf)\2/g,
     (match, prop, quote, stem) => {
       const target = stem + '.pdf';
       if (!publicSet.has('materiales/' + target)) {

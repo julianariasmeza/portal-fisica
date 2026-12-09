@@ -205,5 +205,262 @@ window.PORTAL.chemistry = [
       { q: 'Dos electrones de un mismo orbital deben diferir en:', options: ['n', 'l', 'mₛ'], correct: 2, why: 'Comparten n, l y mₗ, pero el principio de Pauli exige que tengan mₛ opuestos.' },
       { q: '¿Cuál conjunto (n, l, mₗ, mₛ) es válido?', options: ['(2, 2, 0, +½)', '(4, 3, +3, −½)', '(3, 2, −3, +½)'], correct: 1, why: 'Para n = 4 se permite l = 3. En ese subnivel, mₗ puede ser +3 y mₛ puede ser −½.' }
     ]
+  },
+  {
+    "id": "nomenclatura-inorganica",
+    "icon": "NO",
+    "name": "Nomenclatura inorgánica",
+    "tag": "Lenguaje químico",
+    "color": "#4f46b4",
+    "description": "Reconocé la familia, elegí la regla y aprendé a pasar de la fórmula al nombre y del nombre a la fórmula.",
+    "presentationHtml": "presentaciones/nomenclatura-inorganica.html",
+    "practice": "practica-nomenclatura-inorganica.pdf",
+    "solution": "solucionario-nomenclatura-inorganica.pdf",
+    "labHtml": "laboratorios/nomenclatura-inorganica.html",
+    "labTitle": "Constructor de fórmulas iónicas",
+    "labIntro": "Elegí un compuesto, probá la proporción de iones y comprobá cuándo la fórmula queda neutra.",
+    "sections": [
+      "01 · Bases y números de oxidación",
+      "02 · Compuestos binarios",
+      "03 · Compuestos ternarios",
+      "04 · Sales de amonio y compuestos covalentes"
+    ],
+    "concepts": [
+      {
+        "title": "01 · Bases: primero reconocé la familia",
+        "text": "Contá símbolos distintos, no átomos. En Ca(OH)₂ hay Ca, O y H. La suma de números de oxidación, multiplicados por sus subíndices, da 0 en un compuesto neutro y la carga en un ion. Número romano ≠ subíndice.",
+        "formula": "Ca(OH)₂ → 3 elementos"
+      },
+      {
+        "title": "02 · Óxidos metálicos, hidruros y sales binarias",
+        "text": "Metal + O: óxido metálico. Metal + H: hidruro metálico. Metal + un no metal como Cl o S: sal binaria. En Stock el romano indica el número de oxidación del metal cuando hay que distinguirlo; con sodio, calcio o magnesio no hace falta en estos ejercicios.",
+        "formula": "FeO → óxido de hierro (II)"
+      },
+      {
+        "title": "02 · Óxidos no metálicos y prefijos",
+        "text": "Los prefijos mono-, di-, tri-, tetra-, penta- y hexa- cuentan átomos; el nombre indica exactamente los subíndices. No simplifiqués una fórmula molecular obtenida a partir de prefijos.",
+        "formula": "N₂O₄ → tetróxido de dinitrógeno"
+      },
+      {
+        "title": "02 · Hidrácidos: fijate en el estado",
+        "text": "En este módulo, los halogenuros de hidrógeno en disolución acuosa se nombran con «ácido …hídrico». La misma fórmula en fase gaseosa se nombra como halogenuro de hidrógeno.",
+        "formula": "HCl(g) ≠ HCl(ac) en el nombre"
+      },
+      {
+        "title": "03 · Hidróxidos",
+        "text": "OH⁻ es un grupo con carga −1. Si lo necesitás más de una vez, colocá el grupo entre paréntesis y escribí el subíndice afuera. Stock distingue los metales de número de oxidación variable.",
+        "formula": "Fe(OH)₃ → hidróxido de hierro (III)"
+      },
+      {
+        "title": "03 · Oxiácidos y sales ternarias",
+        "text": "En las series trabajadas, ácido …oso da ion …ito, y ácido …ico da ion …ato. Conservá hipo- o per- cuando corresponda. Combiná el oxianión con el catión en la proporción mínima neutra.",
+        "formula": "H₂SO₄ → SO₄²⁻ → Na₂SO₄"
+      },
+      {
+        "title": "04 · Amonio y compuestos entre no metales",
+        "text": "NH₄⁺ es un catión completo: se usa balance de cargas, no prefijos. En halogenuros covalentes como PCl₃ y compuestos como CS₂, los prefijos indican los átomos. Son dos métodos distintos.",
+        "formula": "(NH₄)₂S · tricloruro de fósforo"
+      }
+    ],
+    "example": {
+      "title": "Fórmula → nombre · Fe₂O₃",
+      "statement": "Nombrá Fe₂O₃ con el sistema Stock.",
+      "steps": [
+        "Es un óxido metálico: hierro + oxígeno.",
+        "En este óxido, cada O aporta −2. Tres O aportan −6.",
+        "Si x es el número de oxidación del Fe, 2x + 3(−2) = 0. Por tanto, x = +3.",
+        "El número romano III distingue este óxido del FeO, donde el hierro es +2."
+      ],
+      "answer": "Óxido de hierro (III)."
+    },
+    "extraExamples": [
+      {
+        "title": "Nombre → fórmula · sulfato de aluminio",
+        "statement": "Escribí la fórmula del sulfato de aluminio.",
+        "steps": [
+          "Identificá el catión Al³⁺ y el anión sulfato SO₄²⁻.",
+          "La menor carga común en valor absoluto es 6: hacen falta 2 Al³⁺ y 3 SO₄²⁻.",
+          "Escribí primero el catión. Como hay tres grupos sulfato, usá paréntesis.",
+          "Verificá: 2(+3) + 3(−2) = 0."
+        ],
+        "answer": "Al₂(SO₄)₃."
+      },
+      {
+        "title": "Amonio · tratá el catión como un grupo",
+        "statement": "Formulá el sulfuro de amonio.",
+        "steps": [
+          "El ion amonio es NH₄⁺ y el sulfuro es S²⁻.",
+          "Hacen falta dos iones NH₄⁺ para compensar un S²⁻.",
+          "Los paréntesis indican que se repite todo el ion NH₄⁺, no solo el H."
+        ],
+        "answer": "(NH₄)₂S."
+      },
+      {
+        "title": "Prefijos · no crucés números de oxidación",
+        "statement": "Formulá el pentóxido de dinitrógeno.",
+        "steps": [
+          "«Di-» indica dos átomos de nitrógeno.",
+          "«Pentóxido» indica cinco átomos de oxígeno.",
+          "Escribí esos números como subíndices de los elementos correspondientes."
+        ],
+        "answer": "N₂O₅."
+      }
+    ],
+    "quiz": [
+      {
+        "level": "Bases",
+        "q": "¿Cuántos elementos distintos aparecen en Ca(OH)₂?",
+        "options": [
+          "2",
+          "3",
+          "5"
+        ],
+        "correct": 1,
+        "why": "Son Ca, O y H. Los paréntesis y subíndices cambian cantidades, no la identidad de los elementos."
+      },
+      {
+        "level": "Bases",
+        "q": "En óxido de hierro (III), ¿qué indica III?",
+        "options": [
+          "Tres átomos de Fe",
+          "Tres átomos de O",
+          "Número de oxidación +3 del Fe"
+        ],
+        "correct": 2,
+        "why": "El romano indica el número de oxidación, no cuántos átomos hay."
+      },
+      {
+        "level": "Binarios · óxidos",
+        "q": "¿Cómo se nombra Cu₂O con Stock?",
+        "options": [
+          "Óxido de cobre (I)",
+          "Óxido de cobre (II)",
+          "Óxido de cobre (III)"
+        ],
+        "correct": 0,
+        "why": "Dos cobres compensan la carga formal −2 del oxígeno: 2x − 2 = 0."
+      },
+      {
+        "level": "Binarios · hidruros",
+        "q": "¿Cuál es la fórmula del hidruro de calcio?",
+        "options": [
+          "Ca₂H",
+          "CaH₂",
+          "CaH"
+        ],
+        "correct": 1,
+        "why": "Ca²⁺ se compensa con dos H⁻."
+      },
+      {
+        "level": "Binarios · sales",
+        "q": "¿Cómo se nombra MgS?",
+        "options": [
+          "Sulfato de magnesio",
+          "Sulfito de magnesio",
+          "Sulfuro de magnesio"
+        ],
+        "correct": 2,
+        "why": "S²⁻ es sulfuro. No hay oxígeno: no es sulfato ni sulfito."
+      },
+      {
+        "level": "Binarios · prefijos",
+        "q": "¿Cuál es el nombre de Br₂O con prefijos?",
+        "options": [
+          "Monóxido de dibromo",
+          "Dióxido de bromo",
+          "Monóxido de bromo"
+        ],
+        "correct": 0,
+        "why": "Hay un O y dos Br."
+      },
+      {
+        "level": "Binarios · hidrácidos",
+        "q": "¿En cuál caso se usa el nombre ácido bromhídrico?",
+        "options": [
+          "Br₂(g)",
+          "HBr(ac)",
+          "HBr(g)"
+        ],
+        "correct": 1,
+        "why": "El nombre de hidrácido corresponde a la disolución acuosa. HBr(g) se llama bromuro de hidrógeno."
+      },
+      {
+        "level": "Ternarios · hidróxidos",
+        "q": "¿Cómo se escribe hidróxido de cobre (II)?",
+        "options": [
+          "CuOH",
+          "CuOH₂",
+          "Cu(OH)₂"
+        ],
+        "correct": 2,
+        "why": "Cu²⁺ requiere dos OH⁻: el paréntesis conserva el grupo."
+      },
+      {
+        "level": "Ternarios · oxiácidos",
+        "q": "¿Qué oxianión corresponde al ácido nitroso, HNO₂?",
+        "options": [
+          "Nitrito, NO₂⁻",
+          "Nitrato, NO₃⁻",
+          "Nitruro, N³⁻"
+        ],
+        "correct": 0,
+        "why": "La terminación «-oso» del ácido pasa a «-ito» en su anión."
+      },
+      {
+        "level": "Ternarios · sales",
+        "q": "¿Cómo se nombra Na₂CO₃?",
+        "options": [
+          "Carburo de sodio",
+          "Carbonato de sodio",
+          "Hidróxido de sodio"
+        ],
+        "correct": 1,
+        "why": "CO₃²⁻ es carbonato; dos Na⁺ compensan su carga."
+      },
+      {
+        "level": "Amonio y otros",
+        "q": "¿Cuál es la fórmula del sulfato de amonio?",
+        "options": [
+          "NH₄SO₄",
+          "NH₄(SO₄)₂",
+          "(NH₄)₂SO₄"
+        ],
+        "correct": 2,
+        "why": "Se necesitan dos NH₄⁺ para compensar un SO₄²⁻."
+      },
+      {
+        "level": "Amonio y otros",
+        "q": "¿Qué nombre corresponde a PCl₃?",
+        "options": [
+          "Tricloruro de fósforo",
+          "Cloruro de trifósforo",
+          "Tricloruro de amonio"
+        ],
+        "correct": 0,
+        "why": "El prefijo «tri-» cuenta los tres Cl; no hay un catión poliatómico que equilibrar."
+      },
+      {
+        "level": "Mixta",
+        "q": "¿Cuál se obtiene por prefijos, sin simplificar subíndices?",
+        "options": [
+          "Al₂(SO₄)₃",
+          "N₂O₄",
+          "Ca(OH)₂"
+        ],
+        "correct": 1,
+        "why": "«Tetróxido de dinitrógeno» especifica 4 O y 2 N. N₂O₄ no se reduce a NO₂."
+      },
+      {
+        "level": "Mixta",
+        "q": "KClO₃ contiene K, Cl y O. ¿Cómo se clasifica?",
+        "options": [
+          "Binario",
+          "Cuaternario",
+          "Ternario"
+        ],
+        "correct": 2,
+        "why": "Es ternario porque contiene tres elementos distintos, aunque el oxígeno se repita."
+      }
+    ]
   }
 ];
