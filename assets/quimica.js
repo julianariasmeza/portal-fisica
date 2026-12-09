@@ -504,7 +504,7 @@ window.PORTAL.chemistry = [
         "formula": "Zn + CuSO₄ → ZnSO₄ + Cu"
       },
       {
-        "title": "Doble descomposición",
+        "title": "Doble desplazamiento",
         "text": "Dos compuestos intercambian componentes. También se llama doble desplazamiento; en los ejemplos del módulo puede aparecer un sólido precipitado o formarse agua.",
         "formula": "CaCl₂ + Na₂CO₃ → CaCO₃ + 2 NaCl"
       },
@@ -541,7 +541,7 @@ window.PORTAL.chemistry = [
         "answer": "C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O."
       },
       {
-        "title": "Doble descomposición · el carbonato se conserva",
+        "title": "Doble desplazamiento · el carbonato se conserva",
         "statement": "Balanceá CaCl₂ + Na₂CO₃ → CaCO₃ + NaCl.",
         "steps": [
           "Hay 1 Ca y 1 grupo CO₃ a cada lado.",
@@ -622,7 +622,7 @@ window.PORTAL.chemistry = [
         "q": "AgNO₃ + NaCl → AgCl + NaNO₃ es una:",
         "options": [
           "Combinación",
-          "Doble descomposición",
+          "Doble desplazamiento",
           "Combustión"
         ],
         "correct": 1,
