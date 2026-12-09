@@ -25,7 +25,7 @@ with sync_playwright() as p:
         page.route('https://fonts.googleapis.com/**', lambda route: route.abort())
         for index, (slug, title) in enumerate(topics, 1):
             page.goto(base + '#quimica')
-            expect(page.locator('#module-list h3')).to_have_text([t for _, t in topics] + ['Configuración electrónica', 'Números cuánticos', 'Nomenclatura inorgánica'])
+            expect(page.locator('#module-list h3')).to_have_text([t for _, t in topics] + ['Configuración electrónica', 'Números cuánticos', 'Nomenclatura inorgánica', 'Reacciones químicas'])
             page.locator('#module-list [data-route="'+slug+'"]').click()
             expect(page.get_by_role('heading', exact=True, name=title, level=1)).to_be_visible()
             expect(page.get_by_role('tab')).to_have_text(['Conceptos', 'Ejemplo resuelto', 'Práctica', 'Laboratorio', 'Materiales'])

@@ -17,11 +17,13 @@ const html = [
   'index.html',
   'laboratorios/numeros-cuanticos.html',
   'laboratorios/nomenclatura-inorganica.html',
+  'laboratorios/reacciones-quimicas.html',
   'presentaciones/configuracion-electronica.html',
   'presentaciones/estructura-atomica.html',
   'presentaciones/masa-atomica-promedio.html',
   'presentaciones/numeros-cuanticos.html',
   'presentaciones/nomenclatura-inorganica.html',
+  'presentaciones/reacciones-quimicas.html',
   'presentaciones/tabla-periodica.html',
 ];
 const assets = ['assets/app.js', 'assets/data.js', 'assets/quimica.js', 'assets/styles.css'];
@@ -39,6 +41,8 @@ const pdfs = [
   'practica-numeros-cuanticos.pdf',
   'practica-nomenclatura-inorganica.pdf',
   'solucionario-nomenclatura-inorganica.pdf',
+  'practica-reacciones-quimicas.pdf',
+  'solucionario-reacciones-quimicas.pdf',
   'practica-trabajo-energia.pdf',
   'practicaMRUA.pdf',
   'practicagraficas.pdf',

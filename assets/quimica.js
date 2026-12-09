@@ -462,5 +462,238 @@ window.PORTAL.chemistry = [
         "why": "Es ternario porque contiene tres elementos distintos, aunque el oxígeno se repita."
       }
     ]
+  },
+  {
+    "id": "reacciones-quimicas",
+    "icon": "→",
+    "name": "Reacciones químicas",
+    "tag": "Transformaciones y conservación",
+    "color": "#1b746b",
+    "description": "Identificá reactivos y productos, reconocé el patrón de reacción y balanceá ecuaciones por tanteo sin cambiar los subíndices.",
+    "presentationHtml": "presentaciones/reacciones-quimicas.html",
+    "practice": "practica-reacciones-quimicas.pdf",
+    "solution": "solucionario-reacciones-quimicas.pdf",
+    "labHtml": "laboratorios/reacciones-quimicas.html",
+    "labTitle": "Balanza de átomos",
+    "labIntro": "Mové los coeficientes y compará el número de átomos a ambos lados. Las fórmulas se mantienen fijas.",
+    "sections": [
+      "01 · Cómo leer una ecuación",
+      "02 · Clasificación por patrones",
+      "03 · Balanceo por tanteo",
+      "04 · Reto mixto y comprobación"
+    ],
+    "concepts": [
+      {
+        "title": "Reactivos, productos y flecha",
+        "text": "Los reactivos van a la izquierda; los productos, a la derecha. El signo + separa sustancias en el mismo lado. Los símbolos (s), (l), (g) y (ac) indican el estado, no el número de átomos.",
+        "formula": "Reactivos → productos"
+      },
+      {
+        "title": "Coeficiente y subíndice",
+        "text": "El coeficiente multiplica la fórmula entera. El subíndice es parte de la fórmula y no se cambia al balancear. Si no se escribe coeficiente, es 1.",
+        "formula": "3 Ca(OH)₂ → 3 Ca, 6 O y 6 H"
+      },
+      {
+        "title": "Combinación y descomposición",
+        "text": "En combinación, dos o más reactivos forman un producto. En descomposición, un solo reactivo origina dos o más productos.",
+        "formula": "A + B → AB · AB → A + B"
+      },
+      {
+        "title": "Desplazamiento simple",
+        "text": "Un elemento libre reemplaza a otro en un compuesto. A ambos lados aparecen un elemento libre y un compuesto.",
+        "formula": "Zn + CuSO₄ → ZnSO₄ + Cu"
+      },
+      {
+        "title": "Doble descomposición",
+        "text": "Dos compuestos intercambian componentes. También se llama doble desplazamiento; en los ejemplos del módulo puede aparecer un sólido precipitado o formarse agua.",
+        "formula": "CaCl₂ + Na₂CO₃ → CaCO₃ + 2 NaCl"
+      },
+      {
+        "title": "Combustión",
+        "text": "En la combustión completa de un hidrocarburo con O₂ se forman CO₂ y H₂O. No toda reacción que use O₂ es de este tipo: observá también los productos y el contexto.",
+        "formula": "CH₄ + 2 O₂ → CO₂ + 2 H₂O"
+      },
+      {
+        "title": "Balanceo por tanteo",
+        "text": "Copiá las fórmulas, contá átomos, cambiá solo coeficientes y volvé a contar. En combustión completa suele servir ajustar C, después H y al final O. Usá los menores enteros positivos.",
+        "formula": "2 H₂ + O₂ → 2 H₂O"
+      }
+    ],
+    "example": {
+      "title": "Formación de agua · del conteo al balance",
+      "statement": "Balanceá H₂ + O₂ → H₂O e indicá el patrón de clasificación.",
+      "steps": [
+        "Empezá con 1 en todas las sustancias: hay H 2/2 y O 2/1.",
+        "Colocá 2 delante de H₂O para tener dos O a la derecha. Ahora hay cuatro H en productos.",
+        "Colocá 2 delante de H₂. Volvé a contar: H 4/4; O 2/2. Tenemos una combinación según el patrón de productos."
+      ],
+      "answer": "2 H₂ + O₂ → 2 H₂O. Coeficientes 2, 1, 2."
+    },
+    "extraExamples": [
+      {
+        "title": "Combustión del propano · C, H y O",
+        "statement": "Balanceá C₃H₈ + O₂ → CO₂ + H₂O.",
+        "steps": [
+          "Ajustá C con 3 CO₂. Ajustá H con 4 H₂O.",
+          "En productos hay 3 × 2 + 4 = 10 átomos de O; en reactivos se necesitan 5 O₂.",
+          "Verificá C 3/3, H 8/8 y O 10/10."
+        ],
+        "answer": "C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O."
+      },
+      {
+        "title": "Doble descomposición · el carbonato se conserva",
+        "statement": "Balanceá CaCl₂ + Na₂CO₃ → CaCO₃ + NaCl.",
+        "steps": [
+          "Hay 1 Ca y 1 grupo CO₃ a cada lado.",
+          "Colocá 2 delante de NaCl para igualar los 2 Na y 2 Cl.",
+          "Comprobá Ca 1/1, Cl 2/2, Na 2/2, C 1/1 y O 3/3. Los compuestos intercambian componentes."
+        ],
+        "answer": "CaCl₂ + Na₂CO₃ → CaCO₃ + 2 NaCl."
+      },
+      {
+        "title": "Descomposición · contá dentro de los paréntesis",
+        "statement": "Balanceá Ca(OH)₂ → CaO + H₂O.",
+        "steps": [
+          "A la izquierda hay 1 Ca, 2 O y 2 H.",
+          "A la derecha, CaO aporta un O y H₂O aporta el otro O y dos H.",
+          "Cada elemento coincide. No cambiés una ecuación que ya está balanceada."
+        ],
+        "answer": "Ca(OH)₂ → CaO + H₂O. Coeficientes 1, 1, 1."
+      }
+    ],
+    "quiz": [
+      {
+        "level": "Lectura",
+        "q": "En 2 H₂ + O₂ → 2 H₂O, ¿cuáles son los reactivos?",
+        "options": [
+          "H₂ y O₂",
+          "Solo H₂O",
+          "O₂ y H₂O"
+        ],
+        "correct": 0,
+        "why": "Están a la izquierda de la flecha."
+      },
+      {
+        "level": "Lectura",
+        "q": "¿Cuántos átomos de O hay en 3 Ca(OH)₂?",
+        "options": [
+          "2",
+          "3",
+          "6"
+        ],
+        "correct": 2,
+        "why": "Hay 2 O en cada fórmula y 3 unidades: 3 × 2 = 6."
+      },
+      {
+        "level": "Clasificación",
+        "q": "2 Mg + O₂ → 2 MgO corresponde al patrón de:",
+        "options": [
+          "Descomposición",
+          "Combinación",
+          "Doble desplazamiento"
+        ],
+        "correct": 1,
+        "why": "Dos reactivos originan un solo producto."
+      },
+      {
+        "level": "Clasificación",
+        "q": "CaCO₃ → CaO + CO₂ es una:",
+        "options": [
+          "Combinación",
+          "Combustión completa",
+          "Descomposición"
+        ],
+        "correct": 2,
+        "why": "Un reactivo origina dos productos."
+      },
+      {
+        "level": "Clasificación",
+        "q": "Zn + CuSO₄ → ZnSO₄ + Cu es un:",
+        "options": [
+          "Desplazamiento simple",
+          "Doble desplazamiento",
+          "Proceso de combinación"
+        ],
+        "correct": 0,
+        "why": "El zinc desplaza al cobre; no se intercambian dos compuestos entre sí."
+      },
+      {
+        "level": "Clasificación",
+        "q": "AgNO₃ + NaCl → AgCl + NaNO₃ es una:",
+        "options": [
+          "Combinación",
+          "Doble descomposición",
+          "Combustión"
+        ],
+        "correct": 1,
+        "why": "Dos compuestos intercambian componentes; se forma AgCl."
+      },
+      {
+        "level": "Clasificación",
+        "q": "C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O es una:",
+        "options": [
+          "Descomposición",
+          "Combinación",
+          "Combustión completa"
+        ],
+        "correct": 2,
+        "why": "Un hidrocarburo reacciona con O₂ y da CO₂ y H₂O."
+      },
+      {
+        "level": "Balanceo",
+        "q": "¿Qué se puede cambiar al balancear?",
+        "options": [
+          "Solo los coeficientes",
+          "Los subíndices de los productos",
+          "Las fórmulas de cada compuesto"
+        ],
+        "correct": 0,
+        "why": "Los subíndices identifican sustancias y deben quedarse iguales."
+      },
+      {
+        "level": "Balanceo",
+        "q": "¿Qué coeficientes mínimos balancean H₂ + O₂ → H₂O?",
+        "options": [
+          "1, 1, 2",
+          "2, 1, 2",
+          "4, 2, 4"
+        ],
+        "correct": 1,
+        "why": "4, 2, 4 conserva los átomos, pero se reduce al dividir entre 2."
+      },
+      {
+        "level": "Balanceo",
+        "q": "En C₃H₈ + O₂ → CO₂ + H₂O, ¿cuánto O₂ se requiere por cada C₃H₈?",
+        "options": [
+          "4",
+          "6",
+          "5"
+        ],
+        "correct": 2,
+        "why": "3 CO₂ y 4 H₂O contienen 10 átomos de O: son cinco O₂."
+      },
+      {
+        "level": "Balanceo",
+        "q": "En CaCl₂ + Na₂CO₃ → CaCO₃ + NaCl, ¿qué coeficiente lleva NaCl?",
+        "options": [
+          "2",
+          "1",
+          "3"
+        ],
+        "correct": 0,
+        "why": "Se requieren dos NaCl para conservar los dos sodios y los dos cloros."
+      },
+      {
+        "level": "Reto mixto",
+        "q": "¿Qué coeficientes mínimos balancean Al + O₂ → Al₂O₃, y cuál es el patrón?",
+        "options": [
+          "2, 3, 2 · descomposición",
+          "4, 3, 2 · combinación",
+          "4, 2, 2 · combinación"
+        ],
+        "correct": 1,
+        "why": "A ambos lados hay 4 Al y 6 O; hay un solo producto."
+      }
+    ]
   }
 ];

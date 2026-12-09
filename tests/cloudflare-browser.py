@@ -38,7 +38,7 @@ else:
 
 COPYRIGHT = '© 2026 Clases de Matemática Paraíso. Todos los derechos reservados.'
 CHEM = ['estructura-atomica', 'masa-atomica-promedio', 'tabla-periodica',
-        'configuracion-electronica', 'numeros-cuanticos', 'nomenclatura-inorganica']
+        'configuracion-electronica', 'numeros-cuanticos', 'nomenclatura-inorganica', 'reacciones-quimicas']
 PHYS = ['vectores', 'relativo', 'mrua', 'graficas', 'dinamica', 'trabajo-energia', 'gravitacion']
 TABS = ['Conceptos', 'Ejemplo resuelto', 'Práctica', 'Laboratorio', 'Materiales']
 
@@ -75,6 +75,9 @@ with sync_playwright() as p:
             elif slug == 'nomenclatura-inorganica':
                 fr = page.frame_locator('iframe.module-lab-frame')
                 expect(fr.locator('#balance')).to_contain_text('+1')
+            elif slug == 'reacciones-quimicas':
+                fr = page.frame_locator('iframe.module-lab-frame')
+                expect(fr.locator('#counts')).to_contain_text('No coincide')
             elif slug == 'configuracion-electronica':
                 expect(page.locator('[data-config]')).to_be_visible()
             else:

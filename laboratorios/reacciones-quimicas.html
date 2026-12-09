@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balanza de átomos · Ciencias Interactivas</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f1e7;--panel:#fffdfa;--txt:#171e3b;--muted:#43506b;--border:#c7cadd;--accent:#43318a;--primary:#392c72;--soft:#ece7fa;--cat:#8eb5d1;--ani:#b39bd5;--ok:#176045;--err:#852d30;font:16px/1.5 'Nunito Sans',system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#10182b;--panel:#171f35;--txt:#f4f0e7;--muted:#bcc6df;--border:#465174;--accent:#cabcff;--primary:#473990;--soft:#2b2450;--ok:#8de6be;--err:#ffafa9}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt)}main{max-width:890px;margin:auto;padding:clamp(14px,4vw,34px);overflow-wrap:anywhere}
+a{color:var(--accent)}h1,h2,p{margin:0}h1{font-size:clamp(1.65rem,5vw,2.6rem);line-height:1.13;margin:.25em 0}.eyebrow{letter-spacing:.1em;font-size:.78rem;font-weight:800;text-transform:uppercase;color:var(--accent)}.intro{color:var(--muted);margin:.6em 0 1em}
+.panel{margin-top:14px;background:var(--panel);padding:clamp(14px,3vw,22px);border:1px solid var(--border);border-radius:16px}
+label{display:block;font-weight:750}select,input,button{font:inherit;min-height:44px;padding:7px 10px;border:1px solid var(--border);border-radius:9px;color:var(--txt);background:var(--panel)}select,input{width:100%;margin-top:6px}button{cursor:pointer;font-weight:760}button.primary{color:white;background:var(--primary)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.ions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}.ion{color:#171e3b;border-radius:12px;padding:12px}.cation{background:var(--cat)}.anion{background:var(--ani)}.ion strong{display:block;font-size:clamp(1.2rem,3vw,1.7rem)}
+.actions{display:flex;flex-wrap:wrap;gap:8px}.actions button{flex:1 1 auto}.result{margin-top:12px;border-radius:10px;background:var(--soft);padding:12px;font-weight:700}.result.ok{color:var(--ok)}.result.err{color:var(--err)}output{font-size:1.07rem;font-weight:750}.current{margin:10px 0;color:var(--muted)}.formula{display:block;font-size:1.7rem}.back{display:inline-block;margin-bottom:10px}
+
+.bench{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:12px;margin:18px 0}.side{display:grid;gap:8px}.side>p{font-weight:800}.term{display:flex;align-items:center;justify-content:space-between;gap:7px;border:1px solid var(--border);border-radius:9px;padding:6px 8px}.term input{width:min(4.1rem,52%);margin:0}.term span{font-weight:750}.arrow{align-self:center;font-size:1.35rem}.counts{width:100%;border-collapse:collapse;margin:14px 0;text-align:center}.counts td,.counts th{padding:6px;border-bottom:1px solid var(--border)}.counts td:last-child{font-size:.88rem}.counts tr[data-balanced="true"] td:last-child{color:var(--ok)}.counts tr[data-balanced="false"] td:last-child{color:var(--err)}.equation{font-size:1.1rem;font-weight:750;margin-block:6px;color:var(--accent)}
+@media(max-width:425px){.bench{grid-template-columns:1fr}.arrow{margin:auto;line-height:1;transform:rotate(90deg)}}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" id="back" href="../#reacciones-quimicas">← Volver a Química</a>
+  <p class="eyebrow">Laboratorio virtual · Química</p>
+  <h1>Balanza de átomos</h1>
+  <p class="intro">Probá distintos coeficientes. Cuando cada elemento tenga la misma cantidad a ambos lados, comprobá que la proporción sea la mínima.</p>
+  <form class="panel" id="builder">
+    <label for="reaction">Ecuación para balancear</label>
+    <select id="reaction"></select>
+    <div id="bench" class="bench"></div>
+    <p id="equation" class="equation"></p>
+    <table class="counts">
+      <thead><tr><th scope="col">Elemento</th><th scope="col">Reactivos</th><th scope="col">Productos</th><th scope="col">Estado</th></tr></thead>
+      <tbody id="counts"></tbody>
+    </table>
+    <div class="actions">
+      <button type="submit" class="primary">Comprobar balanceo</button>
+      <button type="button" id="hint">Ver pista</button>
+      <button type="button" id="reset">Reiniciar</button>
+    </div>
+    <div id="feedback" class="result" role="status" hidden></div>
+  </form>
+  <div class="panel"><h2>¿Qué no cambia?</h2><p>Los subíndices son parte de la fórmula. En este simulador solo se cambian los coeficientes: el número de átomos de cada elemento tiene que conservarse.</p></div>
+</main>
+<script>
+'use strict';
+const reactions = [{"title":"Formación de agua","l":["H2","O2"],"r":["H2O"],"hint":"Igualá primero el O colocando 2 delante del agua. Luego revisá H."},{"title":"Óxido de aluminio","l":["Al","O2"],"r":["Al2O3"],"hint":"Buscá el menor múltiplo común de 2 y 3 para el oxígeno."},{"title":"Descomposición del carbonato de calcio","l":["CaCO3"],"r":["CaO","CO2"],"hint":"Revisá primero con todos los coeficientes iguales a 1."},{"title":"Magnesio y ácido","l":["Mg","HCl"],"r":["MgCl2","H2"],"hint":"El producto MgCl₂ tiene dos Cl, pero HCl contiene solo uno."},{"title":"Formación de carbonato de calcio","l":["CaCl2","Na2CO3"],"r":["CaCO3","NaCl"],"hint":"El carbonato se conserva como grupo. Revisá las cuentas de Na y Cl."},{"title":"Combustión completa del propano","l":["C3H8","O2"],"r":["CO2","H2O"],"hint":"Tres C requieren tres CO₂. Ocho H necesitan cuatro H₂O."},{"title":"Combustión completa del buteno","l":["C4H8","O2"],"r":["CO2","H2O"],"hint":"Primero balanceá C y H. La ecuación no distingue entre isómeros de C₄H₈."}];
+const $ = id => document.getElementById(id);
+const gcd = (a,b) => b === 0 ? a : gcd(b,a%b);
+const notation = f => f.replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[Number(d)]);
+const species = f => {
+  const tokens = f.match(/[A-Z][a-z]?|\d+|[()]/g) || [];
+  if(tokens.join('')!==f) throw new Error('Fórmula inválida');
+  let i=0;
+  const add=(target, group, factor)=>Object.entries(group).forEach(([k,v])=>target[k]=(target[k]||0)+v*factor);
+  function parse(){
+    const totals={};
+    while(i<tokens.length&&tokens[i]!==')'){
+      const tok=tokens[i++];
+      let group;
+      if(tok==='('){group=parse();if(tokens[i++]!==')')throw new Error('Paréntesis inválidos');}
+      else if(/^[A-Z]/.test(tok)) group={[tok]:1};
+      else throw new Error('Símbolo inválido');
+      const factor=/^\d+$/.test(tokens[i]||'')?Number(tokens[i++]):1;
+      add(totals,group,factor);
+    }
+    return totals;
+  }
+  const total=parse();if(i!==tokens.length)throw new Error('Fórmula incompleta');return total;
+};
+const calculate=(forms,ns)=>forms.reduce((sum,f,i)=>{
+  for(const [key,value] of Object.entries(species(f))) sum[key]=(sum[key]||0)+value*ns[i];
+  return sum;
+},{});
+const selection=()=>reactions[$('reaction').selectedIndex];
+const fields=()=>Array.from($('bench').querySelectorAll('input'));
+const getValues=()=>fields().map(f=>f.valueAsNumber);
+const valid=ns=>ns.every(n=>Number.isInteger(n)&&n>=1&&n<=30);
+function feedback(msg,type='') {const v=$('feedback');v.textContent=msg;v.hidden=false;v.className='result '+type;}
+function update(){
+  $('feedback').hidden=true;
+  const e=selection(),ns=getValues(),i=e.l.length;
+  const display=(list,k)=>list.map((f,j)=>(ns[k+j]>1?ns[k+j]+' ':'')+notation(f)).join(' + ');
+  $('equation').textContent=display(e.l,0)+' → '+display(e.r,i);
+  $('counts').replaceChildren();
+  if(!valid(ns))return;
+  const l=calculate(e.l,ns.slice(0,i)),r=calculate(e.r,ns.slice(i));
+  const mismatches=[];
+  for(const element of new Set([...Object.keys(l),...Object.keys(r)])){
+    const a=l[element]||0,b=r[element]||0, balanced=a===b;
+    if(!balanced)mismatches.push(element);
+    const row=document.createElement('tr');row.dataset.balanced=String(balanced);
+    [element,a,b,balanced?'Coincide':'No coincide'].forEach((v,i)=>{
+      const cell=document.createElement(i?'td':'th');if(!i)cell.scope='row';cell.textContent=v;row.append(cell);
+    });
+    $('counts').append(row);
+  }
+  return mismatches;
+}
+function reset(){
+  const e=selection();let position=0;$('bench').replaceChildren();
+  for(const [form,title] of [[e.l,'Reactivos'],[e.r,'Productos']]){
+    if(position){const arrow=document.createElement('span');arrow.className='arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='→';$('bench').append(arrow);}
+    const section=document.createElement('div');section.className='side';
+    const label=document.createElement('p');label.textContent=title;section.append(label);
+    for(const f of form){const block=document.createElement('label');block.className='term';
+      const input=document.createElement('input');input.type='number';input.min='1';input.max='30';input.step='1';input.value='1';input.id='coef-'+position++;input.required=true;input.setAttribute('aria-label','Coeficiente de '+notation(f)+' en '+title.toLowerCase());
+      input.addEventListener('input',update);
+      const span=document.createElement('span');span.textContent=notation(f);block.append(input,span);section.append(block);
+    }
+    $('bench').append(section);
+  }
+  update();
+}
+reactions.forEach(e=>{const option=document.createElement('option');option.textContent=e.title;$('reaction').append(option);});
+$('reaction').addEventListener('change',reset);$('reset').addEventListener('click',reset);
+$('hint').addEventListener('click',()=>feedback(selection().hint));
+$('builder').addEventListener('submit',ev=>{
+  ev.preventDefault();const ns=getValues();if(!valid(ns))return;
+  const mismatches=update();
+  if(mismatches.length)return feedback('Todavía no coincide: '+mismatches.join(', ')+'. Revisá las dos columnas.','err');
+  const factor=ns.reduce(gcd);
+  if(factor>1)return feedback('La ecuación conserva los átomos, pero no está en proporción mínima. Dividí todos los coeficientes entre '+factor+'.','err');
+  feedback('¡Balanceada! Todos los elementos coinciden y los coeficientes son los menores enteros.','ok');
+});
+if(window.parent!==window)$('back').hidden=true;
+reset();
+</script>
+</body>
+</html>

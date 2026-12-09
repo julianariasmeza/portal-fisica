@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Presentación de Química: clasificación y balanceo de ecuaciones.">
+<title>Reacciones químicas · Ciencias Interactivas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+
+:root{
+  --ink:#12203A;--soft:#44506A;--paper:#F6F3EA;--paper2:#ECE6D6;--card:#FBF9F3;--mute:#B9C2D6;
+  --s:#F4977A;--p:#7FB8D6;--d:#B79FDB;--f:#F2C45A;
+  --sd:#A3340F;--pd:#1D6A96;--dd:#6B46A8;--fd:#9A5B00;
+}
+body{font-family:'Nunito Sans',Arial,sans-serif;color:var(--ink)}
+section{background:var(--paper);color:var(--ink);padding:128px 128px 160px;counter-increment:page;font-family:'Nunito Sans',Arial,sans-serif}
+section.alt{background:var(--paper2)}
+section.dark{background:var(--ink);color:var(--paper)}
+section.cover{padding:128px}
+
+h1,h2,h3{font-family:'Rubik',Arial,sans-serif;margin:0}
+h1{font-size:120px;font-weight:600;line-height:1.05}
+h2{font-size:72px;font-weight:600;line-height:1.1}
+h3{font-size:44px;font-weight:600;line-height:1.1}
+p{margin:0}
+
+.eyebrow{font-size:32px;font-weight:700;letter-spacing:3px;line-height:1.2;color:var(--sd)}
+.dark .eyebrow{color:var(--s)}
+.head{display:flex;flex-direction:column;gap:12px}
+.body{margin-top:48px}
+.note{margin-top:32px}
+.lead{font-size:32px;line-height:1.4;color:var(--soft)}
+.dark .lead{color:var(--mute)}
+.lead.xl{font-size:44px;line-height:1.25}
+.ct{font-size:32px;line-height:1.3}
+.cap{font-size:32px;font-weight:700;line-height:1.3;color:var(--soft)}
+.big{font-family:'Rubik',Arial,sans-serif;font-size:120px;font-weight:600;line-height:1}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;line-height:1;color:var(--soft)}
+.foot::after{content:"  ·  " counter(page)}
+.dark .foot{color:var(--mute)}
+.ts{color:var(--sd)}
+.tp{color:var(--pd)}
+.td{color:var(--dd)}
+.tf{color:var(--fd)}
+
+.row{display:flex;gap:24px}
+.row.top{align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:16px}
+.two{display:flex;gap:96px}
+.left{width:760px;display:flex;flex-direction:column;gap:40px}
+.right{flex:1;display:flex;flex-direction:column;gap:20px}
+.left2{width:640px;display:flex;flex-direction:column;gap:32px}
+.right2{flex:1;display:flex;flex-direction:column;gap:16px}
+
+.card{flex:1;display:flex;flex-direction:column;gap:16px;padding:32px;border-radius:28px;background:var(--paper2);color:var(--ink)}
+.card.s{background:var(--s)}
+.card.p{background:var(--p)}
+.card.d{background:var(--d)}
+.card.f{background:var(--f)}
+.card.w{background:var(--card)}
+.up{display:flex;flex-direction:column;gap:16px}
+.illus{display:flex;align-items:center;gap:12px}
+
+.chip{font-family:'Rubik',Arial,sans-serif;font-size:44px;font-weight:600;line-height:1;padding:14px 22px;border-radius:18px;background:var(--paper2);color:var(--ink)}
+.chip.s{background:var(--s)}
+.chip.p{background:var(--p)}
+.chip.d{background:var(--d)}
+.chip.f{background:var(--f)}
+.chip.k{background:var(--ink);color:var(--paper)}
+.chip.n{background:var(--card)}
+.chip.sm{font-size:32px;padding:10px 16px;border-radius:14px}
+.tag{width:80px;padding:14px 0;text-align:center}
+
+.pill{flex:1;font-size:32px;font-weight:700;line-height:1.2;padding:20px 24px;border-radius:20px;background:var(--card);color:var(--ink)}
+.pill.k{background:var(--ink);color:var(--paper)}
+.map{display:flex;align-items:center;gap:20px}
+.arr{width:44px;font-size:44px;font-weight:700;line-height:1;text-align:center;color:var(--soft)}
+
+.orb{font-size:44px;line-height:1.1;width:96px;padding:14px 0;text-align:center;border:4px solid var(--ink);border-radius:14px;background:var(--card);color:var(--ink)}
+.orb.lg{width:120px;padding:20px 0}
+.orb.s{border-color:var(--sd)}
+.orb.p{border-color:var(--pd)}
+.orb.d{border-color:var(--dd)}
+.orb.f{border-color:var(--fd)}
+.dif{color:var(--sd);font-weight:700}
+.orow{display:flex;align-items:center;gap:32px}
+.olab{width:380px;display:flex;align-items:center;gap:20px}
+
+.read{display:flex;align-items:center;gap:28px}
+.orow2{display:flex;align-items:center;gap:14px}
+.lab{width:190px}
+
+.sq{font-family:'Rubik',Arial,sans-serif;font-size:120px;font-weight:600;line-height:1;width:200px;padding:40px 0;text-align:center;border-radius:36px;color:var(--ink)}
+.sq.s{background:var(--s)}
+.sq.p{background:var(--p)}
+.sq.d{background:var(--d)}
+.sq.f{background:var(--f)}
+.stage{display:flex;flex-direction:column;justify-content:space-between;height:824px}
+.mid{display:flex;flex-direction:column;gap:24px}
+
+.tile{width:320px;display:flex;flex-direction:column;gap:8px;padding:28px;border-radius:28px;background:var(--p);color:var(--ink)}
+.tile.fl{flex:1;width:auto;background:var(--paper2)}
+.z{font-size:32px;font-weight:700;line-height:1}
+.steps{flex:1;font-size:32px;line-height:1.35;margin:0}
+.steps li{margin:0 0 14px}
+
+.chips{margin-top:40px;gap:14px}
+.grp{display:flex;gap:12px;padding:16px;border-radius:24px;background:var(--card)}
+.two2{display:flex;gap:72px;align-items:flex-start}
+.grp2{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.callout{margin-top:40px}
+.stat{flex:1;display:flex;flex-direction:column;gap:16px;padding:32px;border-radius:28px;background:var(--card);color:var(--ink)}
+
+.pt{display:flex;flex-direction:column;gap:6px}
+.prow{display:flex;gap:8px}
+.prow.fr{padding-left:60px}
+.prow.gap{margin-top:22px}
+.pn{width:52px;font-size:24px;font-weight:700;line-height:1;padding:14px 0;color:var(--soft)}
+.pg{flex:1;display:grid;grid-template-columns:repeat(18,1fr);gap:4px}
+.seg{font-size:32px;font-weight:700;line-height:1;padding:10px 0;text-align:center;border-radius:10px;color:var(--ink)}
+.seg.s{background:var(--s)}
+.seg.p{background:var(--p)}
+.seg.d{background:var(--d)}
+.seg.f{background:var(--f)}
+.cl{grid-column:1/2}
+.cr{grid-column:18/19}
+.cs{grid-column:1/3}
+.cd{grid-column:3/13}
+.cp{grid-column:13/19}
+.cf{grid-column:3/17}
+.legend{display:flex;align-items:center;gap:20px}
+
+.tbl{font-size:32px;color:var(--ink);font-family:'Nunito Sans',Arial,sans-serif}
+.sumrow{display:flex;align-items:flex-start;gap:28px}
+
+
+
+/* Visor e índice. Las diapositivas conservan el lienzo original de 1920 × 1080. */
+*{box-sizing:border-box}
+:root{color-scheme:dark}
+body{margin:0;background:#0b1220;color:var(--paper)}
+section,.slide-index{color-scheme:light}
+.hidden,[hidden]{display:none!important}
+.viewer{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100vh;height:100dvh}
+.viewport{position:relative;min-height:0;display:grid;place-items:center;overflow:hidden;padding:12px}
+.frame{position:relative;width:min(100%,960px);aspect-ratio:16 / 9;overflow:hidden;border-radius:5px;box-shadow:0 8px 36px #0008}
+#stage{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:0 0;counter-reset:page}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden}
+#stage>section:focus{outline:none}
+.foot::after{content:"  ·  " attr(data-n)}
+.steps{padding-left:44px}
+.steps li:last-child{margin-bottom:0}
+.guide-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:44px}
+.card{min-width:0}
+.rule{border-top:3px solid var(--ink);padding-top:20px}
+.hud{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:8px 10px max(10px,env(safe-area-inset-bottom));color:var(--mute)}
+.hud button,.index-toolbar button{display:inline-grid;place-items:center;height:44px;min-width:48px;padding:4px 12px;border:1px solid #465775;border-radius:10px;color:#e8eefc;background:#1b2740;font:700 16px 'Nunito Sans',Arial,sans-serif;cursor:pointer}
+.hud button:disabled{opacity:.42;cursor:default}
+.hud button:not(:disabled):hover,.index-toolbar button:hover{background:#2b3a59}
+:focus-visible{outline:3px solid var(--f);outline-offset:3px}
+#counter{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+#status{font-size:13px;text-align:center;margin:0;padding:4px 12px}
+.viewport{touch-action:pan-y}
+body.focus-mode .viewer{position:fixed;inset:0;z-index:2;background:#0b1220}
+.slide-index{max-width:1080px;margin:0 auto;padding:26px 18px;color:var(--paper)}
+.slide-index h1{font-size:clamp(26px,5vw,42px);margin-bottom:10px}
+.slide-index .index-caption{color:var(--mute);margin-bottom:18px}
+.index-toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.index-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;padding:0;list-style:none}
+.index-grid button{display:flex;flex-direction:column;text-align:left;gap:8px;width:100%;min-height:120px;border:2px solid transparent;border-radius:18px;padding:18px;color:var(--ink);background:var(--paper);font:inherit;cursor:pointer}
+.index-grid button[aria-current="true"]{border-color:var(--f);background:var(--paper2)}
+.index-grid b{font-family:'Rubik',Arial,sans-serif;font-size:20px}
+.index-grid span{color:var(--soft)}
+#stage .notes{display:none}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{text-align:left;font-weight:700;padding:18px 20px;border-bottom:3px solid var(--ink)}
+.tbl td{padding:18px 20px;border-bottom:1px solid #c9c2ad}
+.hud .portal-link{display:inline-grid;place-items:center;min-height:44px;padding:4px 10px;color:#e8eefc;text-decoration:none;font-size:14px}
+.hud .portal-link:hover{text-decoration:underline}
+.noscript{padding:16px}
+@media(max-width:550px){.viewport{padding:6px}.hud{gap:5px}.hud button{min-width:44px}}
+@page{size:1920px 1080px;margin:0}
+@media print{
+ html,body{height:auto;background:white;overflow:visible;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #viewer,#viewer[hidden],body.focus-mode #viewer,#viewport,#frame,#stage{display:block!important;position:static!important;width:1920px!important;height:auto!important;transform:none!important;overflow:visible!important;padding:0;border-radius:0;box-shadow:none}
+ #stage>section,#stage>section[hidden]{display:block!important;position:relative;break-after:page;page-break-after:always}
+ #stage>section:last-child{break-after:auto;page-break-after:auto}
+ #hud,#status,#index,.noscript{display:none!important}
+}
+
+.nom-lead{margin:34px 0 42px;max-width:1550px;font-size:38px}.nom-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.nom-grid .card{padding:28px 32px}.nom-grid h3{font-size:38px}
+</style>
+</head>
+<body>
+<noscript><p class="noscript">Activá JavaScript para navegar entre las diapositivas. Podés verlas todas al imprimir.</p></noscript>
+<div id="viewer" class="viewer">
+  <div id="viewport" class="viewport">
+    <main id="frame" class="frame" aria-label="Presentación 16:9">
+      <div id="stage">
+        <section tabindex="-1" id="portada" aria-labelledby="titulo-portada" class="dark">
+<div class="head"><p class="eyebrow">Química · Secundaria</p><h1 id="titulo-portada">Reacciones químicas</h1></div>
+<p class="lead nom-lead">Primero leé la ecuación. Luego clasificá el patrón y conservá los átomos.</p>
+<div class="nom-grid"><article class="card s"><h3>01 · Lectura</h3><p class="ct">Reactivos, productos y flecha.</p></article><article class="card p"><h3>02 · Clasificación</h3><p class="ct">Cinco patrones para comparar.</p></article><article class="card d"><h3>03 · Balanceo</h3><p class="ct">Ajustá coeficientes, no fórmulas.</p></article><article class="card f"><h3>04 · Comprobación</h3><p class="ct">El mismo número de átomos a ambos lados.</p></article></div>
+<p class="foot">Reacciones químicas</p>
+</section>
+<section tabindex="-1" id="lectura" aria-labelledby="titulo-lectura" class="alt">
+<div class="head"><p class="eyebrow">01 · La ecuación</p><h2 id="titulo-lectura">¿Qué entra y qué sale?</h2></div>
+<p class="lead nom-lead">2 H₂ + O₂ → 2 H₂O</p>
+<div class="nom-grid"><article class="card s"><h3>Reactivos</h3><p class="ct">H₂ y O₂: aparecen antes de la flecha.</p></article><article class="card p"><h3>Productos</h3><p class="ct">H₂O: aparece después de la flecha.</p></article><article class="card d"><h3>Estado físico</h3><p class="ct">(s) sólido, (l) líquido, (g) gas y (ac) disolución acuosa. No cuentan como átomos.</p></article></div>
+<p class="foot">Reacciones químicas</p>
+</section>
+<section tabindex="-1" id="subindices" aria-labelledby="titulo-subindices">
+<div class="head"><p class="eyebrow">01 · La ecuación</p><h2 id="titulo-subindices">Coeficiente ≠ subíndice</h2></div>
+<p class="lead nom-lead">En 3 Ca(OH)₂, el 3 multiplica la fórmula completa; el ₂ multiplica el grupo OH.</p>
+<div class="nom-grid"><article class="card s"><h3>Ca</h3><p class="ct">3 × 1 = 3 átomos.</p></article><article class="card p"><h3>O</h3><p class="ct">3 × 2 = 6 átomos.</p></article><article class="card d"><h3>H</h3><p class="ct">3 × 2 = 6 átomos.</p></article><article class="card f"><h3>Regla de oro</h3><p class="ct">Para balancear, mové solo los coeficientes. No cambiés la identidad de las sustancias.</p></article></div>
+<p class="foot">Reacciones químicas</p>
+</section>
+<section tabindex="-1" id="combinacion" aria-labelledby="titulo-combinacion" class="alt">
+<div class="head"><p class="eyebrow">02 · Clasificación</p><h2 id="titulo-combinacion">Combinación o síntesis</h2></div>
+<p class="lead nom-lead">Dos o más reactivos dan un solo producto.</p>
+<div class="nom-grid"><article class="card s"><h3>Patrón</h3><p class="ct">A + B → AB</p></article><article class="card p"><h3>Ejemplo</h3><p class="ct">2 Mg + O₂ → 2 MgO</p></article><article class="card d"><h3>Pista visual</h3><p class="ct">Distinguí número de sustancias de número de átomos: 2 MgO sigue siendo un solo producto.</p></article></div>
+<p class="foot">Reacciones químicas</p>
+</section>
+<section tabindex="-1" id="descomposicion" aria-labelledby="titulo-descomposicion">
+<div class="head"><p class="eyebrow">02 · Clasificación</p><h2 id="titulo-descomposicion">Descomposición</h2></div>
+<p class="lead nom-lead">Un solo reactivo da dos o más productos.</p>
+<div class="nom-grid"><article class="card s"><h3>Patrón</h3><p class="ct">AB → A + B</p></article><article class="card p"><h3>Ejemplo</h3><p class="ct">CaCO₃ → CaO + CO₂</p></article><article class="card d"><h3>Pista visual</h3><p class="ct">El carbonato de calcio es el único reactivo; a la derecha hay dos sustancias.</p></article></div>
+<p class="foot">Reacciones químicas</p>
+</section>
+<section tabindex="-1" id="simple" aria-labelledby="titulo-simple" class="alt">
+<div class="head"><p class="eyebrow">02 · Clasificación</p><h2 id="titulo-simple">Desplazamiento simple</h2></div>
+<p class="lead nom-lead">Un elemento libre reemplaza a otro dentro de un compuesto.</p>
+<div class="nom-grid"><article class="card s"><h3>Patrón</h3><p class="ct">A + BC → AC + B</p></article><article class="card p"><h3>Ejemplo</h3><p class="ct">Zn + CuSO₄ → ZnSO₄ + Cu</p></article><article class="card d"><h3>Pista visual</h3><p class="ct">Entra cinc libre y sale cobre libre. El grupo sulfato se conserva.</p></article></div>
+<p class="foot">Reacciones químicas</p>
+</section>
+<section tabindex="-1" id="doble" aria-labelledby="titulo-doble">
+<div class="head"><p class="eyebrow">02 · Clasificación</p><h2 id="titulo-doble">Doble descomposición</h2></div>
+<p class="lead nom-lead">Dos compuestos intercambian componentes. También se llama doble desplazamiento.</p>
+<div class="nom-grid"><article class="card s"><h3>Patrón</h3><p class="ct">AB + CD → AD + CB</p></article><article class="card p"><h3>Ejemplo</h3><p class="ct">AgNO₃ + NaCl → AgCl + NaNO₃</p></article><article class="card d"><h3>Pista visual</h3><p class="ct">El cloruro se une a la plata y el nitrato al sodio. AgCl aparece como precipitado.</p></article></div>
+<p class="foot">Reacciones químicas</p>
+</section>
+<section tabindex="-1" id="combustion" aria-labelledby="titulo-combustion" class="alt">
+<div class="head"><p class="eyebrow">02 · Clasificación</p><h2 id="titulo-combustion">Combustión completa</h2></div>
+<p class="lead nom-lead">Para un hidrocarburo, la pista es O₂ entre los reactivos y CO₂ y H₂O entre los productos.</p>
+<div class="nom-grid"><article class="card s"><h3>Ejemplo</h3><p class="ct">CH₄ + 2 O₂ → CO₂ + 2 H₂O</p></article><article class="card p"><h3>Lo que la distingue</h3><p class="ct">No basta con ver O₂: también importan el combustible, los productos y el contexto.</p></article></div>
+<p class="foot">Reacciones químicas</p>
+</section>
+<section tabindex="-1" id="tanteo" aria-labelledby="titulo-tanteo">
+<div class="head"><p class="eyebrow">03 · Balanceo</p><h2 id="titulo-tanteo">Cuatro pasos para balancear</h2></div>
+<p class="lead nom-lead">En cada paso, mantené las fórmulas tal como están escritas.</p>
+<div class="nom-grid"><article class="card s"><h3>1. Copiá</h3><p class="ct">Identificá las sustancias y contá los átomos.</p></article><article class="card p"><h3>2. Ajustá</h3><p class="ct">Cambiá el coeficiente de una sustancia.</p></article><article class="card d"><h3>3. Recontá</h3><p class="ct">Un coeficiente puede cambiar varios elementos a la vez.</p></article><article class="card f"><h3>4. Simplificá</h3><p class="ct">Usá los menores coeficientes enteros positivos. Si hay un factor común, dividí todos.</p></article></div>
+<p class="foot">Reacciones químicas</p>
+</section>
+<section tabindex="-1" id="agua" aria-labelledby="titulo-agua" class="alt">
+<div class="head"><p class="eyebrow">03 · Ejemplo resuelto</p><h2 id="titulo-agua">Formación de agua</h2></div>
+<p class="lead nom-lead">H₂ + O₂ → H₂O</p>
+<div class="nom-grid"><article class="card s"><h3>Conteo inicial</h3><p class="ct">H: 2/2; O: 2/1.</p></article><article class="card p"><h3>Primero O</h3><p class="ct">Poné 2 delante de H₂O. Ahora hay 4 H en productos.</p></article><article class="card d"><h3>Después H</h3><p class="ct">Poné 2 delante de H₂. Queda 2 H₂ + O₂ → 2 H₂O.</p></article><article class="card f"><h3>Revisión final</h3><p class="ct">H: 4/4; O: 2/2. Patrón de combinación.</p></article></div>
+<p class="foot">Reacciones químicas</p>
+</section>
+<section tabindex="-1" id="aluminio" aria-labelledby="titulo-aluminio">
+<div class="head"><p class="eyebrow">03 · Ejemplo resuelto</p><h2 id="titulo-aluminio">Óxido de aluminio</h2></div>
+<p class="lead nom-lead">Al + O₂ → Al₂O₃</p>
+<div class="nom-grid"><article class="card s"><h3>Oxígeno</h3><p class="ct">m.c.m.(2, 3) = 6. Colocá 3 O₂ y 2 Al₂O₃.</p></article><article class="card p"><h3>Aluminio</h3><p class="ct">Con 2 Al₂O₃ hay cuatro Al en productos. Colocá 4 Al en reactivos.</p></article><article class="card d"><h3>Revisión final</h3><p class="ct">4 Al + 3 O₂ → 2 Al₂O₃. Al: 4/4; O: 6/6.</p></article></div>
+<p class="foot">Reacciones químicas</p>
+</section>
+<section tabindex="-1" id="carbonato" aria-labelledby="titulo-carbonato" class="alt">
+<div class="head"><p class="eyebrow">03 · Ejemplo resuelto</p><h2 id="titulo-carbonato">Conservá el grupo carbonato</h2></div>
+<p class="lead nom-lead">CaCl₂ + Na₂CO₃ → CaCO₃ + NaCl</p>
+<div class="nom-grid"><article class="card s"><h3>Primero Ca y CO₃</h3><p class="ct">Hay uno de cada uno en ambos lados.</p></article><article class="card p"><h3>Ajustá NaCl</h3><p class="ct">Hay dos Na y dos Cl disponibles: colocá 2 en NaCl.</p></article><article class="card d"><h3>Comprobá elemento por elemento</h3><p class="ct">Ca: 1/1; Cl: 2/2; Na: 2/2; C: 1/1; O: 3/3.</p></article></div>
+<p class="foot">Reacciones químicas</p>
+</section>
+<section tabindex="-1" id="propano" aria-labelledby="titulo-propano">
+<div class="head"><p class="eyebrow">03 · Ejemplo resuelto</p><h2 id="titulo-propano">Combustión del propano</h2></div>
+<p class="lead nom-lead">C₃H₈ + O₂ → CO₂ + H₂O</p>
+<div class="nom-grid"><article class="card s"><h3>C</h3><p class="ct">Tres C requieren 3 CO₂.</p></article><article class="card p"><h3>H</h3><p class="ct">Ocho H requieren 4 H₂O.</p></article><article class="card d"><h3>O</h3><p class="ct">3 × 2 + 4 = 10 O. Colocá 5 O₂.</p></article><article class="card f"><h3>Revisión final</h3><p class="ct">C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O.</p></article></div>
+<p class="foot">Reacciones químicas</p>
+</section>
+<section tabindex="-1" id="reto" aria-labelledby="titulo-reto" class="alt">
+<div class="head"><p class="eyebrow">04 · Probá sin mirar</p><h2 id="titulo-reto">Balanceá y clasificá</h2></div>
+<p class="lead nom-lead">Anotá los coeficientes en el orden en que aparecen; el 1 también cuenta.</p>
+<div class="nom-grid"><article class="card s"><h3>A</h3><p class="ct">Mg + HCl → MgCl₂ + H₂</p></article><article class="card p"><h3>B</h3><p class="ct">CaCO₃ → CaO + CO₂</p></article><article class="card d"><h3>C</h3><p class="ct">C₄H₈ + O₂ → CO₂ + H₂O</p></article></div>
+<p class="foot">Reacciones químicas</p>
+</section>
+<section tabindex="-1" id="respuestas" aria-labelledby="titulo-respuestas">
+<div class="head"><p class="eyebrow">04 · Corrección</p><h2 id="titulo-respuestas">Verificá tus tres respuestas</h2></div>
+<p class="lead nom-lead">Si tu ecuación conserva átomos, todavía revisá que los coeficientes sean los menores posibles.</p>
+<div class="nom-grid"><article class="card s"><h3>A · Simple</h3><p class="ct">Mg + 2 HCl → MgCl₂ + H₂</p></article><article class="card p"><h3>B · Descomposición</h3><p class="ct">CaCO₃ → CaO + CO₂; ya estaba balanceada.</p></article><article class="card d"><h3>C · Combustión</h3><p class="ct">C₄H₈ + 6 O₂ → 4 CO₂ + 4 H₂O</p></article></div>
+<p class="foot">Reacciones químicas</p>
+</section>
+<section tabindex="-1" id="cierre" aria-labelledby="titulo-cierre" class="dark">
+<div class="head"><p class="eyebrow">Para repasar</p><h2 id="titulo-cierre">Los átomos se conservan</h2></div>
+<p class="lead nom-lead">Cuando una ecuación no cierra, volvé al conteo y revisá los coeficientes.</p>
+<div class="nom-grid"><article class="card s"><h3>Leé</h3><p class="ct">Identificá los reactivos y productos.</p></article><article class="card p"><h3>Clasificá</h3><p class="ct">Buscá el patrón de la transformación.</p></article><article class="card d"><h3>Balanceá</h3><p class="ct">Ajustá los menores enteros y revisá elemento por elemento.</p></article></div>
+<p class="foot">Reacciones químicas</p>
+</section>
+      </div>
+    </main>
+  </div>
+  <nav id="hud" class="hud" aria-label="Controles de presentación">
+    <a class="portal-link" href="../#reacciones-quimicas">← Volver a Química</a>
+    <output id="counter" aria-live="polite" aria-atomic="true"></output>
+    <button id="prev" type="button" aria-label="Diapositiva anterior" title="Anterior (←)">◀</button>
+    <button id="next" type="button" aria-label="Diapositiva siguiente" title="Siguiente (→)">▶</button>
+    <button id="full" type="button" aria-label="Pantalla completa" title="Pantalla completa (F)" aria-pressed="false">⛶</button>
+    <button id="all" type="button" aria-label="Ver todas las diapositivas" title="Ver todas / imprimir" aria-controls="index">▦</button>
+    <p id="status" role="status" hidden></p>
+  </nav>
+</div>
+<aside id="index" class="slide-index" aria-label="Índice de diapositivas" hidden>
+  <h1>Diapositivas</h1>
+  <p class="index-caption">Elegí una diapositiva o imprimí toda la presentación.</p>
+  <div class="index-toolbar"><button id="resume" type="button">Volver a la presentación</button><button id="print" type="button">Imprimir / PDF</button></div>
+  <ol id="index-list" class="index-grid"></ol>
+</aside>
+<script data-tema="Química · Reacciones químicas">
+(() => {
+  'use strict';
+  const W = 1920, H = 1080;
+  const find = id => document.getElementById(id);
+  const viewer = find('viewer'), viewport = find('viewport'), frame = find('frame'), stage = find('stage');
+  const prev = find('prev'), next = find('next'), full = find('full'), all = find('all');
+  const counter = find('counter'), index = find('index'), list = find('index-list'), status = find('status');
+  const slides = [...stage.querySelectorAll(':scope > section')];
+  const theme = document.currentScript.dataset.tema || document.title;
+  if (!slides.length) return;
+  let current = 0, startX = null, startY = null;
+
+  const title = (s, i) => s.querySelector('h1,h2')?.textContent.trim() || 'Diapositiva ' + (i+1);
+  const cards = slides.map((s, i) => {
+    const foot = s.querySelector('.foot');
+    if (foot) { foot.textContent = theme; foot.dataset.n = String(i+1); }
+    const li = document.createElement('li'), button = document.createElement('button');
+    const n = document.createElement('span'), label = document.createElement('b');
+    button.type = 'button';
+    n.textContent = 'Diapositiva ' + (i+1);
+    label.textContent = title(s, i);
+    button.append(n, label); li.append(button); list.append(li);
+    button.addEventListener('click', () => { closeIndex(false); show(i, true, true); });
+    return button;
+  });
+
+  function fit() {
+    if (viewer.hidden) return;
+    const cs = getComputedStyle(viewport);
+    const x = viewport.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const y = viewport.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const scale = Math.max(0.01, Math.min(x / W, y / H));
+    frame.style.width = (W * scale) + 'px';
+    frame.style.height = (H * scale) + 'px';
+    stage.style.transform = 'scale(' + scale + ')';
+  }
+
+  function hashIndex() {
+    const hash = location.hash.slice(1);
+    if (/^\d+$/.test(hash)) return Math.max(0, Math.min(slides.length-1, Number(hash)-1));
+    return Math.max(0, slides.findIndex(s => s.id === hash));
+  }
+
+  function show(i, writeHash = true, focus = false) {
+    current = Math.max(0, Math.min(slides.length-1, i));
+    slides.forEach((s, n) => { s.hidden = n !== current; });
+    cards.forEach((b,n) => b.setAttribute('aria-current', String(n === current)));
+    counter.textContent = (current+1) + ' / ' + slides.length;
+    prev.disabled = current === 0;
+    next.disabled = current === slides.length-1;
+    if (writeHash) {
+      const hash = '#' + (slides[current].id || current+1);
+      if (location.hash !== hash) history.pushState(null, '', hash);
+    }
+    if (focus) slides[current].focus({preventScroll:true});
+  }
+
+  function openIndex() {
+    index.hidden = false; viewer.hidden = true;
+    cards[current].focus();
+  }
+
+  function closeIndex(returnFocus = true) {
+    index.hidden = true; viewer.hidden = false;
+    fit();
+    if (returnFocus) all.focus();
+  }
+
+  async function toggleFull() {
+    if (document.fullscreenElement) { await document.exitFullscreen(); return; }
+    if (document.body.classList.contains('focus-mode')) {
+      document.body.classList.remove('focus-mode');
+      status.textContent = ''; status.hidden = true;
+      updateFull();
+      return;
+    }
+    try {
+      if (!document.documentElement.requestFullscreen) throw new Error('No disponible');
+      await document.documentElement.requestFullscreen();
+    } catch {
+      document.body.classList.add('focus-mode');
+      status.textContent = 'Modo presentación. En el celular, girá la pantalla para ampliar.';
+      status.hidden = false;
+      updateFull();
+    }
+  }
+
+  function updateFull() {
+    full.setAttribute('aria-pressed', String(Boolean(document.fullscreenElement) || document.body.classList.contains('focus-mode')));
+    fit();
+  }
+
+  prev.addEventListener('click', () => show(current-1, true, true));
+  next.addEventListener('click', () => show(current+1, true, true));
+  full.addEventListener('click', toggleFull);
+  all.addEventListener('click', openIndex);
+  find('resume').addEventListener('click', () => closeIndex());
+  find('print').addEventListener('click', () => window.print());
+  addEventListener('resize', fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(viewport);
+  addEventListener('fullscreenchange', updateFull);
+  addEventListener('hashchange', () => show(hashIndex(), false));
+  addEventListener('popstate', () => show(hashIndex(), false));
+
+  addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
+    if (e.key === 'Escape') {
+      if (!index.hidden) closeIndex();
+      else if (document.body.classList.contains('focus-mode')) toggleFull();
+      return;
+    }
+    if (!index.hidden || e.target.closest?.('button,a,input,select,textarea,[contenteditable]')) return;
+    const keys = { ArrowRight:current+1, PageDown:current+1, ' ':current+1, Enter:current+1,
+      ArrowLeft:current-1, PageUp:current-1, Home:0, End:slides.length-1 };
+    if (Object.hasOwn(keys,e.key)) { e.preventDefault(); show(keys[e.key], true, true); }
+    else if (e.key.toLowerCase() === 'f') { e.preventDefault(); toggleFull(); }
+  });
+
+  frame.addEventListener('touchstart', e => {
+    startX = e.changedTouches[0].clientX; startY = e.changedTouches[0].clientY;
+  }, {passive:true});
+  frame.addEventListener('touchcancel', () => { startX = startY = null; }, {passive:true});
+  frame.addEventListener('touchend', e => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX, dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > 1.5 * Math.abs(dy)) show(current + (dx < 0 ? 1 : -1));
+    startX = startY = null;
+  }, {passive:true});
+
+  show(hashIndex(), false); fit();
+})();
+</script>
+</body>
+</html>

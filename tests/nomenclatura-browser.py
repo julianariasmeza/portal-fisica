@@ -21,7 +21,7 @@ with sync_playwright() as p:
         errors=[]
         page.on("pageerror", lambda err: errors.append(str(err)))
         page.goto(base+"#quimica")
-        expect(page.locator("#module-list h3").last).to_have_text("Nomenclatura inorgánica")
+        expect(page.locator("#module-list h3").nth(-2)).to_have_text("Nomenclatura inorgánica")
         page.locator(f'#module-list [data-route="{slug}"]').click()
         expect(page.get_by_role("tab")).to_have_text(["Conceptos","Ejemplo resuelto","Práctica","Laboratorio","Materiales"])
         expect(page.locator(".concept-grid article")).to_have_count(7)
