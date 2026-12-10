@@ -57,17 +57,24 @@ with sync_playwright() as p:
   expect(page.locator('#res')).to_contain_text('Estado válido: 3p')
   page.get_by_role('link',name='Volver a Química').click()
   page.get_by_role('link',name='Ver presentación').click()
-  expect(page.locator('#counter')).to_have_text('1 / 13')
+  expect(page.locator('#counter')).to_have_text('1 / 20')
   page.locator('#next').click()
-  expect(page.locator('#counter')).to_have_text('2 / 13')
+  expect(page.locator('#counter')).to_have_text('2 / 20')
   page.locator('#all').click()
-  expect(page.locator('#index-list button')).to_have_count(13)
+  expect(page.locator('#index-list button')).to_have_count(20)
   page.locator('#index-list button').nth(5).click()
   expect(page.locator('section:not([hidden]) h2')).to_have_text('La proyección del espín')
+  for id_, label, count in [('hierro', 'Números cuánticos del hierro', 5), ('antimonio', 'Números cuánticos del antimonio', 3), ('potasio', 'Números cuánticos del potasio', 1)]:
+   page.goto(base+'presentaciones/numeros-cuanticos.html#'+id_+'-numeros')
+   at=page.locator('section:not([hidden])')
+   expect(at.locator('h2')).to_have_text(label)
+   expect(at.locator('.qn-orbital')).to_have_count(count)
+   expect(at.locator('.qn-orbital.is-last')).to_have_count(1)
+   assert at.locator('.qn-guidance').evaluate('e=>e.getBoundingClientRect().bottom <= e.closest("section").querySelector(".foot").getBoundingClientRect().top'), id_
   if not m:
-   for k in range(1,14):
+   for k in range(1,21):
     page.goto(base+'presentaciones/numeros-cuanticos.html#'+str(k))
-    expect(page.locator('#counter')).to_have_text(f'{k} / 13')
+    expect(page.locator('#counter')).to_have_text(f'{k} / 20')
     at=page.locator('section:not([hidden])')
     assert at.evaluate('s=>s.scrollWidth<=1920&&s.scrollHeight<=1080'), (k, at.evaluate('s=>[s.scrollWidth,s.scrollHeight]'))
     if k==2:
@@ -81,6 +88,6 @@ with sync_playwright() as p:
 s.shutdown()
 s.server_close()
 pinfo=subprocess.check_output(['pdfinfo',str(pdf)],text=True)
-assert 'Pages:           13' in pinfo and '1440 x 810 pts' in pinfo,pinfo
+assert 'Pages:           20' in pinfo and '1440 x 810 pts' in pinfo,pinfo
 scratch.cleanup()
 print('OK: orden, módulo, práctica, comprobador, explorador, navegación, impresión y móvil.')

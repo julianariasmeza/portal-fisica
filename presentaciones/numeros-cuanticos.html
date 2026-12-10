@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Presentación de Química: números cuánticos, valores permitidos y principio de exclusión de Pauli.">
+<meta name="description" content="Presentación de Química: números cuánticos, valores permitidos y principio de exclusión de Pauli, con ejemplos resueltos de hierro, antimonio y potasio.">
 <title>Números cuánticos · Ciencias Interactivas</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&amp;display=swap">
 <style>
@@ -166,6 +166,24 @@ body.focus-mode .viewer{position:fixed;inset:0;z-index:2;background:#0b1220}
  #stage>section:last-child{break-after:auto;page-break-after:auto}
  #hud,#status,#index,.noscript{display:none!important}
 }
+
+/* Ejemplos resueltos */
+.qn-method{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.qn-method div{background:var(--card);border-top:8px solid var(--c-l);padding:28px 32px;border-radius:24px;font-size:33px}
+.qn-method div:first-child{border-color:var(--c-n)}.qn-method div:last-child{border-color:var(--c-m)}
+.qn-method p{margin:15px 0 0;line-height:1.3}
+.qn-guidance{margin:28px 0 0;color:var(--soft);font-size:29px}
+.qn-result{display:grid;grid-template-columns:480px 1fr;gap:40px;align-items:stretch}
+.qn-result .sym{font-size:112px}.qn-result sup,.qn-work .total sup,.qn-work .t sup{font-size:.62em}
+.qn-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.qn-tiles .pill{display:block;align-content:center;font-size:47px}
+.qn-orbital-row{display:flex;align-items:center;gap:40px;margin-top:36px}
+.qn-orbital-row>p{flex:1;color:var(--soft);font-size:32px;line-height:1.32;margin:0}
+.qn-orbitals{display:flex;gap:16px}
+.qn-orbital{width:119px;height:120px;border:3px solid var(--ink);border-radius:18px;display:grid;align-content:center;text-align:center;background:var(--card)}
+.qn-orbital.is-last{background:#F7E9BD;border-color:var(--rust)}
+.qn-orbital b{font-size:48px;line-height:1.04}.qn-orbital span{font-size:27px}.qn-orbital em{font-style:normal;color:var(--rust)}
+
 </style>
 </head>
 <body>
@@ -354,6 +372,117 @@ body.focus-mode .viewer{position:fixed;inset:0;z-index:2;background:#0b1220}
 <p class="foot">Números cuánticos · 10</p>
 
 </section>
+<section id="hierro-config" tabindex="-1" aria-labelledby="titulo-hierro-config" class="qn-work">
+<p class="eyebrow">Hierro · Fe · Z = 26</p>
+<h2 id="titulo-hierro-config">Configuración abreviada del hierro</h2>
+
+<div class="qn-method" aria-label="Procedimiento">
+  <div><b>1 · Contá</b><p>El átomo neutro tiene 26 electrones.</p></div>
+  <div><b>2 · Abreviá</b><p>El gas noble anterior es argón (Ar, Z = 18).</p></div>
+  <div><b>3 · Completá</b><p>26 − 18 = 8: 2 en 4s y 6 en 3d.</p></div>
+</div>
+<p class="total">Configuración: [Ar] 4s<sup>2</sup> 3d<sup>6</sup></p>
+<p class="qn-guidance">Para el diagrama, fijate en el subnivel 3d.</p>
+<p class="foot">Números cuánticos</p>
+</section>
+<section id="hierro-numeros" tabindex="-1" aria-labelledby="titulo-hierro-numeros" class="qn-work">
+<p class="eyebrow">Hierro · Electrón diferenciador</p>
+<h2 id="titulo-hierro-numeros">Números cuánticos del hierro</h2>
+
+<div class="qn-result">
+  <div class="chip c-m"><p class="sym">3d<sup>6</sup></p><p class="nm">Subnivel que se está llenando</p></div>
+  <div class="qn-tiles">
+    <p class="pill c-n"><i>n</i> = 3</p><p class="pill c-l"><i>l</i> = 2</p>
+    <p class="pill c-m"><i>m</i><sub>l</sub> = −2</p><p class="pill c-s"><i>m</i><sub>s</sub> = −½</p>
+  </div>
+</div>
+<div class="qn-orbital-row">
+  <div class="qn-orbitals" aria-label="Diagrama de orbitales de 3d"><div class="qn-orbital is-last"><b>↑<em>↓</em></b><span>−2</span></div><div class="qn-orbital"><b>↑</b><span>−1</span></div><div class="qn-orbital"><b>↑</b><span>0</span></div><div class="qn-orbital"><b>↑</b><span>+1</span></div><div class="qn-orbital"><b>↑</b><span>+2</span></div></div>
+  <p>Los cinco primeros electrones se ubican por separado. El sexto se aparea en el primer orbital con espín ↓.</p>
+</div>
+<p class="qn-guidance">Convención del diagrama: de −<i>l</i> a +<i>l</i>, con ↑ primero en cada orbital.</p>
+<p class="foot">Números cuánticos</p>
+</section>
+
+<section id="antimonio-config" tabindex="-1" aria-labelledby="titulo-antimonio-config" class="qn-work">
+<p class="eyebrow">Antimonio · Sb · Z = 51</p>
+<h2 id="titulo-antimonio-config">Configuración abreviada del antimonio</h2>
+
+<div class="qn-method" aria-label="Procedimiento">
+  <div><b>1 · Contá</b><p>El átomo neutro tiene 51 electrones.</p></div>
+  <div><b>2 · Abreviá</b><p>El gas noble anterior es criptón (Kr, Z = 36).</p></div>
+  <div><b>3 · Completá</b><p>51 − 36 = 15: 2 en 5s, 10 en 4d y 3 en 5p.</p></div>
+</div>
+<p class="total">Configuración: [Kr] 5s<sup>2</sup> 4d<sup>10</sup> 5p<sup>3</sup></p>
+<p class="qn-guidance">Para el diagrama, fijate en el subnivel 5p.</p>
+<p class="foot">Números cuánticos</p>
+</section>
+<section id="antimonio-numeros" tabindex="-1" aria-labelledby="titulo-antimonio-numeros" class="qn-work">
+<p class="eyebrow">Antimonio · Electrón diferenciador</p>
+<h2 id="titulo-antimonio-numeros">Números cuánticos del antimonio</h2>
+
+<div class="qn-result">
+  <div class="chip c-l"><p class="sym">5p<sup>3</sup></p><p class="nm">Subnivel que se está llenando</p></div>
+  <div class="qn-tiles">
+    <p class="pill c-n"><i>n</i> = 5</p><p class="pill c-l"><i>l</i> = 1</p>
+    <p class="pill c-m"><i>m</i><sub>l</sub> = +1</p><p class="pill c-s"><i>m</i><sub>s</sub> = +½</p>
+  </div>
+</div>
+<div class="qn-orbital-row">
+  <div class="qn-orbitals" aria-label="Diagrama de orbitales de 5p"><div class="qn-orbital"><b>↑</b><span>−1</span></div><div class="qn-orbital"><b>↑</b><span>0</span></div><div class="qn-orbital is-last"><b><em>↑</em></b><span>+1</span></div></div>
+  <p>Los tres electrones ocupan orbitales distintos con espines paralelos. El tercero queda en m<sub>l</sub> = +1.</p>
+</div>
+<p class="qn-guidance">Convención del diagrama: de −<i>l</i> a +<i>l</i>, con ↑ primero en cada orbital.</p>
+<p class="foot">Números cuánticos</p>
+</section>
+
+<section id="potasio-config" tabindex="-1" aria-labelledby="titulo-potasio-config" class="qn-work">
+<p class="eyebrow">Potasio · K · Z = 19</p>
+<h2 id="titulo-potasio-config">Configuración abreviada del potasio</h2>
+
+<div class="qn-method" aria-label="Procedimiento">
+  <div><b>1 · Contá</b><p>El átomo neutro tiene 19 electrones.</p></div>
+  <div><b>2 · Abreviá</b><p>El gas noble anterior es argón (Ar, Z = 18).</p></div>
+  <div><b>3 · Completá</b><p>19 − 18 = 1: 1 en 4s.</p></div>
+</div>
+<p class="total">Configuración: [Ar] 4s<sup>1</sup></p>
+<p class="qn-guidance">Para el diagrama, fijate en el subnivel 4s.</p>
+<p class="foot">Números cuánticos</p>
+</section>
+<section id="potasio-numeros" tabindex="-1" aria-labelledby="titulo-potasio-numeros" class="qn-work">
+<p class="eyebrow">Potasio · Electrón diferenciador</p>
+<h2 id="titulo-potasio-numeros">Números cuánticos del potasio</h2>
+
+<div class="qn-result">
+  <div class="chip c-n"><p class="sym">4s<sup>1</sup></p><p class="nm">Subnivel que se está llenando</p></div>
+  <div class="qn-tiles">
+    <p class="pill c-n"><i>n</i> = 4</p><p class="pill c-l"><i>l</i> = 0</p>
+    <p class="pill c-m"><i>m</i><sub>l</sub> = 0</p><p class="pill c-s"><i>m</i><sub>s</sub> = +½</p>
+  </div>
+</div>
+<div class="qn-orbital-row">
+  <div class="qn-orbitals" aria-label="Diagrama de orbitales de 4s"><div class="qn-orbital is-last"><b><em>↑</em></b><span>0</span></div></div>
+  <p>El electrón de 4s ocupa el único orbital del subnivel, con espín ↑.</p>
+</div>
+<p class="qn-guidance">Convención del diagrama: de −<i>l</i> a +<i>l</i>, con ↑ primero en cada orbital.</p>
+<p class="foot">Números cuánticos</p>
+</section>
+
+<section id="ejemplos-resumen" tabindex="-1" aria-labelledby="titulo-ejemplos-resumen" class="qn-work">
+<p class="eyebrow">Compará los tres casos</p>
+<h2 id="titulo-ejemplos-resumen">Resumen: hierro, antimonio y potasio</h2>
+
+<table class="t">
+<thead><tr class="hd"><th scope="col">Elemento</th><th scope="col">Z</th><th scope="col">Configuración abreviada</th><th scope="col"><i>n</i></th><th scope="col"><i>l</i></th><th scope="col"><i>m</i><sub>l</sub></th><th scope="col"><i>m</i><sub>s</sub></th></tr></thead>
+<tbody><tr class="r-m"><td>Hierro (Fe)</td><td>26</td><td>[Ar] 4s<sup>2</sup> 3d<sup>6</sup></td><td>3</td><td>2</td><td>−2</td><td>−½</td></tr>
+<tr class="r-l"><td>Antimonio (Sb)</td><td>51</td><td>[Kr] 5s<sup>2</sup> 4d<sup>10</sup> 5p<sup>3</sup></td><td>5</td><td>1</td><td>+1</td><td>+½</td></tr>
+<tr class="r-n"><td>Potasio (K)</td><td>19</td><td>[Ar] 4s<sup>1</sup></td><td>4</td><td>0</td><td>0</td><td>+½</td></tr></tbody>
+</table>
+<p class="tnote">Los números corresponden al electrón diferenciador según la convención usada en los diagramas.</p>
+<p class="foot">Números cuánticos</p>
+</section>
+
+
 <section id="practica" tabindex="-1" aria-labelledby="titulo-practica" style="background:#EAE4D8;">
 <p class="eyebrow">Practica</p>
 <h2 id="titulo-practica">¿Cuáles conjuntos son válidos?</h2>
@@ -362,7 +491,7 @@ body.focus-mode .viewer{position:fixed;inset:0;z-index:2;background:#0b1220}
 <div class="prow"><p class="letter">c</p><p class="set">n = 3, l = 2, m<sub>l</sub> = −3, m<sub>s</sub> = +½</p></div>
 <div class="prow"><p class="letter">d</p><p class="set">n = 4, l = 3, m<sub>l</sub> = +3, m<sub>s</sub> = −½</p></div>
 <p class="hint">Pista: l va de 0 a n − 1, y m<sub>l</sub> va de −l a +l.</p>
-<p class="foot">Números cuánticos · 11</p>
+<p class="foot">Números cuánticos · 18</p>
 
 </section>
 <section id="respuestas" tabindex="-1" aria-labelledby="titulo-respuestas" style="background:#EAE4D8;">
@@ -372,7 +501,7 @@ body.focus-mode .viewer{position:fixed;inset:0;z-index:2;background:#0b1220}
 <div class="prow"><p class="letter">b</p><p class="set2">n = 1, l = 1, m<sub>l</sub> = 0, m<sub>s</sub> = −½</p><p class="pill p-no vd">No válido</p><p class="why">Si n = 1, l solo puede ser 0.</p></div>
 <div class="prow"><p class="letter">c</p><p class="set2">n = 3, l = 2, m<sub>l</sub> = −3, m<sub>s</sub> = +½</p><p class="pill p-no vd">No válido</p><p class="why">Si l = 2, m<sub>l</sub> va de −2 a +2.</p></div>
 <div class="prow"><p class="letter">d</p><p class="set2">n = 4, l = 3, m<sub>l</sub> = +3, m<sub>s</sub> = −½</p><p class="pill p-ok vd">Válido</p><p class="why">Es un electrón 4f.</p></div>
-<p class="foot">Números cuánticos · 12</p>
+<p class="foot">Números cuánticos · 19</p>
 
 </section>
 <section id="cierre" tabindex="-1" aria-labelledby="titulo-cierre" class="dark" data-transition="fade">
@@ -385,7 +514,7 @@ body.focus-mode .viewer{position:fixed;inset:0;z-index:2;background:#0b1220}
 <div class="chip c-s"><p class="sym">m<sub>s</sub></p><p class="nm">Espín</p><p class="ds">+½ o −½</p></div>
 </div>
 <p class="sub" style="margin:56px 0 0">Pauli: dos electrones nunca comparten los cuatro números.</p>
-<p class="foot">Números cuánticos · 13</p>
+<p class="foot">Números cuánticos · 20</p>
 
 </section>
       </div>
