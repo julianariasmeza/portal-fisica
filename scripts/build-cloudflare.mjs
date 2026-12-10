@@ -39,6 +39,7 @@ const pdfs = [
   'practica-configuracion-electronica.pdf',
   'practica-gravitacion.pdf',
   'practica-numeros-cuanticos.pdf',
+  'solucionario-numeros-cuanticos.pdf',
   'practica-nomenclatura-inorganica.pdf',
   'solucionario-nomenclatura-inorganica.pdf',
   'practica-reacciones-quimicas.pdf',
